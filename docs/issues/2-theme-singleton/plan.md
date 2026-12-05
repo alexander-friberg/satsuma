@@ -65,6 +65,9 @@ DoD edge cases N/A (nothing drawn). Issue-specific:
 
 ## Open questions
 
+Answered by Alex (2026-12-05): 1 yes, 2 yes. Q3 is answered by tokens.md ("every
+duration above is treated as 0", stagger included). Original questions kept below.
+
 1. **Theme imports `qs.config`.** The issue says Theme reads `reducedMotion` from
    `shell/config/`, but the `quickshell-qml` skill's table says `shell/theme/` may
    import "nothing from the shell". The design doc (§4.3.3, itself still proposed,

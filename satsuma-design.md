@@ -373,7 +373,8 @@ satsuma/
    draw outlines and fills. Modules compose them and never re-implement them.
 3. **Layers point one way** *(proposed, confirm)*: `components` know only `Theme`;
    `services` expose data and have no visuals; `modules` combine services and
-   components. Nothing imports upward.
+   components. Nothing imports upward. `Theme` reads only `Config` (for
+   `reducedMotion`; decided by Alex in #2).
 4. **Config is separate from code.** Things a user would change (launcher apps,
    reveal-on-hover, reduced motion) live in `shell/config/`, not in components.
 

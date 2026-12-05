@@ -20,26 +20,31 @@ and pinned Quickshell / Hyprland versions.
 
 ## Approach
 
-1. `shell/shell.qml`: root `Scope {}` from `import Quickshell`, no surface.
-   (Quickshell v0.3 guide, multi-file example uses `Scope` as root.)
+1. `shell/shell.qml`: root `Scope` from `import Quickshell`, no surface.
+   (Quickshell v0.3 guide, multi-file example uses `Scope` as root.) It imports
+   `qs.config` and logs `Config.reducedMotion` at debug level on start: Quickshell
+   only generates a module's qmldir once something imports it, and this makes a
+   broken config fail at startup.
 2. Folders from §4.2: `shell/{theme,components,modules,services,config,assets/icons}`.
    Empty ones get a `.gitkeep` until their first file lands.
 3. `shell/config/Config.qml`: `pragma Singleton`, root `Singleton` with
    - `reducedMotion: false`
    - `revealOnEdgeHover: false`
    - `launcherApps: []` (empty; filling it is §6 Q3, not this issue)
-   Imported elsewhere as `import qs.config`. Referenced once from `shell.qml` only if
-   needed to prove the import resolves (no visible effect).
+   Imported elsewhere as `import qs.config`.
 4. qmllint: empty `shell/.qmlls.ini` (Quickshell fills it with the managed config on
    run; gitignored per Quickshell docs because its content is machine-specific).
-   Document the exact lint command in the devlog after verifying it resolves
-   `Quickshell` and `qs.*` imports.
+   Lint with the **Qt 6** binary `/usr/lib/qt6/bin/qmllint -I <buildDir>` (the
+   exact command is in the devlog). Known exception, decided by Alex and added to
+   design doc §2.5: the singleton-qmldir warning on Quickshell singletons.
 5. Lucide: download the latest Lucide release from GitHub (into the scratchpad), copy
-   the 32 SVGs listed in `tokens.md` into `shell/assets/icons/` unchanged, plus the
+   the 32 SVGs listed in `tokens.md` into `shell/assets/icons/` unchanged (`music`
+   is `eighth-notes` upstream, saved as `music.svg`), plus the
    Lucide `LICENSE` (ISC) as `shell/assets/icons/LICENSE`. Record the release tag.
 6. `docs/dependencies.md`: pin quickshell 0.3.2, hyprland 0.57.2, qt6-declarative
-   (qmllint) 6.12.1, Lucide release; mark jq/grim/gh as installed.
-7. Verify: `qs -p shell/` starts with no errors/warnings, `qmllint` clean.
+   (qmllint) 6.12.1, Lucide 1.87.0; mark jq/grim/gh as in use.
+7. Verify: `qs -p shell/` starts with no errors (only the accepted Qt mismatch
+   warning, see devlog), `qmllint` clean apart from the known exception.
 
 ## New dependencies
 
@@ -57,4 +62,5 @@ N/A: nothing runs or draws yet. Issue-specific:
 
 ## Open questions
 
-None.
+None left. Answered by Alex: accept the Qt mismatch warning until Arch rebuilds
+quickshell; the singleton qmldir lint warning is a documented DoD exception.

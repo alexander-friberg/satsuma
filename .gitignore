@@ -1,3 +1,6 @@
 # Claude Code: personal settings and the review gate's local state
 .claude/settings.local.json
 .claude/review/
+
+# Quickshell fills this with machine-specific qmlls paths
+shell/.qmlls.ini

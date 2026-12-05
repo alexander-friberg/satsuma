@@ -68,6 +68,9 @@ Singleton {
     readonly property int pillCompactWidth: 132
     readonly property int switchSize: 76
     readonly property int switchCompactSize: 44
+    readonly property int switchGap: 8
+    readonly property int switchCompactGap: 5
+    readonly property int switchRing: 5
     readonly property int sliderCompactHeight: 38
     readonly property int rowHeight: 64
     readonly property int tileHeight: 88
@@ -141,5 +144,6 @@ Singleton {
     readonly property real scaleHover: 1.06
     readonly property real scalePress: 0.96
     readonly property real scaleHoverGlyph: 1.1
+    readonly property real scaleToggle: 0.8
     readonly property real opacityDisabled: 0.4
 }

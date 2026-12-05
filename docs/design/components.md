@@ -32,13 +32,16 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
 
 - A circular pill: outer ring `outline`, `stroke` 5, diameter `switchSize` 76
   (bar) or `switchCompactSize` 44 (cards).
-- Inside: a gap (about 8 at bar size), then a filled disc (about 48) with a thin
-  light ring (about 3):
+- Inside: a gap (`switchGap` 8 at bar size, `switchCompactGap` 5 compact), then a
+  filled disc. Disc diameter = size − 2 × (`stroke` + gap): 50 at bar size, with a
+  light ring `switchRing` 5 (fill 40); 24 at compact size, **no light ring** (as in
+  the mockup's example card):
   - ON: fill `switchOn`, ring `switchOnRing`
   - OFF: fill `switchOff`, ring `switchOffRing`
   - neutral (no on/off meaning): fill `switchNeutral`, no ring
-- Toggle animation: the inner disc scales 1 → 0.8 → 1 while its color crossfades,
-  `durFast`. The outline never changes.
+- Toggle animation: the inner disc scales 1 → `scaleToggle` 0.8 → 1 while its color
+  crossfades, `durFast` in total (down with `easeExit`, back with `easeEnter`). The
+  outline never changes. No hover state: the dip is the feedback.
 
 ## Chevron (pull up / pull down) — `Chevron.qml`
 

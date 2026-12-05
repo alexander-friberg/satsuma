@@ -33,7 +33,8 @@ with the dip-and-crossfade toggle animation. The outline never changes.
      (same `onScrim` as Pill/Chevron, §1.2).
    - `compact: bool` → `size` = `switchCompactSize` or `switchSize`.
    - Inner disc: circle centered, diameter = size − 2 × (`stroke` + gap), fill by
-     mode, light ring (bar only unless Q2 says otherwise) drawn as the disc's border.
+     mode, light ring (`switchRing`, bar size only; Alex Q2) drawn as the disc's
+     border.
    - `mode`: `"toggle"` (ON/OFF from `checked`) or `"neutral"`.
    - Controlled: `checked` is set by the owner; a click emits `toggled()` (the owner
      flips the real state, e.g. Wi-Fi). No internal state to drift from the service.
@@ -62,6 +63,9 @@ None.
 - DoD data edge cases (battery, network, …) are N/A for a base component.
 
 ## Open questions
+
+Answered by Alex (2026-12-05): Q1 yes, Q2 follow the mockup (compact: plain disc, no
+ring), Q3 yes, Q4 no hover. Recorded in tokens.md, components.md and Theme.qml.
 
 Measured from `components.png`. The bar switch on the sheet is drawn 80 wide × 76
 high (stretched sideways), so the **vertical** axis is used; it matches the token 76.

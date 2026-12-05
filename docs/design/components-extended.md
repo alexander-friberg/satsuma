@@ -16,14 +16,19 @@ value comes from [tokens.md](tokens.md).
 
 ## Slider — `Slider.qml`
 
-- Outline `outline`, `stroke` 5, fill `switchNeutral` inset inside the outline.
-- **Bar scale:** height `pillHeight` 76, radius `radiusPill`, fill inset 8.
-- **In cards:** height `sliderCompactHeight` 38, radius `radiusCard`, fill inset 5,
-  fill radius 9.
+- Outline `outline`, `stroke` 5, fill `switchNeutral` inset inside the outline. The
+  fill is always fully round (radius = half its height).
+- **Bar scale:** height `pillHeight` 76, radius `radiusPill`, fill inset
+  `sliderInset` 8. No icon or value at bar size until a bar module needs one (Alex,
+  #6; components-extended.png draws one).
+- **In cards:** height `sliderCompactHeight` 38, radius `radiusCard`, fill inset
+  `sliderCompactInset` 5 (fill radius 9).
 - Layout in cards: icon (`iconCard`) left, slider fills the width, value (`fontLabel`,
-  right-aligned, 48 wide) right.
-- Drag, click or scroll to change. Scroll steps 5%. The fill follows with `durFast`,
-  `easeExit` (no overshoot past the real value).
+  right-aligned, `sliderValueWidth` 48 wide) right, spaced `sliderGap` 16.
+- Drag, click or scroll to change. Scroll steps `scrollStep` (5%). The fill follows
+  with `durFast`, `easeExit` (no overshoot past the real value). Fill length is
+  linear in the value; while the value is above 0 it is never shorter than a circle
+  (a dot), at 0 there is no fill.
 - **Read-only variant (meter):** same shape, no interaction. Used for battery health.
 
 ## Badge — `Badge.qml`

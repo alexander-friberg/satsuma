@@ -88,7 +88,11 @@ retired: the window frame uses `outline` like everything else.
 | `switchGap` | `8` | Gap between the outline and the disc, bar size. |
 | `switchCompactGap` | `5` | Same, compact size (measured, off-grid like other component sizes). |
 | `switchRing` | `5` | Light ring around the disc, bar size only (compact has none, per the mockup). |
-| `sliderCompactHeight` | `38` | Slider inside cards (fill inset 5). |
+| `sliderCompactHeight` | `38` | Slider inside cards (fill inset `sliderCompactInset`). |
+| `sliderInset` | `8` | Bar-size slider: gap between the outline's inner edge and the fill. |
+| `sliderCompactInset` | `5` | Same, in cards. The fill is always fully round (radius = half its height, 9 in cards). |
+| `sliderValueWidth` | `48` | Value text column (`NN%`) right of a card slider. |
+| `sliderGap` | `16` | Icon ↔ track ↔ value in a card slider (components-extended.png; cards.png measures 14). |
 | `rowHeight` | `64` | List rows: networks, devices, outputs, power actions, launcher results. |
 | `tileHeight` | `88` | Profile tiles (power profile). |
 | `badgeSize` | `32` | Unread badge height / min-width. |
@@ -178,6 +182,12 @@ Lucide names used so far: `globe`, `terminal`, `folder`, `music`, `settings`,
 | `scaleCardOpen` | `0.92` | Card open: scale from this to 1 (`durNormal`, `easeEnter`); close reverses with `easeExit`. |
 | `scaleToggle` | `0.8` | Switch disc dip on toggle: down with `easeExit`, back with `easeEnter`, `durFast` in total. |
 | `opacityDisabled` | `0.4` | Content of a disabled component; the outline is unchanged. |
+
+### Input
+
+| Token | Value | Notes |
+|---|---|---|
+| `scrollStep` | `0.05` | One scroll step on a 0–1 value: ±5 percentage points, clamped (sliders; quick-settings volume / brightness, design doc §3.3). One wheel notch = 120 units of `angleDelta`; smaller deltas add up. |
 
 ### Hyprland equivalents
 

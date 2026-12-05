@@ -33,14 +33,21 @@ opener) to 1 with `easeEnter`; close = to 0 / `scaleCardOpen` with `easeExit`, t
 Transition per direction. The section spans the full card width (clip) so rows can
 draw past the padding later. The title item (search field) is reparented into a
 title slot and grows the row.
-Motion test on the real file under `qs` (scratchpad harness): open/close 2×: open
+Motion test on the real file under `qs` (scratchpad harness): open/close
+alternating (3 full pairs plus the edge phases below): open
 overshoots to ≈ 1.004 and ends at 1.000, close ends at 0.920 / opacity 0 with no
 undershoot, hidden afterwards; `closed()` fires exactly once per close, also for a
 close during the open animation and for a double `close()`; minimize: `reveal`
 1 → 0 without undershoot, height 261 → 108 (= 32 + 44 + 32); restore overshoots to
 ≈ 1.05 and settles; height 261 = 32 + 44 + 16 + 1 + 16 + 120 (dummy body) + 32.
+Edge cases (after the review, same harness): `reducedMotion: true` → open, minimize
+and close all land instantly (opacity 1 / scale 1; height 108; opacity 0, hidden),
+Config reverted after. Empty body → height 141 = 32 + 44 + 16 + 1 + 16 + 32: the
+divider keeps its `cardDividerGap` below it, then the bottom padding (by the tokens;
+no other stray gap).
 
-**Follow-up:** none
+**Follow-up:** #8: swapping `titleItem` to another item (or null) leaves the old
+item in the title slot; fine for one search field, handle it if #8 needs swapping.
 
 ## 2026-12-05 — plan review, measurements, Alex's answers
 

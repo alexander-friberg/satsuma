@@ -22,7 +22,7 @@ property or import from memory.** Look it up for the pinned version first.
 
 | Folder | Holds | May import |
 |---|---|---|
-| `shell/theme/` | `Theme.qml` singleton, mirrors `docs/design/tokens.md` | nothing from the shell |
+| `shell/theme/` | `Theme.qml` singleton, mirrors `docs/design/tokens.md` | `shell/config/` only (for `reducedMotion`, #2) |
 | `shell/components/` | Pill, Switch, Card, Slider, ListRow, … (the only things that draw outlines/fills) | Theme |
 | `shell/services/` | Data only: Battery, Network, Audio, Notifications, Hyprland state | Quickshell modules |
 | `shell/modules/` | Bar, WorkspaceDots, ArcLauncher, cards… | components, services, Theme, config |

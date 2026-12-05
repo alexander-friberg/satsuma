@@ -83,8 +83,11 @@ retired: the window frame uses `outline` like everything else.
 | `pillNarrowWidth` | `147` | Mail, power. |
 | `pillCompactHeight` | `38` | Buttons inside cards. |
 | `pillCompactWidth` | `132` | Buttons inside cards. |
-| `switchSize` | `76` | Outer ring diameter (bar scale). Inner fill ≈ 48, ring gap ≈ 8, light ring ≈ 3. |
-| `switchCompactSize` | `44` | Switch inside cards. |
+| `switchSize` | `76` | Outer ring diameter (bar scale). Inside: `switchGap`, then the disc (50 incl. `switchRing`, fill 40). |
+| `switchCompactSize` | `44` | Switch inside cards. Inside: `switchCompactGap`, then a plain disc (24), no light ring. |
+| `switchGap` | `8` | Gap between the outline and the disc, bar size. |
+| `switchCompactGap` | `5` | Same, compact size (measured, off-grid like other component sizes). |
+| `switchRing` | `5` | Light ring around the disc, bar size only (compact has none, per the mockup). |
 | `sliderCompactHeight` | `38` | Slider inside cards (fill inset 5). |
 | `rowHeight` | `64` | List rows: networks, devices, outputs, power actions, launcher results. |
 | `tileHeight` | `88` | Profile tiles (power profile). |
@@ -170,6 +173,7 @@ Lucide names used so far: `globe`, `terminal`, `folder`, `music`, `settings`,
 | `scaleHover` | `1.06` | Pill content on hover (`durFast`, `easeEnter`). |
 | `scalePress` | `0.96` | Whole Pill on press (`durFast`, `easeExit`, back with `easeEnter`). |
 | `scaleHoverGlyph` | `1.1` | IconButton glyph on hover (`durFast`, `easeEnter`). |
+| `scaleToggle` | `0.8` | Switch disc dip on toggle: down with `easeExit`, back with `easeEnter`, `durFast` in total. |
 | `opacityDisabled` | `0.4` | Content of a disabled component; the outline is unchanged. |
 
 ### Hyprland equivalents

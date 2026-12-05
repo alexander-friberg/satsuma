@@ -19,8 +19,9 @@ controls, and the open/close animation from an origin the opener sets.
 - Tokens used: `outline`, `surface`, `stroke`, `radiusCard`, `cardWidth`,
   `launcherWidth` (by the launcher, not Card), `cardPadding`, `fontFamily`,
   `fontTitle`, `fontWeight`, `text`, `divider`, `strokeDivider`, `switchCompactSize`,
-  `iconCard`, `durNormal`, `easeEnter`, `overshoot`, `easeExit`. Uses `IconButton`
-  and `Switch` (#3, #4). **Missing: see open questions.**
+  `iconCard`, `durNormal`, `easeEnter`, `overshoot`, `easeExit`, and (added for
+  this issue, Alex) `scaleCardOpen`, `cardDividerGap`, `cardControlGap`. Uses
+  `IconButton` and `Switch` (#3, #4).
 - Mockups to compare (for `visual-check`): `cards.png` (structure: title row,
   divider, body spacing; dummy bodies), `components.png` ("Example widget")
 

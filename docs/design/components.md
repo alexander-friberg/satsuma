@@ -61,7 +61,8 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
 - `outline`, `stroke` 5, about 60 × 60 each on the sheet. Built from Lucide `square`,
   `minus`, `x` at `iconCard`, rendered at a 5 px stroke (see `iconStroke`).
 - Used **only in shell cards** (top-right of a card's title row), never on app
-  windows. Expand = grow card, minimize = collapse to its title row, exit = close.
+  windows. Expand = grow card (a request; the card's module decides, see Card),
+  minimize = collapse to its title row, exit = close.
 - Hover: glyph scales to 1.1, `durFast`, `easeEnter`.
 
 ## Card — `Card.qml`

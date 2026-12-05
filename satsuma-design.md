@@ -88,6 +88,9 @@ In numbers:
 Every value comes from [`docs/design/tokens.md`](docs/design/tokens.md). Sizes are px
 at 1920 × 1080 and scale with each monitor's Hyprland scale factor. New spacing
 follows an 8 px grid. Component sizes measured from the mockups stay as measured.
+The shell runs with `QT_SCALE_FACTOR` unset, so only the Hyprland scale applies
+(a Qt scale factor in the session env would enlarge the whole shell; decided by
+Alex in #3).
 
 ---
 

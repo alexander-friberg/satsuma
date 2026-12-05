@@ -86,6 +86,9 @@ Singleton {
     readonly property int batteryLargeHeight: 58
     readonly property int batterySmallWidth: 68
     readonly property int batterySmallHeight: 28
+    readonly property int chevronWidth: 34
+    readonly property int chevronHeight: 16
+    readonly property int chevronHoverLift: 4
 
     // ── Typography ───────────────────────────────────────────────────────────
     readonly property string fontFamily: "JetBrains Mono Nerd Font"
@@ -114,6 +117,12 @@ Singleton {
         return root.iconDir + "/" + name + ".svg";
     }
 
+    // Lucide stroke width (24-unit viewBox) that renders `px` wide at `size`.
+    // Used for component glyphs, which render at `stroke` (tokens.md, iconStroke).
+    function lucideStroke(px: real, size: real): real {
+        return px * 24 / size;
+    }
+
     // ── Motion ───────────────────────────────────────────────────────────────
     // Every duration is 0 when Config.reducedMotion is true (design doc §1.3).
     // Components read durations only from here.
@@ -127,4 +136,10 @@ Singleton {
     readonly property real overshoot: 1.2
     // Disappearing, shrinking, fading.
     readonly property int easeExit: Easing.OutCubic
+
+    // ── States ───────────────────────────────────────────────────────────────
+    readonly property real scaleHover: 1.06
+    readonly property real scalePress: 0.96
+    readonly property real scaleHoverGlyph: 1.1
+    readonly property real opacityDisabled: 0.4
 }

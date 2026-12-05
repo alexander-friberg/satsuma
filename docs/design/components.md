@@ -18,7 +18,8 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
 - Radius `radiusPill` (height / 2). It is always fully round, whatever the size.
 - Sizes: bar `pillHeight` 76 × `pillWideWidth` 263 or `pillNarrowWidth` 147;
   in cards `pillCompactHeight` 38 × `pillCompactWidth` 132.
-- Content: text (`fontLabel`, `text`), one icon (`iconBar`), or a row of icons
+- Content: text (`fontLabel`, `text`), one icon (`iconBar` in the bar, `iconRow` in
+  compact pills), or a row of icons
   (the quick-settings group is one Pill holding four icons).
 - States:
   - hover: content scales to 1.06, `durFast`, `easeEnter`
@@ -49,11 +50,13 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
 ## Hamburger menu — `IconButton.qml` (glyph `menu`)
 
 - Three bars, `outline`, `stroke` 5, rounded caps, about 62 × 52 on the sheet.
+  Built from Lucide `menu` at `iconCard`, rendered at a 5 px stroke (see `iconStroke`).
 - Used **only inside shell cards** to open card-level options.
 
 ## Expand / minimize / exit — `IconButton.qml` (glyphs `square`, `minus`, `x`)
 
-- `outline`, `stroke` 5, about 60 × 60 each.
+- `outline`, `stroke` 5, about 60 × 60 each on the sheet. Built from Lucide `square`,
+  `minus`, `x` at `iconCard`, rendered at a 5 px stroke (see `iconStroke`).
 - Used **only in shell cards** (top-right of a card's title row), never on app
   windows. Expand = grow card, minimize = collapse to its title row, exit = close.
 - Hover: glyph scales to 1.1, `durFast`, `easeEnter`.

@@ -1,0 +1,87 @@
+# components.png — design language sheet
+
+![components](components.png)
+
+The base building blocks. Every bar module and card is assembled from these; nothing
+draws its own outline or fill outside this set. Each entry maps to one reusable QML
+component in `shell/components/`.
+
+All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d2d`).
+
+---
+
+## Pill button — `Pill.qml`
+
+"Button with text" on the sheet.
+
+- Outline `outline`, `stroke` 5, fill transparent (shows whatever is behind it).
+- Radius `radiusPill` (height / 2). It is always fully round, whatever the size.
+- Sizes: bar `pillHeight` 76 × `pillWideWidth` 263 or `pillNarrowWidth` 147;
+  in cards `pillCompactHeight` 38 × `pillCompactWidth` 132.
+- Content: text (`fontLabel`, `text`), one icon (`iconBar`), or a row of icons
+  (the quick-settings group is one Pill holding four icons).
+- States:
+  - hover: content scales to 1.06, `durFast`, `easeEnter`
+  - press: whole pill scales to 0.96, `durFast`, `easeExit`, then back with `easeEnter`
+  - disabled: content at 40% opacity, outline unchanged
+
+## Switch — `Switch.qml`
+
+"On / Off switches, can be white if just general switch".
+
+- A circular pill: outer ring `outline`, `stroke` 5, diameter `switchSize` 76
+  (bar) or `switchCompactSize` 44 (cards).
+- Inside: a gap (about 8 at bar size), then a filled disc (about 48) with a thin
+  light ring (about 3):
+  - ON: fill `switchOn`, ring `switchOnRing`
+  - OFF: fill `switchOff`, ring `switchOffRing`
+  - neutral (no on/off meaning): fill `switchNeutral`, no ring
+- Toggle animation: the inner disc scales 1 → 0.8 → 1 while its color crossfades,
+  `durFast`. The outline never changes.
+
+## Chevron (pull up / pull down) — `Chevron.qml`
+
+- Two strokes, `outline`, `stroke` 5, rounded caps. About 70 × 38 on the sheet,
+  about 34 × 16 in the inactive bar.
+- Up = "open / expand", down = "close / collapse". Flip with a 180° rotation,
+  `durNormal`, `easeEnter`, rather than swapping glyphs.
+
+## Hamburger menu — `IconButton.qml` (glyph `menu`)
+
+- Three bars, `outline`, `stroke` 5, rounded caps, about 62 × 52 on the sheet.
+- Used **only inside shell cards** to open card-level options.
+
+## Expand / minimize / exit — `IconButton.qml` (glyphs `square`, `minus`, `x`)
+
+- `outline`, `stroke` 5, about 60 × 60 each.
+- Used **only in shell cards** (top-right of a card's title row), never on app
+  windows. Expand = grow card, minimize = collapse to its title row, exit = close.
+- Hover: glyph scales to 1.1, `durFast`, `easeEnter`.
+
+## Card — `Card.qml`
+
+"Example widget" on the sheet.
+
+- Outline `outline`, `stroke` 5, radius `radiusCard` 20, fill `surface`.
+- Reference size `cardWidth` 404 × 468; height follows content.
+- Layout from top:
+  1. Title: `fontTitle` 32, `text`, padding `cardPadding` 32. Toggle cards put their
+     master switch here instead of the close `x`; the launcher puts its search field
+     here instead of a title (see [cards.md](cards.md))
+  2. Divider: `strokeDivider` 1, `divider` color, inset by `cardPadding`
+  3. Body: compact Pills, compact Switches, lists, sliders, spaced on the 8px grid
+- Optional title-row controls on the right: window controls and/or hamburger.
+- Open: scale 0.92 → 1 and opacity 0 → 1 from the button that opened it,
+  `durNormal`, `easeEnter`. Close: reverse with `easeExit`.
+
+---
+
+## More components
+
+Slider, badge, search field, list row, notification item and profile tile are on the
+second sheet: [components-extended.md](components-extended.md). It also defines the
+**inner radius rule**: anything inside a card uses `radiusCard` (20) instead of
+`radiusPill`, except the launcher search field.
+
+Pills and switches on *this* sheet keep `radiusPill` when used in the bar. Compact
+Pills inside cards follow the inner radius rule.

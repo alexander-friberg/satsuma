@@ -1,0 +1,3 @@
+# Claude Code: personal settings and the review gate's local state
+.claude/settings.local.json
+.claude/review/

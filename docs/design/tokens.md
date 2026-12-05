@@ -1,0 +1,171 @@
+# Design tokens
+
+The single source of truth for every color, size, font and timing in Satsuma.
+`shell/theme/Theme.qml` mirrors this file one-to-one, and the Hyprland Lua config
+takes its values from here too. If a value is not in this file, it does not exist
+yet: add it here first (and note it in the devlog), then use it.
+
+All sizes are **px at 1920×1080** and scale with each monitor's Hyprland scale factor.
+Values were measured from the mockups in this folder.
+
+> Qt color note: QML writes alpha first, `#AARRGGBB`. Hyprland writes `rgba(RRGGBBAA)`.
+
+---
+
+## Color
+
+### Outline (rule 1.2: one outline color)
+
+| Token | Value | Notes |
+|---|---|---|
+| `outline` | `#909090` | Every component outline, the arc, the window border. |
+| `outlineInBar` | `#d9909090` | Same color at 85% opacity, used over the bar's dark scrim (reads ≈ `#7f8081` / `#8a8a8b` in the mockup). |
+
+There is **no accent outline**. The cream frame in `bar-inactive.png` (`#ccc6a5`) is
+retired: the window frame uses `outline` like everything else.
+
+### Surfaces
+
+| Token | Value | Notes |
+|---|---|---|
+| `surface` | `#2d2d2d` | Fill for cards, popups and the launcher card. |
+| `scrim` | `#0f0f12` | Bottom stop of the bar gradient. Gradient runs from fully transparent to `scrim`, bottom-anchored. |
+| `wallpaperDim` | `#66000000` | Black at 40% laid over the blurred wallpaper in the active state. Tune by eye, not by mockup (the mockup blur is baked in). |
+
+### Content (color lives only *inside* components)
+
+| Token | Value | Notes |
+|---|---|---|
+| `text` | `#ffffff` | All text and icons. |
+| `textMuted` | `#a6a6a6` | Secondary text: timestamps, notification bodies, status ("connected"), placeholders, hints. 5.7:1 on `surface`. Not an outline color. |
+| `divider` | `#ffffff` | 1px rule under card titles. |
+| `switchOn` | `#6d9863` | ON fill. |
+| `switchOnRing` | `#b2c8ac` | Thin light ring just inside the ON fill. |
+| `switchOff` | `#986363` | OFF fill. Also the battery-low color. |
+| `switchOffRing` | `#c8acac` | Thin light ring just inside the OFF fill. |
+| `switchNeutral` | `#d9d9d9` | Fill for a general switch with no on/off meaning. |
+| `dotActive` | `#d9d9d9` | Current workspace dot. |
+| `dotInactive` | `#575757` | Other occupied workspace dots. |
+| `batteryLow` | → `switchOff` | Battery below 15%. Alias, not a new color. |
+
+---
+
+## Stroke and radius
+
+| Token | Value | Used by |
+|---|---|---|
+| `stroke` | `5` | All component outlines, the arc. |
+| `strokeFrame` | `6` | Hyprland window border (`general.border_size`). |
+| `strokeDivider` | `1` | Card title rule. |
+| `radiusPill` | `height / 2` | Elements **in the bar**: mail, quick-settings group, power, bar-scale slider. Also the launcher search field. Always fully round, never a fixed number. |
+| `radiusCard` | `20` | Cards, popups, launcher card, **and every element inside a card** (rows, sliders, buttons, tiles); see the inner radius rule in components-extended.md. |
+| `radiusSwitch` | `size / 2` | Switches are always circles, in the bar or in cards. |
+| `radiusFrame` | `56` | Windows (`decoration.rounding`). |
+
+---
+
+## Spacing and layout
+
+| Token | Value | Notes |
+|---|---|---|
+| `grid` | `8` | Every *new* gap, padding and offset is a multiple of 8. Component dimensions below are the measured mockup values and are kept as-is. |
+| `marginX` | `56` | Left/right distance from screen edge to the outermost bar element. |
+| `marginBottom` | `40` | Screen bottom to the bottom of the bar pills. |
+| `marginTop` | `24` | Screen top to the top of the workspace dots. |
+| `gapBar` | `56` | Default horizontal gap between bar groups. |
+
+### Component sizes
+
+| Token | Value | Notes |
+|---|---|---|
+| `pillHeight` | `76` | Bar pills (mail, quick settings, power). |
+| `pillWideWidth` | `263` | Quick-settings pill; "button with text". |
+| `pillNarrowWidth` | `147` | Mail, power. |
+| `pillCompactHeight` | `38` | Buttons inside cards. |
+| `pillCompactWidth` | `132` | Buttons inside cards. |
+| `switchSize` | `76` | Outer ring diameter (bar scale). Inner fill ≈ 48, ring gap ≈ 8, light ring ≈ 3. |
+| `switchCompactSize` | `44` | Switch inside cards. |
+| `sliderCompactHeight` | `38` | Slider inside cards (fill inset 5). |
+| `rowHeight` | `64` | List rows: networks, devices, outputs, power actions, launcher results. |
+| `tileHeight` | `88` | Profile tiles (power profile). |
+| `badgeSize` | `32` | Unread badge height / min-width. |
+| `launcherWidth` | `640` | App launcher card. |
+| `cardOffset` | `24` | Gap between a card's bottom and the bar pills it opened from. |
+| `cardWidth` | `404` | Reference card from `components.png`; cards may grow, radius and stroke do not change. |
+| `cardPadding` | `32` | Inner padding (rounded to grid; measured ≈ 27–35). |
+| `dotSize` | `38` | Workspace dot diameter. |
+| `dotPitch` | `94` | Center-to-center (gap 56). |
+| `arcWidth` | `600` | Active arc chord, centered on screen. |
+| `arcHeight` | `80` | Rise from chord ends to apex. |
+| `arcPeekWidth` | `416` | Inactive state: visible width of the arc peeking up from the screen edge. |
+| `batteryLarge` | `124 × 58` | Active bar battery. |
+| `batterySmall` | `68 × 28` | Inactive compact status battery. |
+
+---
+
+## Typography
+
+| Token | Value | Notes |
+|---|---|---|
+| `fontFamily` | `JetBrains Mono Nerd Font` | Single family for everything. |
+| `fontClockLarge` | `64` | Active-state clock (centered under the arc). |
+| `fontClockSmall` | `36` | Inactive compact status clock. |
+| `fontTitle` | `32` | Card titles. |
+| `fontLabel` | `18` | Labels, list rows, notification app name. |
+| `fontSearch` | `22` | Launcher search input. |
+| `fontSmall` | `15` | `textMuted` lines: notification body, status, sub-labels. |
+| `fontTiny` | `14` | Ages, tile labels, key hints. |
+| `fontBadge` | `16`, bold | Badge digits; the only bold text. |
+| `fontWeight` | `Regular` | Everything except badge digits. |
+
+> The mockups were drawn in a proportional font. Mono glyphs are wider, so check the
+> clock and card titles against the mockups once implemented and adjust size, not
+> family.
+
+---
+
+## Icons
+
+| Token | Value | Notes |
+|---|---|---|
+| `iconSet` | Lucide (SVG, bundled in `shell/assets/icons/`) | |
+| `iconStroke` | `2` | Lucide units (24-unit viewbox). |
+| `iconLauncher` | `52` | Icons on the arc. |
+| `iconBar` | `44` | Quick settings, mail, power, compact status. |
+| `iconCard` | `32` | Window controls, hamburger, slider icons, search icon. |
+| `iconRow` | `28` | Icons in list rows, notification items, profile tiles. |
+
+Icons are colored `text`. The chevron, hamburger and window-control glyphs in
+`components.png` are drawn in `outline` (they are component parts, not content).
+
+Lucide names used so far: `globe`, `terminal`, `folder`, `music`, `settings`,
+`bluetooth`, `wifi`, `volume-2`, `sun`, `power`, `mail`, `battery`,
+`battery-charging`, `chevron-up`, `chevron-down`, `menu`, `square`, `minus`, `x`,
+`search`, `lock`, `log-out`, `moon`, `rotate-cw`, `headphones`, `speaker`, `keyboard`,
+`smartphone`, `download`, `leaf`, `scale`, `zap`.
+
+---
+
+## Motion
+
+| Token | Value | Notes |
+|---|---|---|
+| `durFast` | `150` ms | Hovers, presses, switch toggles. |
+| `durNormal` | `250` ms | Opening/closing cards, state changes. |
+| `durMax` | `350` ms | Hard ceiling. Nothing takes longer, ever. |
+| `stagger` | `30` ms | Delay between items in a sequence (arc icons, list items). |
+| `easeEnter` | `Easing.OutBack`, overshoot `1.2` | Anything appearing, growing or moving into place. |
+| `easeExit` | `Easing.OutCubic` | Anything disappearing, shrinking or fading. |
+| `reducedMotion` | `false` | When `true`, every duration above is treated as `0`. Components read durations through Theme so this works everywhere. |
+
+`Easing.Linear` is not allowed (rule 1.3).
+
+### Hyprland equivalents
+
+Hyprland `speed` is in deciseconds (1 = 100 ms).
+
+| Token | Hyprland |
+|---|---|
+| `easeEnter` | curve `satsuma_enter`, bezier `0.34, 1.56, 0.64, 1` |
+| `easeExit` | curve `satsuma_exit`, bezier `0.33, 1, 0.68, 1` (cubic ease-out) |
+| `durFast` / `durNormal` / `durMax` | speed `1.5` / `2.5` / `3.5` |

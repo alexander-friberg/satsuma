@@ -1,0 +1,62 @@
+---
+name: hyprland-lua
+description: How to change Satsuma's Hyprland config (Lua API, 0.55+) safely - token mapping, layer rules for the shell, checking and reloading without breaking Alex's session. Use whenever touching anything under hypr/.
+---
+
+# Hyprland Lua config in Satsuma
+
+Hyprland moved its config to Lua in 0.55 and the API is still changing. **Never write
+`hl.*` calls from memory.**
+
+## 0. Know the version
+
+- `hyprctl version` for the installed version; the tested version is in
+  `docs/dependencies.md`.
+- Use the wiki for that version: `https://wiki.hypr.land/<version>/...` (pages for
+  older versions are kept under versioned paths). Search the wiki before guessing a
+  field name.
+
+## 1. Layout
+
+- `hypr/` holds Satsuma's Lua modules (e.g. `appearance.lua`, `animations.lua`,
+  `rules.lua`, `binds.lua`), loaded with `require`.
+- Alex's own `~/.config/hypr/hyprland.lua` decides whether and how these modules are
+  loaded. **Never edit files outside the repo.** If the repo modules need to be wired
+  in, tell Alex the exact line(s) to add, and stop.
+
+## 2. Values come from tokens
+
+| Token | Hyprland |
+|---|---|
+| `strokeFrame` 6 | `general.border_size` |
+| `outline` `#909090` | `general["col.active_border"]`, `general["col.inactive_border"]` (`rgba(909090ff)`) |
+| `radiusFrame` 56 | `decoration.rounding` |
+| `easeEnter` / `easeExit` | curves `satsuma_enter` / `satsuma_exit` via `hl.curve` (beziers in tokens.md) |
+| `durFast` / `durNormal` / `durMax` | animation `speed` 1.5 / 2.5 / 3.5 (deciseconds) |
+
+Same rule as QML: a value not in `tokens.md` gets added there first, with Alex's OK.
+
+## 3. Shell layers
+
+Shell surfaces have fixed namespaces: `satsuma-bar`, `satsuma-overlay`,
+`satsuma-card`, `satsuma-launcher`. Layer rules (`hl.layer_rule`) target these, e.g.
+blur on `satsuma-overlay`. Check the current layer-rule effect names in the wiki;
+`hyprctl layers` shows the live namespaces.
+
+## 4. Keybinds that call the shell
+
+Binds run `qs -p <repo>/shell ipc call satsuma <function>` (see `quickshell-qml` §5).
+Don't take a key combination Alex already uses: check `hyprctl binds` first, and any
+new keybind is a question for Alex (design doc §6).
+
+## 5. Apply safely (it's Alex's live session)
+
+1. Read back your Lua for syntax mistakes before applying anything.
+2. `hyprctl reload` applies it. This **asks Alex** (permission rule): say what
+   changed and why before running it.
+3. Right after: `hyprctl configerrors`. Any error: revert the change immediately,
+   reload again, and log it in the devlog.
+4. Check the effect (`hyprctl getoption <option>` where available, or `visual-check`).
+
+Never disable animations, blur or input settings globally to "test something"
+without asking.

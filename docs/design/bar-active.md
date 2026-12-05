@@ -1,0 +1,77 @@
+# bar-active.png — active state (shell overlay)
+
+![bar-active](bar-active.png)
+
+The shell's open state. The user has pulled the bar up: the desktop behind is
+blurred and dimmed, and the full bar with the arc launcher is shown.
+
+Values reference [tokens.md](tokens.md). Canvas 1920 × 1080.
+
+---
+
+## Background
+
+- The wallpaper and any windows are blurred by **Hyprland's layer blur** on the shell's
+  overlay layer, then dimmed with `wallpaperDim`.
+- The faint rounded rectangle visible in the mockup is the **window frame**
+  (Hyprland border, `outline`, `strokeFrame` 6, `radiusFrame` 56) seen through the
+  blur. The shell does not draw it.
+- Bottom of screen: `scrim` gradient (transparent → `#0f0f12`) behind the bar so
+  outlines stay readable on bright wallpapers.
+
+## Layout (left → right along the bottom)
+
+All bottom elements sit `marginBottom` 40 from the screen bottom, vertically
+centered on the same line.
+
+| Element | Position | Size | Content |
+|---|---|---|---|
+| Battery | x = `marginX` 56 | `batteryLarge` 124 × 58 | Four white segments in a white outline plus a nub. Hidden when the machine has no battery. Click opens the Battery card. |
+| Mail (notification center) | about 72 right of battery | Pill `pillNarrowWidth` 147 × 76 | Lucide `mail`, `iconBar`. Unread-count badge (see components). |
+| Arc launcher | centered at x = 960 | chord `arcWidth` 600, rise `arcHeight` 80, `stroke` 5, `outlineInBar` | 5 icons above the arc, see below. |
+| Clock | centered under the arc apex | `fontClockLarge` 64 | `HH:mm`, 24-hour. |
+| Quick settings | right group | Pill 263 × 76 | `bluetooth`, `wifi`, `volume-2`, `sun` at `iconBar`, evenly spaced. |
+| Power | x = 1920 − `marginX` − 147 | Pill 147 × 76 | Lucide `power`. |
+
+Top center: workspace dots (see bar-inactive.md, identical in both states).
+
+## Arc launcher
+
+- Five slots placed along a curve parallel to the arc, about 40 px above it, at equal
+  angle steps. The center slot is highest, the outer two sit near the chord ends.
+- Slots, left → right: browser (`globe`), terminal (`terminal`), files (`folder`),
+  music (`music`), settings (`settings`). Icons at `iconLauncher` 52, color `text`.
+- The apps are set in a config list (`shell/config/launcher.json` or similar). Changing
+  an app does not touch the component.
+- Hover: icon lifts 8 px along the arc's normal and scales to 1.1, `durFast`,
+  `easeEnter`. Click: launch the app, then return to the inactive state.
+
+## Interactions
+
+| Target | Click | Scroll | Right-click |
+|---|---|---|---|
+| Battery | Open Battery card (health, power profile) | – | – |
+| Mail | Open notification card | – | – |
+| Bluetooth / Wi-Fi icon | Toggle on/off | – | Open detail card |
+| Volume icon | Toggle mute (icon shows muted state) | Adjust ±5% | Open Volume card |
+| Brightness icon | Toggle night mode (icon swaps `sun` → `moon`) | Adjust ±5% | Open Brightness card |
+| Power | Open Power card (lock, log out, suspend, reboot, shut down; each acts immediately, no confirmation) | – | – |
+| Arc icon | Launch app, close overlay | – | – |
+| Empty area / `Esc` | Close overlay | – | – |
+
+Cards open above the element that opened them, using `Card.qml`. All cards:
+[cards.md](cards.md). Placement in context: [context-volume-card.md](context-volume-card.md).
+
+## Transition: inactive → active (total ≤ `durMax`)
+
+1. **0 ms**: blur and dim fade in (`durNormal`, `easeEnter`). Scrim fades in.
+2. **0 ms**: the arc rises from its peek position to full height (`durNormal`,
+   `easeEnter`). The chevron fades out (`durFast`, `easeExit`).
+3. **+60 ms**: arc icons rise into place one by one, `stagger` 30 ms, each
+   `durFast`, `easeEnter` (so the last one finishes at 60 + 4·30 + 150 = 330 ms).
+4. **0 ms**: the clock moves from bottom-left to center under the arc and grows from
+   `fontClockSmall` to `fontClockLarge` (`durNormal`, `easeEnter`). The compact
+   battery and Wi-Fi fade out as the large battery, mail, quick settings and power fade
+   and slide up 16 px into place.
+
+Active → inactive runs the same steps in reverse using `easeExit`, without stagger.

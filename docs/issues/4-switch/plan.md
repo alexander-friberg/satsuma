@@ -35,7 +35,9 @@ with the dip-and-crossfade toggle animation. The outline never changes.
    - Inner disc: circle centered, diameter = size − 2 × (`stroke` + gap), fill by
      mode, light ring (`switchRing`, bar size only; Alex Q2) drawn as the disc's
      border.
-   - `mode`: `"toggle"` (ON/OFF from `checked`) or `"neutral"`.
+   - `neutral: bool` (default false): false = ON/OFF from `checked`, true = general
+     switch (`switchNeutral`, no ring). Built as a bool rather than a `mode` string:
+     there are only two modes, and a bool can't be misspelled.
    - Controlled: `checked` is set by the owner; a click emits `toggled()` (the owner
      flips the real state, e.g. Wi-Fi). No internal state to drift from the service.
    - Toggle animation (Q3): when `checked` changes, the disc dips to the toggle scale
@@ -46,8 +48,8 @@ with the dip-and-crossfade toggle animation. The outline never changes.
      explicit `SequentialAnimation` started from `onCheckedChanged` (not a Behavior
      with conditional easing, see #3 devlog).
    - Disabled: disc at `opacityDisabled`, outline unchanged (same as Pill).
-3. Preview in the scratchpad (as in #3), visual check against `components.png`, plus
-   the alternating easing test from #3 adapted to the toggle.
+3. Preview in the scratchpad (as in #3, `QT_SCALE_FACTOR` unset), visual check
+   against `components.png`, plus a toggle motion test on the real file (devlog).
 
 ## New dependencies
 

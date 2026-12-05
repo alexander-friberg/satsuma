@@ -117,6 +117,12 @@ Singleton {
         return root.iconDir + "/" + name + ".svg";
     }
 
+    // Lucide stroke width (24-unit viewBox) that renders `px` wide at `size`.
+    // Used for component glyphs, which render at `stroke` (tokens.md, iconStroke).
+    function lucideStroke(px: real, size: real): real {
+        return px * 24 / size;
+    }
+
     // ── Motion ───────────────────────────────────────────────────────────────
     // Every duration is 0 when Config.reducedMotion is true (design doc §1.3).
     // Components read durations only from here.

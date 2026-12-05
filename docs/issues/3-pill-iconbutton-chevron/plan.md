@@ -37,6 +37,8 @@ Theme.
    `stroke * 24 / size`, 3.75 at `iconCard` 32; Alex, Q3). Rendering approach
    (`VectorImage`, `MultiEffect` colorization, or drawing the SVG paths with
    `QtQuick.Shapes`) is decided by trying them for crisp output and logged.
+   **Built:** SVG text via `FileView`, recolored and re-stroked, shown as a data-URL
+   `Image` (see devlog). Stroke conversion via `Theme.lucideStroke(px, size)`.
 2. `components/Pill.qml`:
    - `Rectangle`, transparent fill, `border.width: Theme.stroke`,
      `border.color: onScrim ? Theme.outlineInBar : Theme.outline`. `onScrim: bool`
@@ -66,9 +68,10 @@ Theme.
    `outlineInBar`). `direction: "up" | "down"` → rotation 0/180, `Behavior` with
    `durNormal`, `easeEnter`. Hover: lifts `chevronHoverLift`, `durFast`, `easeEnter`
    (Alex Q5).
-5. Dev preview (not shipped): a throwaway `PanelWindow` on the test workspace that
-   shows each component in every state, for `visual-check`. Lives in the scratchpad
-   and is run with `qs -p <file>`, so nothing lands in `shell/`.
+5. Dev preview (not shipped): a throwaway layer-shell `PanelWindow`
+   (`satsuma-preview`, top-right corner, so no workspace switch is needed) showing
+   each component's static states, for `visual-check`. Lives in the scratchpad as a
+   config that symlinks `shell/`'s folders, so nothing lands in the repo.
 6. Visual check against `components.png`, screenshots into the issue folder.
 7. Remove `shell/components/.gitkeep`.
 

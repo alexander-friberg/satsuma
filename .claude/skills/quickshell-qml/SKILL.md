@@ -79,7 +79,8 @@ Keep handler functions thin: they call into a module or service.
 
 ## 6. Run, reload, debug
 
-- Run the dev shell from the repo root: `qs -p shell/` (in the background). Quickshell
+- Run the dev shell from the repo root: `env -u QT_SCALE_FACTOR qs -p shell/` (in the
+  background; design doc §1.5: only the Hyprland scale applies). Quickshell
   reloads when files change. Watch its output for QML errors after every save.
 - Alex's real bar (Waybar) may run at the same time during development. Don't kill it.
 - Lint every changed file: `qmllint <files>`. Warnings count as failures (DoD §2.5).

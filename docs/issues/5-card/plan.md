@@ -36,7 +36,7 @@ controls, and the open/close animation from an origin the opener sets.
    - Padding `cardPadding` 32 from the outer edge for the title row, divider and
      non-row body content (measured 32 at the top and sides; the bottom measures
      ≈ 23–27, within tokens.md's "≈ 27–35, rounded to 32", so 32 is kept). List rows
-     are inset differently (Q2).
+     draw past the padding to 20 from the outer edge (Alex Q2; done by ListRow, #7).
    - Title row: height follows its content, minimum `switchCompactSize` 44 (derived:
      the compact switch is the tallest standard control; the `x` and the switch
      share the row center in cards.png). The launcher's search field (`pillHeight`
@@ -49,9 +49,10 @@ controls, and the open/close animation from an origin the opener sets.
        missing Bluetooth adapter can disable it), or `"none"`;
      - optional controls before it: `showWindowControls` (square, minus, then the
        `x` as "exit", left → right as drawn in components.png), `showMenu`
-       (hamburger; position Q3);
-     - the title elides when it would reach the controls (gap: Q3).
-   - Divider: `strokeDivider` in `divider`, inset `cardPadding`, gaps per Q2.
+       (hamburger, left of the trio; Alex Q3), spaced `cardControlGap`;
+     - the title elides when it would reach the controls (`cardControlGap`).
+   - Divider: `strokeDivider` in `divider`, inset `cardPadding`, `cardDividerGap`
+     above and below.
    - Body: `default property alias` into an `Item` below the divider. Spacing
      between body items belongs to each card's module (bodies differ: rows, sliders,
      tiles); Card only places the body (Q2).
@@ -84,6 +85,13 @@ None.
 - Monitor scale 1.6.
 
 ## Open questions
+
+Answered by Alex (2026-12-05): Q1 yes (`scaleCardOpen` 0.92); Q2 **16 above** the
+divider, 16 below as proposed → one token `cardDividerGap` 16; **rows draw past** the
+32 padding (body stays at `cardPadding`; the 20 px row inset is ListRow's job, #7,
+no Card token); Q3 yes (`cardControlGap` 16, hamburger left of the trio); Q4 yes
+(Card emits `expandRequested()`, implements minimize). Recorded in tokens.md,
+components.md and Theme.qml.
 
 Measured from `cards.png` and `context-launcher.png` (first review caught that my
 first measurement used only the Volume card):

@@ -79,6 +79,8 @@ Singleton {
     readonly property int cardOffset: 24
     readonly property int cardWidth: 404
     readonly property int cardPadding: 32
+    readonly property int cardDividerGap: 16
+    readonly property int cardControlGap: 16
     readonly property int dotSize: 38
     readonly property int dotPitch: 94
     readonly property int arcWidth: 600
@@ -144,6 +146,7 @@ Singleton {
     readonly property real scaleHover: 1.06
     readonly property real scalePress: 0.96
     readonly property real scaleHoverGlyph: 1.1
+    readonly property real scaleCardOpen: 0.92
     readonly property real scaleToggle: 0.8
     readonly property real opacityDisabled: 0.4
 }

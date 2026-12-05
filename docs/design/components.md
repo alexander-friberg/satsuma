@@ -61,7 +61,8 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
 - `outline`, `stroke` 5, about 60 × 60 each on the sheet. Built from Lucide `square`,
   `minus`, `x` at `iconCard`, rendered at a 5 px stroke (see `iconStroke`).
 - Used **only in shell cards** (top-right of a card's title row), never on app
-  windows. Expand = grow card, minimize = collapse to its title row, exit = close.
+  windows. Expand = grow card (a request; the card's module decides, see Card),
+  minimize = collapse to its title row, exit = close.
 - Hover: glyph scales to 1.1, `durFast`, `easeEnter`.
 
 ## Card — `Card.qml`
@@ -76,9 +77,19 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
      here instead of a title (see [cards.md](cards.md))
   2. Divider: `strokeDivider` 1, `divider` color, inset by `cardPadding`
   3. Body: compact Pills, compact Switches, lists, sliders, spaced on the 8px grid
-- Optional title-row controls on the right: window controls and/or hamburger.
-- Open: scale 0.92 → 1 and opacity 0 → 1 from the button that opened it,
-  `durNormal`, `easeEnter`. Close: reverse with `easeExit`.
+- Title row height follows its content, at least `switchCompactSize` 44 (the
+  launcher's 76 search field makes it taller). Divider gap `cardDividerGap` 16 above
+  and below; spacing between body items belongs to each card's body. List rows draw
+  past `cardPadding` to 20 from the outer edge.
+- Optional title-row controls on the right: hamburger, then window controls
+  (square, minus, x; the `x` is "exit", so it isn't doubled). Spaced
+  `cardControlGap` 16, also between the title and the first control; the title
+  elides. On toggle cards the switch stays rightmost.
+- Expand emits a request; what "grow" means is up to the card's module. Minimize
+  collapses the card to its title row (`durNormal`, `easeExit`; restore
+  `easeEnter`).
+- Open: scale `scaleCardOpen` 0.92 → 1 and opacity 0 → 1 from the button that
+  opened it, `durNormal`, `easeEnter`. Close: reverse with `easeExit`.
 
 ---
 

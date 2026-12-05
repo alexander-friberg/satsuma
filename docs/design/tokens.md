@@ -95,7 +95,9 @@ retired: the window frame uses `outline` like everything else.
 | `launcherWidth` | `640` | App launcher card. |
 | `cardOffset` | `24` | Gap between a card's bottom and the bar pills it opened from. |
 | `cardWidth` | `404` | Reference card from `components.png`; cards may grow, radius and stroke do not change. |
-| `cardPadding` | `32` | Inner padding (rounded to grid; measured ≈ 27–35). |
+| `cardPadding` | `32` | Inner padding (rounded to grid; measured ≈ 27–35). List rows draw past it to 20 from the card's outer edge (cards.png; Alex, #5). |
+| `cardDividerGap` | `16` | Title row → divider and divider → body (measured 20 / 16–24; Alex, #5). A body that needs more space adds it itself. |
+| `cardControlGap` | `16` | Between title-row controls, and between the title and the first control. |
 | `dotSize` | `38` | Workspace dot diameter. |
 | `dotPitch` | `94` | Center-to-center (gap 56). |
 | `arcWidth` | `600` | Active arc chord, centered on screen. |
@@ -173,6 +175,7 @@ Lucide names used so far: `globe`, `terminal`, `folder`, `music`, `settings`,
 | `scaleHover` | `1.06` | Pill content on hover (`durFast`, `easeEnter`). |
 | `scalePress` | `0.96` | Whole Pill on press (`durFast`, `easeExit`, back with `easeEnter`). |
 | `scaleHoverGlyph` | `1.1` | IconButton glyph on hover (`durFast`, `easeEnter`). |
+| `scaleCardOpen` | `0.92` | Card open: scale from this to 1 (`durNormal`, `easeEnter`); close reverses with `easeExit`. |
 | `scaleToggle` | `0.8` | Switch disc dip on toggle: down with `easeExit`, back with `easeEnter`, `durFast` in total. |
 | `opacityDisabled` | `0.4` | Content of a disabled component; the outline is unchanged. |
 

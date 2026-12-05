@@ -18,7 +18,8 @@ meter variant (same look, no input).
 - Tokens used: `outline`, `outlineInBar`, `stroke`, `switchNeutral`, `pillHeight`,
   `radiusPill()`, `sliderCompactHeight`, `radiusCard`, `iconCard`, `fontLabel`,
   `fontFamily`, `fontWeight`, `text`, `durFast`, `easeExit`, `opacityDisabled`,
-  `icon()`. **Missing: see open questions.**
+  `icon()`, and (added for this issue, Alex) `sliderInset`, `sliderCompactInset`,
+  `sliderValueWidth`, `sliderGap`, `scrollStep`.
 - Mockups to compare (for `visual-check`): `components-extended.png` (Slider),
   `cards.png` (Volume / Brightness rows, Battery health meter)
 
@@ -55,7 +56,7 @@ meter variant (same look, no input).
    - Optional card layout (components-extended.md): `icon` (Lucide name, `iconCard`)
      left, track in the middle, `showValue` → value text (`fontLabel`, `text`,
      right-aligned, `sliderValueWidth`) right, as `NN%`. Gaps `sliderGap` 16 (Alex
-     Q2). Bar size: Q4.
+     Q2). Bar size: no icon, no value (Alex Q4).
    - `readOnly: bool` → the meter: same look, no MouseArea / wheel.
    - Disabled: fill and content at `opacityDisabled`, outline unchanged (as Pill).
 3. Preview in the scratchpad (copied config folder for `reducedMotion` tests, not the
@@ -99,7 +100,8 @@ Answered by Alex (2026-12-05):
    shows; the track ends up 4 px shorter than in cards.png (2 × 2).
 3. **Dot**: `max(fill height, value × width)` while `value > 0`, nothing at 0.
 
-Still open:
+Answered by Alex (2026-12-05): Q4 **(b)**, no icon slot at bar size for now.
+
 4. **Icon at bar size.** components-extended.png draws the bar-scale slider with an
    icon (≈ 44, ≈ 24 from the track); components-extended.md only describes the
    icon layout "in cards", and no bar mockup uses a bar-scale slider yet (tokens.md

@@ -72,6 +72,10 @@ Singleton {
     readonly property int switchCompactGap: 5
     readonly property int switchRing: 5
     readonly property int sliderCompactHeight: 38
+    readonly property int sliderInset: 8
+    readonly property int sliderCompactInset: 5
+    readonly property int sliderValueWidth: 48
+    readonly property int sliderGap: 16
     readonly property int rowHeight: 64
     readonly property int tileHeight: 88
     readonly property int badgeSize: 32
@@ -149,4 +153,7 @@ Singleton {
     readonly property real scaleCardOpen: 0.92
     readonly property real scaleToggle: 0.8
     readonly property real opacityDisabled: 0.4
+
+    // ── Input ────────────────────────────────────────────────────────────────
+    readonly property real scrollStep: 0.05
 }

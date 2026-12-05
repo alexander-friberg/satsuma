@@ -8,6 +8,20 @@ Newest entry first.
 
 ---
 
+## 2026-12-05 — Alex: Q5, Q6; tokens added
+
+**What happened:** Alex answered Q5 (`chevronHoverLift` 4) and Q6 (`iconRow` 28 in
+compact pills).
+
+**Why / decision:** added to tokens.md: `chevronWidth` 34, `chevronHeight` 16,
+`chevronHoverLift` 4 (Component sizes); new "States" table with `scaleHover` 1.06,
+`scalePress` 0.96, `scaleHoverGlyph` 1.1, `opacityDisabled` 0.4; `iconStroke` note for
+the 5 px glyph exception; `iconRow` note for compact pills. Mirrored in Theme.qml.
+components.md updated to match. The Lucide `chevron-up`/`chevron-down` files stay
+listed (Alex didn't ask to remove them).
+
+**Follow-up:** none
+
 ## 2026-12-05 — plan review, Alex's answers, doc mismatch reported
 
 **What happened:** first plan review: CHANGES REQUIRED. Missing from the plan:

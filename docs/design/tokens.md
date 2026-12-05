@@ -100,6 +100,9 @@ retired: the window frame uses `outline` like everything else.
 | `arcPeekWidth` | `416` | Inactive state: visible width of the arc peeking up from the screen edge. |
 | `batteryLarge` | `124 × 58` | Active bar battery. |
 | `batterySmall` | `68 × 28` | Inactive compact status battery. |
+| `chevronWidth` | `34` | Chevron in the inactive bar (the sheet draws it larger). |
+| `chevronHeight` | `16` | |
+| `chevronHoverLift` | `4` | Chevron moves up this much on hover (bar-inactive.md). |
 
 ---
 
@@ -129,11 +132,11 @@ retired: the window frame uses `outline` like everything else.
 | Token | Value | Notes |
 |---|---|---|
 | `iconSet` | Lucide (SVG, bundled in `shell/assets/icons/`) | |
-| `iconStroke` | `2` | Lucide units (24-unit viewbox). |
+| `iconStroke` | `2` | Lucide units (24-unit viewbox). Exception: component glyphs (hamburger, window controls) render at `stroke` 5 px, i.e. Lucide stroke `5 × 24 / size` (Alex, #3). |
 | `iconLauncher` | `52` | Icons on the arc. |
 | `iconBar` | `44` | Quick settings, mail, power, compact status. |
 | `iconCard` | `32` | Window controls, hamburger, slider icons, search icon. |
-| `iconRow` | `28` | Icons in list rows, notification items, profile tiles. |
+| `iconRow` | `28` | Icons in list rows, notification items, profile tiles, compact pills. |
 
 Icons are colored `text`. The chevron, hamburger and window-control glyphs in
 `components.png` are drawn in `outline` (they are component parts, not content).
@@ -159,6 +162,15 @@ Lucide names used so far: `globe`, `terminal`, `folder`, `music`, `settings`,
 | `reducedMotion` | `false` | When `true`, every duration above is treated as `0`. Components read durations through Theme so this works everywhere. |
 
 `Easing.Linear` is not allowed (rule 1.3).
+
+### States
+
+| Token | Value | Notes |
+|---|---|---|
+| `scaleHover` | `1.06` | Pill content on hover (`durFast`, `easeEnter`). |
+| `scalePress` | `0.96` | Whole Pill on press (`durFast`, `easeExit`, back with `easeEnter`). |
+| `scaleHoverGlyph` | `1.1` | IconButton glyph on hover (`durFast`, `easeEnter`). |
+| `opacityDisabled` | `0.4` | Content of a disabled component; the outline is unchanged. |
 
 ### Hyprland equivalents
 

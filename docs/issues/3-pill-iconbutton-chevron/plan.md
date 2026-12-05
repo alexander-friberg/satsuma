@@ -20,16 +20,17 @@ Theme.
   `pillCompactWidth`, `fontFamily`, `fontLabel`, `fontWeight`, `iconBar`, `iconCard`,
   `iconStroke`, `durFast`, `durNormal`, `easeEnter`, `overshoot`, `easeExit`,
   `icon()`, plus new: `scaleHover`, `scalePress`, `scaleHoverGlyph`,
-  `opacityDisabled`, `chevronWidth`, `chevronHeight` (Alex, Q1–2). **Still missing:
-  open questions 5–6.**
+  `opacityDisabled`, `chevronWidth`, `chevronHeight`, `chevronHoverLift` (Alex,
+  Q1, Q2, Q5); `iconRow` in compact pills (Q6).
 - Mockups to compare (for `visual-check`): `components.png` (pill, chevron,
   hamburger, window controls)
 
 ## Approach
 
-0. Docs first (separate commit through the review gate): add the Q1/Q2 tokens to
-   `tokens.md` and `Theme.qml`; record in `components.md` that glyph strokes render
-   at `stroke` 5 (Alex, Q3).
+0. Docs first (separate commit through the review gate): add the Q1/Q2/Q5 tokens
+   to `tokens.md` (chevron sizes under Component sizes, a new "States" table under
+   Motion) and `Theme.qml`; record the 5 px glyph stroke (Q3) in `iconStroke`'s note
+   and `components.md`, and `iconRow` for compact pills (Q6).
 1. `components/Icon.qml` (Alex, Q4): a bundled Lucide SVG at a given size, tinted to
    a Theme color (`text` by default, `outline` for glyphs), with an optional rendered
    stroke width in px (glyphs: `Theme.stroke`, i.e. Lucide stroke
@@ -46,7 +47,7 @@ Theme.
    - `inCard: bool` (set by the parent context): `radius` =
      `inCard ? Theme.radiusCard : Theme.radiusPill(height)`.
    - Content: `text` (Label in `fontLabel`, `text`), `icon` (one `Icon` at
-     `iconBar` for bar sizes; compact size: open question 6), or a default content
+     `iconBar` for bar sizes, `iconRow` for compact; Alex Q6), or a default content
      slot for an icon row. Content hover scales the whole content (the
      quick-settings icon row scales as one; per-icon hover is not part of Pill).
    - States: hover → content scale (Q1), `durFast`, `easeEnter`; press → whole pill
@@ -63,7 +64,8 @@ Theme.
    5 px look as Alex's Q3 answer, so not the Lucide `chevron-*` files).
    Color `onScrim ? outlineInBar : outline` (it sits next to the arc peek, which is
    `outlineInBar`). `direction: "up" | "down"` → rotation 0/180, `Behavior` with
-   `durNormal`, `easeEnter`. Hover lift: open question 5.
+   `durNormal`, `easeEnter`. Hover: lifts `chevronHoverLift`, `durFast`, `easeEnter`
+   (Alex Q5).
 5. Dev preview (not shipped): a throwaway `PanelWindow` on the test workspace that
    shows each component in every state, for `visual-check`. Lives in the scratchpad
    and is run with `qs -p <file>`, so nothing lands in `shell/`.
@@ -88,7 +90,7 @@ DoD edge cases mostly N/A (no data). Applicable:
 
 Answered by Alex (2026-12-05): Q1 yes (names as proposed), Q2 yes, Q3 **(b)**: glyphs
 render at a 5 px stroke (this overrides the thin stroke tokens.md implies; mismatch
-reported in the devlog), Q4 yes. Reviewer notes: Q2 was already settled by
+reported in the devlog), Q4 yes, Q5 yes (`chevronHoverLift` 4), Q6 `iconRow` 28. Reviewer notes: Q2 was already settled by
 bar-inactive.md (34 × 16 is the chevron's only placement); only the token names were
 new.
 

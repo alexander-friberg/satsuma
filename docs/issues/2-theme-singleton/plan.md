@@ -27,23 +27,25 @@ durations that drop to 0 when `Config.reducedMotion` is true.
      (`outlineInBar: "#d9909090"`, `wallpaperDim: "#66000000"`).
      `batteryLow: switchOff` (alias binding, not a new literal).
    - **Stroke and radius:** `stroke`, `strokeFrame`, `strokeDivider`, `radiusCard`,
-     `radiusFrame`. `radiusPill` / `radiusSwitch` are formulas, see open question 2.
+     `radiusFrame`. `radiusPill(height)` / `radiusSwitch(size)` are functions
+     (Alex, open question 2).
    - **Spacing / component sizes:** `int` properties as in the table. Two-value rows
      split into `batteryLargeWidth`/`batteryLargeHeight` and
      `batterySmallWidth`/`batterySmallHeight`.
    - **Typography:** `fontFamily`, the `font*` sizes, `fontBadge: 16` plus
      `fontBadgeWeight: Font.Bold`, `fontWeight: Font.Normal` (Regular).
    - **Icons:** `iconStroke`, `iconLauncher`, `iconBar`, `iconCard`, `iconRow`;
-     `iconSet` becomes `iconDir` (URL of `shell/assets/icons/`, resolved relative to
-     Theme.qml) plus `function icon(name)` returning `iconDir + name + ".svg"`.
+     `iconSet` becomes `iconDir` (`Quickshell.shellPath("assets/icons")`: Quickshell
+     runs QML from a symlinked build dir, so a path relative to Theme.qml would not
+     find the icons) plus `function icon(name)` returning the SVG's path.
    - **Motion:** `durFast`, `durNormal`, `durMax`, `stagger` as
-     `Config.reducedMotion ? 0 : <value>`; `easeEnter: Easing.OutBack`,
+     `Config.reducedMotion ? 0 : <value>` (stagger too: tokens.md says every duration); `easeEnter: Easing.OutBack`,
      `overshoot: 1.2`, `easeExit: Easing.OutCubic`.
    - Not mirrored: the "Hyprland equivalents" table (Lua config, not QML) and the
      `reducedMotion` row itself (lives in `Config`, read by Theme). Listed in the
      devlog.
-2. `shell.qml`: replace the Config debug touch with one that also touches `Theme`
-   (`Theme.durFast`), so a broken Theme fails at startup and Quickshell generates
+2. `shell.qml`: extend the Config debug touch to also log the Theme durations and
+   `Theme.icon("wifi")`, so a broken Theme fails at startup and Quickshell generates
    the `qs.theme` qmldir for lint.
 3. Verify: script that extracts every token name from tokens.md and checks a
    property with that name (or the documented split/rename) exists in Theme.qml.
@@ -59,8 +61,7 @@ None.
 
 DoD edge cases N/A (nothing drawn). Issue-specific:
 - `reducedMotion: true` → `durFast`, `durNormal`, `durMax`, `stagger` all 0.
-- `stagger` — the issue says "durations"; it's a duration (ms), so it goes to 0 too
-  (see open question 3).
+- `stagger` goes to 0 too (tokens.md: "every duration above is treated as 0").
 - Every token row present (scripted check).
 
 ## Open questions

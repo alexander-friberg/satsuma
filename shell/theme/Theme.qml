@@ -1,0 +1,130 @@
+pragma Singleton
+
+import QtQuick
+import Quickshell
+import qs.config
+
+// Every color, size, font and timing in Satsuma.
+// Source of truth: docs/design/tokens.md. Change a value there first, then here,
+// and keep the names identical. This is the only file allowed to hold literals
+// (design doc §4.3.1).
+Singleton {
+    id: root
+
+    // ── Color ────────────────────────────────────────────────────────────────
+    // Qt writes alpha first: #AARRGGBB.
+
+    // Outline (one outline color, design doc §1.2)
+    readonly property color outline: "#909090"
+    readonly property color outlineInBar: "#d9909090"
+
+    // Surfaces
+    readonly property color surface: "#2d2d2d"
+    readonly property color scrim: "#0f0f12"
+    readonly property color wallpaperDim: "#66000000" // design doc §6 Q5: tune by eye
+
+    // Content
+    readonly property color text: "#ffffff"
+    readonly property color textMuted: "#a6a6a6"
+    readonly property color divider: "#ffffff"
+    readonly property color switchOn: "#6d9863"
+    readonly property color switchOnRing: "#b2c8ac"
+    readonly property color switchOff: "#986363"
+    readonly property color switchOffRing: "#c8acac"
+    readonly property color switchNeutral: "#d9d9d9"
+    readonly property color dotActive: "#d9d9d9"
+    readonly property color dotInactive: "#575757"
+    readonly property color batteryLow: root.switchOff // alias, not a new color
+
+    // ── Stroke and radius ────────────────────────────────────────────────────
+    readonly property int stroke: 5
+    readonly property int strokeFrame: 6
+    readonly property int strokeDivider: 1
+    readonly property int radiusCard: 20
+    readonly property int radiusFrame: 56
+
+    // Bar elements and the launcher search field: always fully round.
+    function radiusPill(height: real): real {
+        return height / 2;
+    }
+
+    // Switches are always circles.
+    function radiusSwitch(size: real): real {
+        return size / 2;
+    }
+
+    // ── Spacing and layout ───────────────────────────────────────────────────
+    readonly property int grid: 8
+    readonly property int marginX: 56
+    readonly property int marginBottom: 40
+    readonly property int marginTop: 24
+    readonly property int gapBar: 56
+
+    // ── Component sizes ──────────────────────────────────────────────────────
+    readonly property int pillHeight: 76
+    readonly property int pillWideWidth: 263
+    readonly property int pillNarrowWidth: 147
+    readonly property int pillCompactHeight: 38
+    readonly property int pillCompactWidth: 132
+    readonly property int switchSize: 76
+    readonly property int switchCompactSize: 44
+    readonly property int sliderCompactHeight: 38
+    readonly property int rowHeight: 64
+    readonly property int tileHeight: 88
+    readonly property int badgeSize: 32
+    readonly property int launcherWidth: 640
+    readonly property int cardOffset: 24
+    readonly property int cardWidth: 404
+    readonly property int cardPadding: 32
+    readonly property int dotSize: 38
+    readonly property int dotPitch: 94
+    readonly property int arcWidth: 600
+    readonly property int arcHeight: 80
+    readonly property int arcPeekWidth: 416
+    // batteryLarge 124 × 58 and batterySmall 68 × 28
+    readonly property int batteryLargeWidth: 124
+    readonly property int batteryLargeHeight: 58
+    readonly property int batterySmallWidth: 68
+    readonly property int batterySmallHeight: 28
+
+    // ── Typography ───────────────────────────────────────────────────────────
+    readonly property string fontFamily: "JetBrains Mono Nerd Font"
+    readonly property int fontClockLarge: 64
+    readonly property int fontClockSmall: 36
+    readonly property int fontTitle: 32
+    readonly property int fontLabel: 18
+    readonly property int fontSearch: 22
+    readonly property int fontSmall: 15
+    readonly property int fontTiny: 14
+    readonly property int fontBadge: 16
+    readonly property int fontBadgeWeight: Font.Bold // the only bold text
+    readonly property int fontWeight: Font.Normal // Regular
+
+    // ── Icons ────────────────────────────────────────────────────────────────
+    // iconSet: Lucide SVGs bundled in shell/assets/icons/.
+    readonly property string iconDir: Quickshell.shellPath("assets/icons")
+    readonly property int iconStroke: 2
+    readonly property int iconLauncher: 52
+    readonly property int iconBar: 44
+    readonly property int iconCard: 32
+    readonly property int iconRow: 28
+
+    // Path of a bundled Lucide icon, e.g. icon("wifi").
+    function icon(name: string): string {
+        return root.iconDir + "/" + name + ".svg";
+    }
+
+    // ── Motion ───────────────────────────────────────────────────────────────
+    // Every duration is 0 when Config.reducedMotion is true (design doc §1.3).
+    // Components read durations only from here.
+    readonly property int durFast: Config.reducedMotion ? 0 : 150
+    readonly property int durNormal: Config.reducedMotion ? 0 : 250
+    readonly property int durMax: Config.reducedMotion ? 0 : 350
+    readonly property int stagger: Config.reducedMotion ? 0 : 30
+
+    // Appearing, growing, moving into place.
+    readonly property int easeEnter: Easing.OutBack
+    readonly property real overshoot: 1.2
+    // Disappearing, shrinking, fading.
+    readonly property int easeExit: Easing.OutCubic
+}

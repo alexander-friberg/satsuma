@@ -28,7 +28,7 @@ while IFS=$'\t' read -r n title; do
 
     comments="$(gh issue view "$n" --json comments --jq '.comments')"
     last="$(jq -r '[to_entries[] | select(.value.body
-        | test("^(\\*\\*)?(Questions for Alex|Autopilot stopped)"))] | last | .key // empty' \
+        | test("\\A(\\*\\*)?(Questions for Alex|Autopilot stopped)"))] | last | .key // empty' \
         <<<"$comments")"
     if [[ -z "$last" ]]; then
         echo "#$n $title: NOT ASKED (needs-alex, no question comment)"

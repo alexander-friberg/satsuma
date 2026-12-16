@@ -28,6 +28,7 @@
       "Bash(gh pr diff *)",
       "Bash(scripts/lint.sh)",
       "Bash(scripts/lint.sh *)",
+      "Bash(scripts/open-questions.sh)",
       "Bash(qs *)",
       "Bash(grim *)",
       "Bash(hyprctl version*)",

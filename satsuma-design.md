@@ -175,7 +175,7 @@ An issue is done when **all** of these hold:
 - [ ] Behavior matches the issue, this document and the relevant mockup `.md`.
 - [ ] No hardcoded colors, sizes, fonts or durations; everything goes through `Theme`.
 - [ ] Animations follow 1.3, including `reducedMotion`.
-- [ ] `qmllint` passes with no warnings on changed files. One known exception:
+- [ ] `scripts/lint.sh` (the Qt 6 `qmllint`) passes with no warnings on changed files. One known exception:
       `Type <Name> not declared as singleton in qmldir but using pragma Singleton`
       on Quickshell singletons. Quickshell generates that qmldir itself and qmllint
       can't see it (and the warning can't be silenced inline); see the #1 devlog.

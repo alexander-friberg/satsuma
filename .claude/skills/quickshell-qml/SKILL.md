@@ -83,7 +83,15 @@ Keep handler functions thin: they call into a module or service.
   background; design doc §1.5: only the Hyprland scale applies). Quickshell
   reloads when files change. Watch its output for QML errors after every save.
 - Alex's real bar (Waybar) may run at the same time during development. Don't kill it.
-- Lint every changed file: `qmllint <files>`. Warnings count as failures (DoD §2.5).
+- Lint every changed file: `scripts/lint.sh <files>` (paths relative to `shell/`;
+  no arguments = every file). It runs the Qt 6 `qmllint` (`/usr/lib/qt6/bin/qmllint`;
+  `/usr/bin/qmllint` is Qt 5's and proves nothing) with Quickshell's import dir, and
+  exits 1 on any warning except the singleton exception (DoD §2.5). New files or a
+  fresh clone: if imports of `qs.*` fail or the script says the import dir is
+  missing, run `touch shell/.qmlls.ini && env -u QT_SCALE_FACTOR timeout 3 qs -p
+  shell/` once. A false positive from Quickshell's type info may be silenced on its
+  line (`// qmllint disable <category>`) with a comment saying why (e.g. PanelWindow,
+  #18).
 - Stop the dev instance when you're done (check `qs --help` for the pinned version's
   kill/list subcommands; don't `pkill` anything else).
 

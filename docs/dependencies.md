@@ -25,7 +25,7 @@ Status: **planned** (expected, not yet installed by an issue) · **in use** · *
 | Package | Likely needed for | Status |
 |---|---|---|
 | upower | Battery (`services/Battery.qml`, #11) | in use |
-| pipewire / wireplumber | Volume | planned |
+| pipewire / wireplumber | Volume (`services/Audio.qml`, #12) | in use |
 | brightnessctl | Brightness | planned |
 | NetworkManager | Wi-Fi state/toggle | planned |
 | bluez | Bluetooth state/toggle | planned |

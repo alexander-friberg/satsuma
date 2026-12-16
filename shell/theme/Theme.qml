@@ -35,6 +35,7 @@ Singleton {
     readonly property color dotActive: "#d9d9d9"
     readonly property color dotInactive: "#575757"
     readonly property color batteryLow: root.switchOff // alias, not a new color
+    readonly property color batteryFill: root.dotActive // alias, not a new color
 
     // ── Stroke and radius ────────────────────────────────────────────────────
     readonly property int stroke: 5
@@ -114,6 +115,17 @@ Singleton {
     readonly property int chevronWidth: 34
     readonly property int chevronHeight: 16
     readonly property int chevronHoverLift: 4
+    readonly property int chevronArcGap: 10
+    readonly property int statusBottom: 34
+    readonly property int statusGap: 24
+    readonly property int batteryStroke: 3
+    readonly property int batteryRadius: 5
+    readonly property int batteryInset: 4
+    readonly property int batterySegmentGap: 3
+    readonly property int batterySegments: 6
+    readonly property int batteryNubWidth: 3
+    readonly property int batteryNubHeight: 8
+    readonly property int batteryNubGap: 6
 
     // ── Typography ───────────────────────────────────────────────────────────
     readonly property string fontFamily: "JetBrains Mono Nerd Font"

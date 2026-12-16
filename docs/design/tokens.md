@@ -47,6 +47,7 @@ retired: the window frame uses `outline` like everything else.
 | `dotActive` | `#d9d9d9` | Current workspace dot. |
 | `dotInactive` | `#575757` | Other occupied workspace dots. |
 | `batteryLow` | → `switchOff` | Battery below 15%. Alias, not a new color. |
+| `batteryFill` | → `dotActive` | Battery glyph charge segments (`#d9d9d9` in bar-inactive.png). Alias, not a new color. |
 
 ---
 
@@ -128,6 +129,17 @@ retired: the window frame uses `outline` like everything else.
 | `chevronWidth` | `34` | Chevron in the inactive bar (the sheet draws it larger). |
 | `chevronHeight` | `16` | |
 | `chevronHoverLift` | `4` | Chevron moves up this much on hover (bar-inactive.md). |
+| `chevronArcGap` | `10` | Inactive: chevron bottom → arc peek apex (outer edge); measured 10 (bar-inactive.md says "about 12"). (#18) |
+| `statusBottom` | `34` | Inactive compact status: screen bottom → bottom of the battery; clock and Wi-Fi are centered on the battery. Measured. (#18) |
+| `statusGap` | `24` | Between compact status items (clock, battery, Wi-Fi). (#18) |
+| `batteryStroke` | `3` | Battery glyph outline, in `text`. Measured (small battery). (#18) |
+| `batteryRadius` | `5` | Battery glyph body corners. (#18) |
+| `batteryInset` | `4` | Outline's inner edge → charge segments. (#18) |
+| `batterySegmentGap` | `3` | Between charge segments (each segment fully round). (#18) |
+| `batterySegments` | `6` | Charge segments in the small battery; filled by sixths (bar-inactive.png). (#18) |
+| `batteryNubWidth` | `3` | Battery nub, fully round, detached from the body. (#18) |
+| `batteryNubHeight` | `8` | (#18) |
+| `batteryNubGap` | `6` | Body → nub. Body width = battery width − gap − nub. (#18) |
 
 ---
 
@@ -170,7 +182,8 @@ Lucide names used so far: `globe`, `terminal`, `folder`, `music`, `settings`,
 `bluetooth`, `wifi`, `volume-2`, `sun`, `power`, `mail`, `battery`,
 `battery-charging`, `chevron-up`, `chevron-down`, `menu`, `square`, `minus`, `x`,
 `search`, `lock`, `log-out`, `moon`, `rotate-cw`, `headphones`, `speaker`, `keyboard`,
-`smartphone`, `download`, `leaf`, `scale`, `zap`.
+`smartphone`, `download`, `leaf`, `scale`, `zap`, `wifi-high`, `wifi-low`,
+`wifi-zero`, `wifi-off` (#18: Wi-Fi signal level and disconnected).
 
 ---
 

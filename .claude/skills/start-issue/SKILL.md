@@ -6,7 +6,7 @@ description: Begin work on a Satsuma GitHub issue - read it, gather the relevant
 # Start an issue
 
 Input: an issue number. If none was given, pick one as described in the `autopilot`
-skill (step 2), or ask Alex.
+skill (step 3), or ask Alex.
 
 ## 1. Sync and read
 
@@ -57,5 +57,8 @@ always; the reviewer checks the plan against the docs).
 
 If the plan has open questions: comment them on the issue
 (`gh issue comment <id> --body ...`), add the `needs-alex` label, and stop until Alex
-answers. Otherwise continue with implementation, using `quickshell-qml` and/or
+answers. The comment starts with `**Questions for Alex**` and numbers the questions
+(Q1, Q2…), each with a proposal Alex can accept with "ok". Questions and replies
+both post from Alex's account, so the `question-checker` agent finds the
+questions by that header. Otherwise continue with implementation, using `quickshell-qml` and/or
 `hyprland-lua`.

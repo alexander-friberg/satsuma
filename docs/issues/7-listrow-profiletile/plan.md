@@ -57,7 +57,12 @@ larger label (cap 15 → ≈ 20 px, the md says 20) and icon (≈ 32). See Q4.
 1. Tokens, committed together with this plan (one review): the six tokens in
    `tokens.md` + `Theme.qml`; `components-extended.md` updated (padding is inside
    the stroke, row spacing, card inset, tile gap, list selection, tile hover).
-2. `components/ListRow.qml`:
+2. `components/SelectOutline.qml` (built for this issue, shared by ListRow,
+   RowList and ProfileTile so the states live in one place): the outline
+   `Rectangle` with `selected` / `hovered` / `showSelected` / `onScrim`; selected
+   1, hovered `opacityHover`, else 0; four Transitions (fade in `easeEnter`, fade
+   out `easeExit`).
+3. `components/ListRow.qml`:
    - `implicitHeight: rowHeight`; outline `Rectangle` (no fill, `stroke`,
      `radiusCard`, `outline` / `onScrim` → `outlineInBar`) whose **opacity** is the
      state: selected 1, hovered 0.5 (`opacityHover`), normal 0. The border is
@@ -76,8 +81,9 @@ larger label (cap 15 → ≈ 20 px, the md says 20) and icon (≈ 32). See Q4.
      standalone row via `inCard: true`) widens itself by
      `cardPadding − rowCardInset` (12) on each side, so the outline lands 20 from
      the card edge. Card stays unchanged (decided in #5).
-3. `components/RowList.qml`: a Column of ListRows from a `model` (`icon`, `label`,
-   `status`, plus a trailing-delegate hook), spacing `rowSpacing`, with
+4. `components/RowList.qml`: a Column of ListRows from a `model`, an array of
+   `{ icon, label, status, trailingIcon }` (`trailingIcon`, e.g. the Wi-Fi lock, is
+   drawn in `textMuted` as in cards.png), spacing `rowSpacing`, with
    `currentIndex` (the keyboard selection) and focus handling: ↑/↓ move it
    (clamped, no wrap), Enter / click emit `activated(index)`. One selection outline
    per list (Q2 (a)): it sits on `currentIndex` and slides between rows (`durFast`,
@@ -86,18 +92,19 @@ larger label (cap 15 → ≈ 20 px, the md says 20) and icon (≈ 32). See Q4.
    index (active output, connected network, Lock).
    Exposes `moveUp()` / `moveDown()` / `activate()` so the test harness can drive
    it without real key events.
-4. `components/ProfileTile.qml`: `implicitHeight: tileHeight`; same outline
+5. `components/ProfileTile.qml`: `implicitHeight: tileHeight`; same outline
    Rectangle and opacity states as ListRow, including the 50% hover (Q3); Icon (`iconRow`) over label (`fontTiny`,
    `text`), `tileGap` between them, centred. `selected` in, `clicked()` out.
-   Laid out by the owner in a 3-column grid with `tileGap` (Battery card, #30);
-   tiles use the same card bleed as rows.
-5. Preview in the scratchpad (layer-shell `satsuma-preview` window, a Card with a
+   Laid out by the owner in a Row with `tileGap` spacing, shifted by
+   `cardPadding − rowCardInset` (Battery card, #30). `implicitWidth` is a third of
+   the card width minus 2 × `rowCardInset` and 2 × `tileGap` (116).
+6. Preview in the scratchpad (layer-shell `satsuma-preview` window, a Card with a
    Power-style RowList, a Wi-Fi-style list with status + lock, and three tiles),
    visual check vs `cards.png` and `components-extended.png`; headless tests:
    ↑/↓ clamping, `activated` counts, hover / select opacity values over time
    (opacity clamps at 1, so `easeEnter` shows no overshoot there; the sliding
    outline's position is where OutBack is checked), `reducedMotion` (copied config).
-6. qmllint (Qt 6) on every changed file; devlog entries for the visual check and
+7. qmllint (Qt 6) on every changed file; devlog entries for the visual check and
    the tests.
 
 ## New dependencies

@@ -15,6 +15,14 @@ Singleton {
     // "eDP-1". Empty: the monitor with the lowest Hyprland id.
     property string primaryMonitor: ""
 
+    // Night mode colour temperature in Kelvin: warmth 0% → nightCoolest,
+    // 100% → nightWarmest (hyprsunset).
+    property int nightCoolest: 6000
+    property int nightWarmest: 2500
+
+    // Lowest brightness the shell sets (0–1), so the panel never goes fully dark.
+    property real brightnessMin: 0.05
+
     // Apps on the arc launcher. Empty until design doc §6 Q3 is decided.
     property list<var> launcherApps: []
 }

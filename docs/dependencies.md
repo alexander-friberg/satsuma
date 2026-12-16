@@ -27,7 +27,7 @@ Status: **planned** (expected, not yet installed by an issue) · **in use** · *
 | upower | Battery (`services/Battery.qml`, #11) | in use |
 | pipewire / wireplumber | Volume (`services/Audio.qml`, #12) | in use |
 | brightnessctl | Brightness (`services/Brightness.qml`, #13; live updates via `udevadm monitor`) | in use |
-| NetworkManager | Wi-Fi state/toggle | planned |
+| NetworkManager | Wi-Fi state/toggle (`services/Wifi.qml` via Quickshell.Networking, #14) | in use |
 | bluez | Bluetooth state/toggle | planned |
 | power-profiles-daemon | Power profile tiles in the Battery card (`services/Battery.qml`, #11; 0.30) | in use |
 | hyprsunset | Night mode toggle + warmth slider (chosen in #13; v0.4.0, `hyprctl hyprsunset`) | in use |

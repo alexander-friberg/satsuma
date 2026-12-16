@@ -77,7 +77,7 @@ rows); rule at the full content width 340; item pitch ≈ 77.5. No dismiss `x` s
      `dismissOnHover` (true in the card: the x shows on hover; false on the sheet:
      always shown).
    - Row 1: glyph (`iconRow`) · app name (`fontLabel`, elides) · age (`textMuted`,
-     `fontTiny`) · dismiss `IconButton` (`x`, `iconRow`, `outline`, component stroke).
+     `fontTiny`) · dismiss `IconButton` (`x`, `iconRow`, `outline`, component stroke; IconButton gets a `size` property, default `iconCard`; hover via a passive HoverHandler).
      Body: `textMuted`, `fontSmall`, wraps, `maximumLineCount`
      `notificationBodyLines`, `ElideRight`, under the app name, `notificationLineGap`
      below it.

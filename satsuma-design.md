@@ -273,8 +273,9 @@ The shell has two states. Details and the transition steps are in
 
 The rounded frame in the mockups is the **Hyprland window border**, not a shell
 surface: border `strokeFrame` 6 in `outline`, window rounding `radiusFrame` 56,
-`gaps_out` keeps windows clear of the dots and compact status. It therefore only
-appears when a window is open.
+`gapsOut` 16 around windows. The bar's surfaces (dots, compact status) reserve their
+own strip with a layer-shell exclusive zone, so windows clear them only while the bar
+runs. The frame therefore only appears when a window is open.
 
 ### 3.3 Bar modules
 
@@ -398,7 +399,7 @@ satsuma/
 | `strokeFrame` 6 | `general.border_size` |
 | `outline` | `general["col.active_border"]` and `["col.inactive_border"]` |
 | `radiusFrame` 56 | `decoration.rounding`, every window incl. floating and dialogs (Alex, #9) |
-| `gapsOutTop` / `gapsOutBottom` / `gapsOutSide` | `general.gaps_out` `{ top, bottom, left, right }` |
+| `gapsOut` 16 | `general.gaps_out` (all sides; the bar reserves its own space) |
 | `easeEnter` / `easeExit` | `hl.curve("satsuma_enter", …)` / `hl.curve("satsuma_exit", …)`, beziers in tokens.md |
 | `durFast` / `durNormal` / `durMax` | animation `speed` 1.5 / 2.5 / 3.5 (deciseconds) |
 | Active-state blur | `hl.layer_rule` on the `satsuma-overlay` namespace with `blur = true` (plus `ignore_alpha` so transparent areas aren't blurred) |
@@ -446,5 +447,5 @@ Not decided yet. Agents must ask before relying on any of these.
 5. **`wallpaperDim` strength** (40% proposed) needs tuning by eye.
 6. **Font sizes in mono:** check the clock and titles against the mockups once built.
 7. **Layer rule 4.3.3** (one-way layers) is proposed, not yet confirmed.
-8. ~~**Exact `gaps_out`**~~ **Decided (#9):** `gapsOutTop` / `gapsOutBottom` 88,
-   `gapsOutSide` 24 (tokens.md); tuned by eye within the grid.
+8. ~~**Exact `gaps_out`**~~ **Decided (#9):** `gapsOut` 16 on all sides; the bar's
+   surfaces reserve their space with an exclusive zone (Alex, after trying 88 / 24).

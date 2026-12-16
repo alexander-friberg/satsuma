@@ -14,9 +14,7 @@ local T = {
     strokeFrame   = 6,                  -- general.border_size
     outline       = "rgba(909090ff)",   -- #909090, Hyprland writes RRGGBBAA
     radiusFrame   = 56,                 -- decoration.rounding
-    gapsOutTop    = 88,
-    gapsOutBottom = 88,
-    gapsOutSide   = 24,
+    gapsOut       = 16,                 -- all sides; the bar reserves its own space
     -- easeEnter = OutBack (overshoot 1.2), easeExit = OutCubic
     easeEnter     = { { 0.34, 1.56 }, { 0.64, 1 } },
     easeExit      = { { 0.33, 1 }, { 0.68, 1 } },
@@ -34,12 +32,7 @@ hl.config({
             active_border   = T.outline,
             inactive_border = T.outline,
         },
-        gaps_out = {
-            top    = T.gapsOutTop,
-            bottom = T.gapsOutBottom,
-            left   = T.gapsOutSide,
-            right  = T.gapsOutSide,
-        },
+        gaps_out = T.gapsOut,
     },
     decoration = {
         rounding = T.radiusFrame,

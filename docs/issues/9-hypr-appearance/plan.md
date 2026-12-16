@@ -6,7 +6,7 @@ Branch: `feat/9-hypr-appearance`
 ## Goal
 
 Windows get the mockup's frame (border `strokeFrame` in `outline`, rounding
-`radiusFrame`, `gaps_out` clear of the bar), Hyprland animations use the Satsuma curves
+`radiusFrame`, `gapsOut` around windows; the bar reserves its own space, #59), Hyprland animations use the Satsuma curves
 and durations, and the shell's layers get their rules. All in one repo module that
 Alex loads with one line in `~/.config/hypr/hyprland.lua`.
 
@@ -20,13 +20,13 @@ Alex loads with one line in `~/.config/hypr/hyprland.lua`.
   `core/config-options.md`; stubs `/usr/share/hypr/stubs/hl.meta.lua`
   (`gaps_out: integer|{top,right,bottom,left}`, colors `string|HL.Gradient`)
 - Tokens used: `strokeFrame`, `outline`, `radiusFrame`, `easeEnter` / `easeExit`
-  (beziers), `durFast` / `durNormal`, `scaleCardOpen`; **new:** `gapsOutTop` 88,
-  `gapsOutBottom` 88, `gapsOutSide` 24 (Alex's answer on #9)
+  (beziers), `durFast` / `durNormal`, `scaleCardOpen`; **new:** `gapsOut` 16
+  (Alex, #9; replaced the first answer 88 / 24, see devlog)
 - Mockups to compare: `bar-inactive.png` (window frame and clearance)
 
 ## Approach
 
-1. Tokens (this commit): add `gapsOutTop/Bottom/Side` to tokens.md and Theme.qml,
+1. Tokens (first commit): add the gaps token to tokens.md and Theme.qml,
    the `scaleCardOpen` → `popin 92%` row in the Hyprland equivalents, design doc §4.5
    rows, mark §6 Q4 and Q8 decided.
 2. `hypr/satsuma.lua`, one file (a `require` inside a required file resolves against
@@ -34,7 +34,7 @@ Alex loads with one line in `~/.config/hypr/hyprland.lua`.
    - a local `T` table mirroring the tokens it uses (as Theme.qml does), with the
      Hyprland conversions (`rgba(909090ff)`, deciseconds);
    - `hl.config`: `general.border_size`, `general.col.active_border` /
-     `inactive_border`, `general.gaps_out` table, `decoration.rounding`;
+     `inactive_border`, `general.gaps_out` (`gapsOut`), `decoration.rounding`;
    - `hl.curve("satsuma_enter" / "satsuma_exit", { type = "bezier", … })`;
    - `hl.animation` for every leaf Alex's config sets explicitly that is about
      windows, fades, borders and workspaces (a set child doesn't inherit from its
@@ -68,7 +68,8 @@ None.
 - Two windows tiled: `gaps_in` stays Alex's (7; not a token).
 - Alex's "lone tiled window: no border" rules (`w[tv1]`, `f[1]`) hide the frame on a
   single window, which the mockup shows framed. Not changed (Alex's config); flagged.
-- Monitor scale 1.67: gaps are logical px, same as the shell's tokens.
+- Monitor scale 1.6: gaps are logical px, same as the shell's tokens.
+- Keeping windows clear of the Satsuma bar is the bar's exclusive zone: #59.
 
 ## Open questions
 

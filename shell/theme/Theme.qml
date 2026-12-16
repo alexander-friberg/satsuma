@@ -61,9 +61,7 @@ Singleton {
     readonly property int marginTop: 24
     readonly property int gapBar: 56
     // Hyprland gaps_out (hypr/satsuma.lua); mirrored here so Theme stays one-to-one.
-    readonly property int gapsOutTop: 88
-    readonly property int gapsOutBottom: 88
-    readonly property int gapsOutSide: 24
+    readonly property int gapsOut: 16
 
     // ── Component sizes ──────────────────────────────────────────────────────
     readonly property int pillHeight: 76

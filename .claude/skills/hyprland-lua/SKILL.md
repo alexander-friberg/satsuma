@@ -18,8 +18,14 @@ Hyprland moved its config to Lua in 0.55 and the API is still changing. **Never 
 
 ## 1. Layout
 
-- `hypr/` holds Satsuma's Lua modules (e.g. `appearance.lua`, `animations.lua`,
-  `rules.lua`, `binds.lua`), loaded with `require`.
+- `hypr/satsuma.lua` is Satsuma's Hyprland module: a `T` table mirroring the tokens
+  it uses, then frame, animations and layer rules. Keep it one file: a `require`
+  inside a required file resolves against `hyprland.lua`'s folder, not the repo
+  (#9). Alex loads it last with
+  `pcall(require, "/home/alex/projects/satsuma/hypr/satsuma")`.
+- Syntax check without touching the session: `luac -p hypr/satsuma.lua`, plus a dry
+  run with stubbed `hl.*` functions (#9 devlog).
+- Exact field names: `/usr/share/hypr/stubs/hl.meta.lua`.
 - Alex's own `~/.config/hypr/hyprland.lua` decides whether and how these modules are
   loaded. **Never edit files outside the repo.** If the repo modules need to be wired
   in, tell Alex the exact line(s) to add, and stop.

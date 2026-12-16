@@ -8,6 +8,21 @@ Newest entry first.
 
 ---
 
+## 2026-12-16 — module written, dry run
+
+**What happened:** `hypr/satsuma.lua` passes `luac -p`. Dry run with `lua` and
+stubbed `hl.config/curve/animation/layer_rule` printing their arguments: border 6,
+gaps top 88, rounding 56, both curves, 10 animation leaves with the planned
+curve/speed/style, the two layer rules. Command:
+`lua -e 'hl={config=function(t) print(...) end, …}' hypr/satsuma.lua`.
+`ignore_alpha = 0` on the overlay: blur skips only fully transparent pixels (wiki:
+"ignore pixels with an opacity equal or lower to this").
+
+**Why / decision:** Not loaded in the live session yet: that needs one line in
+Alex's `hyprland.lua` and a reload (S5).
+
+**Follow-up:** none
+
 ## 2026-12-16 — Alex's answers and the plan
 
 **What happened:** §6 Q4 and Q8 were never asked on this issue, and every `ready`

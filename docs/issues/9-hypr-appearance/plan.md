@@ -8,7 +8,7 @@ Branch: `feat/9-hypr-appearance`
 Windows get the mockup's frame (border `strokeFrame` in `outline`, rounding
 `radiusFrame`, `gaps_out` clear of the bar), Hyprland animations use the Satsuma curves
 and durations, and the shell's layers get their rules. All in one repo module that
-Alex loads from his own `hyprland.lua` with one line.
+Alex loads with one line in `~/.config/hypr/hyprland.lua`.
 
 ## References
 
@@ -51,7 +51,7 @@ Alex loads from his own `hyprland.lua` with one line.
    for the end of `hyprland.lua` (after `noctalia.apply_theme()`, which otherwise
    overrides the border colours):
    `pcall(require, "/home/alex/projects/satsuma/hypr/satsuma")`. Alex adds it and
-   reloads (`hyprctl reload` asks him anyway).
+   reloads (`hyprctl reload` asks Alex anyway).
 4. After the reload: `hyprctl configerrors`; `hyprctl getoption` for border_size,
    rounding, gaps_out, col.active_border; screenshot vs `bar-inactive.png`.
 

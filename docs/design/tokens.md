@@ -74,6 +74,7 @@ retired: the window frame uses `outline` like everything else.
 | `marginBottom` | `40` | Screen bottom to the bottom of the bar pills. |
 | `marginTop` | `24` | Screen top to the top of the workspace dots. |
 | `gapBar` | `56` | Default horizontal gap between bar groups. |
+| `gapsOut` | `16` | Hyprland `general.gaps_out`, all sides. The bar's surfaces reserve their own strip (layer-shell exclusive zone), so windows clear the dots and status only while the bar runs. Alex, #9 (88 / 24 took a quarter of the height at scale 1.6). |
 
 ### Component sizes
 
@@ -231,3 +232,5 @@ Hyprland `speed` is in deciseconds (1 = 100 ms).
 | `easeEnter` | curve `satsuma_enter`, bezier `0.34, 1.56, 0.64, 1` |
 | `easeExit` | curve `satsuma_exit`, bezier `0.33, 1, 0.68, 1` (cubic ease-out) |
 | `durFast` / `durNormal` / `durMax` | speed `1.5` / `2.5` / `3.5` |
+| `gapsOut` | `general.gaps_out` `16` (all sides) |
+| `scaleCardOpen` | window `popin 92%` (windows open/close like cards; agent decision #9, Alex to confirm) |

@@ -37,5 +37,5 @@ Status: **planned** (expected, not yet installed by an issue) · **in use** · *
 | Package | Replaced by | Status |
 |---|---|---|
 | waybar | Bar | in use until replaced |
-| mako | Notification center | in use until replaced |
+| mako | Notification center | replaced by `services/Notifications.qml` (#16); stop it (or any other notification daemon) when switching to Satsuma |
 | wofi | App launcher card | in use until replaced |

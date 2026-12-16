@@ -101,6 +101,17 @@ retired: the window frame uses `outline` like everything else.
 | `tileHeight` | `88` | Profile tiles (power profile). |
 | `tileGap` | `8` | Between profile tiles, and icon → label inside a tile (cards.png). |
 | `badgeSize` | `32` | Unread badge height / min-width. |
+| `badgePadding` | `8` | Badge digits ↔ edge, horizontally (components-extended.md). |
+| `badgeRing` | `5` | Ring in the colour behind the badge that cuts it out of its host's outline. |
+| `badgeOffsetTop` | `10` | Badge top above its host pill's top (measured). |
+| `badgeOffsetRight` | `6` | Badge right edge past its host pill's right edge (measured). |
+| `searchPadding` | `28` | Search field: stroke's inner edge → search icon (measured 27.5). |
+| `searchGap` | `16` | Search icon → input text. |
+| `caretWidth` | `3` | Search field caret. |
+| `caretHeight` | `28` | Search field caret. |
+| `notificationGap` | `16` | Notification item content ↔ the 1 px rule between items, above and below (measured ≈ 14; grid). |
+| `notificationLineGap` | `4` | App-name line → body (measured). |
+| `notificationBodyLines` | `2` | Body lines before the ellipsis. |
 | `launcherWidth` | `640` | App launcher card. |
 | `cardOffset` | `24` | Gap between a card's bottom and the bar pills it opened from. |
 | `cardWidth` | `404` | Reference card from `components.png`; cards may grow, radius and stroke do not change. |
@@ -171,6 +182,7 @@ Lucide names used so far: `globe`, `terminal`, `folder`, `music`, `settings`,
 | `durNormal` | `250` ms | Opening/closing cards, state changes. |
 | `durMax` | `350` ms | Hard ceiling. Nothing takes longer, ever. |
 | `stagger` | `30` ms | Delay between items in a sequence (arc icons, list items). |
+| `caretBlink` | `500` ms | Caret on/off step (a blink, not an animation). `reducedMotion`: 0, a steady caret. |
 | `easeEnter` | `Easing.OutBack`, overshoot `1.2` | Anything appearing, growing or moving into place. |
 | `easeExit` | `Easing.OutCubic` | Anything disappearing, shrinking or fading. |
 | `reducedMotion` | `false` | When `true`, every duration above is treated as `0`. Components read durations through Theme so this works everywhere. |
@@ -186,8 +198,10 @@ Lucide names used so far: `globe`, `terminal`, `folder`, `music`, `settings`,
 | `scaleHoverGlyph` | `1.1` | IconButton glyph on hover (`durFast`, `easeEnter`). |
 | `scaleCardOpen` | `0.92` | Card open: scale from this to 1 (`durNormal`, `easeEnter`); close reverses with `easeExit`. |
 | `scaleToggle` | `0.8` | Switch disc dip on toggle: down with `easeExit`, back with `easeEnter`, `durFast` in total. |
+| `scaleBadgePop` | `1.15` | Badge count change: 1 → this (`easeEnter`) → 1 (`easeExit`), `durFast` in total. |
 | `opacityDisabled` | `0.4` | Content of a disabled component; the outline is unchanged. |
 | `opacityHover` | `0.5` | Outline of a hovered, non-selected list row or profile tile (`durFast`). |
+| `notificationSlide` | `16` | A new notification slides in from this far above (`durNormal`, `easeEnter`). |
 
 ### Input
 

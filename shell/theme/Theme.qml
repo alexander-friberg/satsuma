@@ -84,6 +84,17 @@ Singleton {
     readonly property int tileHeight: 88
     readonly property int tileGap: 8
     readonly property int badgeSize: 32
+    readonly property int badgePadding: 8
+    readonly property int badgeRing: 5
+    readonly property int badgeOffsetTop: 10
+    readonly property int badgeOffsetRight: 6
+    readonly property int searchPadding: 28
+    readonly property int searchGap: 16
+    readonly property int caretWidth: 3
+    readonly property int caretHeight: 28
+    readonly property int notificationGap: 16
+    readonly property int notificationLineGap: 4
+    readonly property int notificationBodyLines: 2
     readonly property int launcherWidth: 640
     readonly property int cardOffset: 24
     readonly property int cardWidth: 404
@@ -144,6 +155,8 @@ Singleton {
     readonly property int durNormal: Config.reducedMotion ? 0 : 250
     readonly property int durMax: Config.reducedMotion ? 0 : 350
     readonly property int stagger: Config.reducedMotion ? 0 : 30
+    // Caret on/off step, not an animation; 0 = steady caret.
+    readonly property int caretBlink: Config.reducedMotion ? 0 : 500
 
     // Appearing, growing, moving into place.
     readonly property int easeEnter: Easing.OutBack
@@ -157,8 +170,10 @@ Singleton {
     readonly property real scaleHoverGlyph: 1.1
     readonly property real scaleCardOpen: 0.92
     readonly property real scaleToggle: 0.8
+    readonly property real scaleBadgePop: 1.15
     readonly property real opacityDisabled: 0.4
     readonly property real opacityHover: 0.5
+    readonly property int notificationSlide: 16
 
     // ── Input ────────────────────────────────────────────────────────────────
     readonly property real scrollStep: 0.05

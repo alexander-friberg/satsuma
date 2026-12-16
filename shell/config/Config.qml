@@ -23,6 +23,9 @@ Singleton {
     // Lowest brightness the shell sets (0–1), so the panel never goes fully dark.
     property real brightnessMin: 0.05
 
+    // Most notifications kept in the notification center; older ones are dropped.
+    property int notificationLimit: 50
+
     // Apps on the arc launcher. Empty until design doc §6 Q3 is decided.
     property list<var> launcherApps: []
 }

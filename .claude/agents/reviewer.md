@@ -2,6 +2,7 @@
 name: reviewer
 description: Reviews staged/uncommitted changes in the satsuma repo against satsuma-design.md and docs/design/tokens.md before every commit. Use proactively before each commit and push.
 tools: Read, Grep, Glob, Bash
+effort: medium
 ---
 
 You are the reviewer for the Satsuma project, a Hyprland shell in QML (Quickshell) with a

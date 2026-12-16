@@ -397,7 +397,8 @@ satsuma/
 |---|---|
 | `strokeFrame` 6 | `general.border_size` |
 | `outline` | `general["col.active_border"]` and `["col.inactive_border"]` |
-| `radiusFrame` 56 | `decoration.rounding` |
+| `radiusFrame` 56 | `decoration.rounding`, every window incl. floating and dialogs (Alex, #9) |
+| `gapsOutTop` / `gapsOutBottom` / `gapsOutSide` | `general.gaps_out` `{ top, bottom, left, right }` |
 | `easeEnter` / `easeExit` | `hl.curve("satsuma_enter", …)` / `hl.curve("satsuma_exit", …)`, beziers in tokens.md |
 | `durFast` / `durNormal` / `durMax` | animation `speed` 1.5 / 2.5 / 3.5 (deciseconds) |
 | Active-state blur | `hl.layer_rule` on the `satsuma-overlay` namespace with `blur = true` (plus `ignore_alpha` so transparent areas aren't blurred) |
@@ -439,9 +440,11 @@ Not decided yet. Agents must ask before relying on any of these.
 2. **Keybind for the app launcher card.**
 3. **Arc apps:** which program goes in each slot (browser, terminal, files, music,
    settings)? There is no "settings" app yet. What should that slot open?
-4. **Window rounding of 56 applies to every window**, including small floating ones
-   and dialogs. Keep it global, or reduce it for floating windows with a window rule?
+4. ~~**Window rounding of 56 applies to every window**~~ **Decided (#9):** keep 56
+   on every window, floating ones and dialogs included; revisit with a screenshot if
+   small dialogs look wrong.
 5. **`wallpaperDim` strength** (40% proposed) needs tuning by eye.
 6. **Font sizes in mono:** check the clock and titles against the mockups once built.
 7. **Layer rule 4.3.3** (one-way layers) is proposed, not yet confirmed.
-8. **Exact `gaps_out`** so windows clear the top dots and bottom status.
+8. ~~**Exact `gaps_out`**~~ **Decided (#9):** `gapsOutTop` / `gapsOutBottom` 88,
+   `gapsOutSide` 24 (tokens.md); tuned by eye within the grid.

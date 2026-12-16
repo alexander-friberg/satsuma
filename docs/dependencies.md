@@ -24,12 +24,12 @@ Status: **planned** (expected, not yet installed by an issue) · **in use** · *
 
 | Package | Likely needed for | Status |
 |---|---|---|
-| upower | Battery | planned |
+| upower | Battery (`services/Battery.qml`, #11) | in use |
 | pipewire / wireplumber | Volume | planned |
 | brightnessctl | Brightness | planned |
 | NetworkManager | Wi-Fi state/toggle | planned |
 | bluez | Bluetooth state/toggle | planned |
-| power-profiles-daemon | Power profile tiles in the Battery card | planned |
+| power-profiles-daemon | Power profile tiles in the Battery card (`services/Battery.qml`, #11; 0.30) | in use |
 | night-mode backend (e.g. hyprsunset) | Night mode toggle + warmth slider; choose in its issue | planned |
 
 ## Replaced (to uninstall once the shell takes over)

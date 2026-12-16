@@ -350,6 +350,7 @@ satsuma/
 │   └── assets/icons/         # Lucide SVGs
 ├── hypr/                     # hyprland.lua + required modules
 ├── scripts/create-issues.sh  # creates GitHub issues from docs/backlog/
+├── scripts/open-questions.sh # open questions to Alex + replies (autopilot)
 ├── docs/
 │   ├── design/               # mockups, their .md files, tokens.md
 │   ├── issues/<id>-<slug>/   # plan.md, devlog.md, screenshots/
@@ -359,7 +360,7 @@ satsuma/
 │   └── setup.md              # one-time setup: tools, trust, branch protection
 └── .claude/
     ├── settings.json         # permission rules + review gate hook (2.6)
-    ├── agents/reviewer.md
+    ├── agents/               # reviewer.md, question-checker.md (Haiku)
     ├── skills/               # start-issue, quickshell-qml, hyprland-lua,
     │                         # visual-check, open-pr, autopilot (2.7)
     ├── hooks/require-review.sh

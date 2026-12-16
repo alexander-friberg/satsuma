@@ -175,7 +175,7 @@ An issue is done when **all** of these hold:
 - [ ] Behavior matches the issue, this document and the relevant mockup `.md`.
 - [ ] No hardcoded colors, sizes, fonts or durations; everything goes through `Theme`.
 - [ ] Animations follow 1.3, including `reducedMotion`.
-- [ ] `qmllint` passes with no warnings on changed files. One known exception:
+- [ ] `scripts/lint.sh` (the Qt 6 `qmllint`) passes with no warnings on changed files. One known exception:
       `Type <Name> not declared as singleton in qmldir but using pragma Singleton`
       on Quickshell singletons. Quickshell generates that qmldir itself and qmllint
       can't see it (and the warning can't be silenced inline); see the #1 devlog.
@@ -200,7 +200,7 @@ one-time setup for all of them is in [`docs/setup.md`](docs/setup.md).
 
 | Layer | Where | What it does |
 |---|---|---|
-| Permission rules | `.claude/settings.json` | **Allowed without asking:** status/diff/log, switch branches, add, commit, push, open and view PRs, view/label/comment on issues, `qmllint`, running the dev shell (`qs`), screenshots (`grim`), read-only `hyprctl` queries. **Always asks Alex:** `gh pr merge`, `git merge`, `git rebase`, `git reset --hard`, deleting branches, `hyprctl reload`/`dispatch`/`keyword`. **Refused:** force push, pushing to `main`, deleting the repo, `sudo`, editing the review records. |
+| Permission rules | `.claude/settings.json` | **Allowed without asking:** status/diff/log, switch branches, add, commit, push, open and view PRs, view/label/comment on issues, linting (`scripts/lint.sh`), running the dev shell (`qs`), screenshots (`grim`), read-only `hyprctl` queries. **Always asks Alex:** `gh pr merge`, `git merge`, `git rebase`, `git reset --hard`, deleting branches, `hyprctl reload`/`dispatch`/`keyword`. **Refused:** force push, pushing to `main`, deleting the repo, `sudo`, editing the review records. |
 | Review gate | `.claude/hooks/require-review.sh` | Blocks `git commit` unless the reviewer recorded PASS for exactly the staged diff (compared by SHA-256). Also blocks `commit -a` and staging inside the commit command. |
 | Branch protection | GitHub ruleset on `main` | Changes only through a PR, no force pushes, no deletion. Holds even if something gets past the rules above. |
 

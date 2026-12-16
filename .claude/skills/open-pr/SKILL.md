@@ -11,7 +11,7 @@ description: Open a Satsuma pull request into main with the standard body, Defin
 - `git status` is clean and the branch is pushed: `git push -u origin <branch>`.
 - `plan.md` describes what was actually built; the devlog has the visual check (if
   UI changed) and anything unusual.
-- `qmllint` passes on every changed `.qml` file.
+- `scripts/lint.sh <changed .qml files>` exits 0 (Qt 6 qmllint; see `quickshell-qml` §6).
 
 If any of these fails, fix it first. Don't open a PR "to fix later".
 

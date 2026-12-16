@@ -55,7 +55,8 @@ Go through every item. For each, answer PASS, FAIL (with file:line and why) or N
       Commits.
 - [ ] `plan.md` exists and matches what was built (or the devlog explains why not).
 - [ ] Any new package is in `docs/dependencies.md` and explained in the devlog.
-- [ ] `qmllint` passes on changed `.qml` files (run it).
+- [ ] `scripts/lint.sh <changed .qml files>` exits 0 (run it; Qt 6 qmllint, only the
+      singleton exception allowed; an inline `qmllint disable` needs a comment why).
 - [ ] If the change is visible on screen: the devlog has a `visual-check` entry for
       it, and differences are fixed or explained.
 - [ ] Committed screenshots contain nothing personal (view them).

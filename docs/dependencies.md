@@ -14,7 +14,7 @@ Status: **planned** (expected, not yet installed by an issue) · **in use** · *
 | hyprpaper | Wallpaper (kept) | yes | | in use | – |
 | JetBrains Mono Nerd Font | Only UI font | yes | | in use | – |
 | Lucide icons | Icon set, SVGs bundled in `shell/assets/icons/` (ISC, `LICENSE` alongside) | yes (vendored) | 1.87.0 ([release](https://github.com/lucide-icons/lucide/releases/tag/1.87.0)) | in use | #1 |
-| qmllint (Qt 6 declarative tools) | Definition of done linting; use `/usr/lib/qt6/bin/qmllint` (`/usr/bin/qmllint` is Qt 5's) | dev | qt6-declarative 6.12.1 | in use | #1 |
+| qmllint (Qt 6 declarative tools) | Definition of done linting; run through `scripts/lint.sh`, which uses `/usr/lib/qt6/bin/qmllint` (`/usr/bin/qmllint` is Qt 5's) | dev | qt6-declarative 6.12.1 | in use | #1 |
 | git | Version control | dev | | in use | – |
 | gh (GitHub CLI) | Issues, PRs, merges from the agent workflow | dev | | in use | #1 |
 | jq | Review gate hook reads its JSON input | dev | | in use | #1 |

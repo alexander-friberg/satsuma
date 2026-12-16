@@ -11,6 +11,10 @@ Singleton {
     // Hovering the bottom screen edge opens the active state (design doc §3.1).
     property bool revealOnEdgeHover: false
 
+    // Monitor that gets the full shell (design doc §3.6), by Hyprland name, e.g.
+    // "eDP-1". Empty: the monitor with the lowest Hyprland id.
+    property string primaryMonitor: ""
+
     // Apps on the arc launcher. Empty until design doc §6 Q3 is decided.
     property list<var> launcherApps: []
 }

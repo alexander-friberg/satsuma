@@ -33,20 +33,27 @@ value comes from [tokens.md](tokens.md).
 
 ## Badge — `Badge.qml`
 
-- Height `badgeSize` 32, min-width 32, horizontal padding 8, radius 16.
+- Height `badgeSize` 32, min-width 32, horizontal padding `badgePadding` 8, fully
+  round (radius 16).
 - Fill `switchNeutral`, digits `surface` color, `fontBadge` 16 bold.
-- Placed on the top-right of its host pill, about 10 above and 6 outside the corner.
-  A 5 px ring in the color behind it cuts it out of the outline.
+- Placed on the top-right of its host pill, `badgeOffsetTop` 10 above and
+  `badgeOffsetRight` 6 outside the corner. A `badgeRing` 5 px ring in the color
+  behind it (set by the owner) cuts it out of the outline.
 - Shows 1–9, then `9+`. Hidden at 0.
-- Appears: scale 0 → 1, `durFast`, `easeEnter`. Count change: small 1 → 1.15 → 1 pop.
+- Appears: scale 0 → 1, `durFast`, `easeEnter`. Count change: 1 → `scaleBadgePop` 1.15
+  (`easeEnter`) → 1 (`easeExit`), `durFast` in total. Hiding: scale → 0, `easeExit`.
 
 ## Search field — `SearchField.qml`
 
 - A Pill at bar scale: `pillHeight` 76, radius `radiusPill` (the one exception to the
   inner radius rule), `stroke` 5.
-- Lucide `search` at `iconCard` left, padding 28. Input text 22 px, `text` color.
-- Placeholder "Search apps" in `textMuted`. Caret 3 × 28, `text`, blinking in
-  500 ms steps (a blink is on/off, not an animation, so `Easing.Linear` is not involved).
+- Lucide `search` at `iconCard` left, `searchPadding` 28 inside the stroke, then
+  `searchGap` 16 to the input text (`fontSearch` 22, `text` color).
+- Placeholder "Search apps" in `textMuted`. Caret `caretWidth` × `caretHeight`
+  (3 × 28), `text`, blinking in `caretBlink` 500 ms steps (a blink is on/off, not an
+  animation, so `Easing.Linear` is not involved). Steady under `reducedMotion`.
+- Has keyboard focus as soon as it is shown. ↑/↓, Enter and Esc go to the owner
+  (the launcher's result list).
 
 ## List row — `ListRow.qml`
 
@@ -69,13 +76,18 @@ value comes from [tokens.md](tokens.md).
 
 ## Notification item — `NotificationItem.qml`
 
-- App glyph (`iconRow` 28) · app name (`fontLabel`) and age (`textMuted`, 14) on one
-  line · body (`textMuted`, 15, max 2 lines, then ellipsis).
-- Items are separated by a 1 px rule in `outline`. No outline per item.
+- App glyph (`iconRow` 28) · app name (`fontLabel`, `rowGap` after the glyph) and age
+  (`textMuted`, 14, right) on one line · body (`textMuted`, 15,
+  `notificationBodyLines` 2, then ellipsis), `notificationLineGap` 4 below.
+- Items are separated by a 1 px rule in `outline`, `notificationGap` 16 above and
+  below it, full content width. No outline per item. Items start at `cardPadding`
+  (they don't draw past it like list rows).
 - Dismiss `x` (outline color) on the right, shown on the sheet. In the card the dismiss
   is reached by hover (see cards.md).
-- New item: slides in from the top 16 px and fades in, `durNormal`, `easeEnter`; the
-  others shift down. Dismissed: height collapses, `durFast`, `easeExit`.
+- Dismiss `x`: Lucide `x` at `iconRow`, component stroke; on hover in the card it
+  fades in (`durFast`) and the age moves left to make room.
+- New item: slides in from `notificationSlide` 16 above and fades in, `durNormal`,
+  `easeEnter`; its height grows from 0 at the same time, so the others shift down. Dismissed: height collapses, `durFast`, `easeExit`.
 
 ## Profile tile — `ProfileTile.qml` (seen in cards.png)
 

@@ -8,21 +8,23 @@ Item {
 
     // "menu" | "square" | "minus" | "x"
     property string glyph: "x"
+    // iconCard in the card's title row; iconRow for a notification's dismiss x.
+    property int size: Theme.iconCard
     readonly property bool hovered: mouse.containsMouse
 
     signal clicked
 
-    implicitWidth: Theme.iconCard
-    implicitHeight: Theme.iconCard
+    implicitWidth: size
+    implicitHeight: size
 
     Icon {
         id: icon
 
         anchors.fill: parent
         name: root.glyph
-        size: Theme.iconCard
+        size: root.size
         color: Theme.outline
-        strokeWidth: Theme.lucideStroke(Theme.stroke, Theme.iconCard)
+        strokeWidth: Theme.lucideStroke(Theme.stroke, root.size)
         opacity: root.enabled ? 1 : Theme.opacityDisabled
 
         // Hover: the glyph grows (easeEnter) and settles back (easeExit).

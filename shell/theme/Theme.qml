@@ -77,7 +77,12 @@ Singleton {
     readonly property int sliderValueWidth: 48
     readonly property int sliderGap: 16
     readonly property int rowHeight: 64
+    readonly property int rowPadding: 20
+    readonly property int rowGap: 16
+    readonly property int rowSpacing: 4
+    readonly property int rowCardInset: 20
     readonly property int tileHeight: 88
+    readonly property int tileGap: 8
     readonly property int badgeSize: 32
     readonly property int launcherWidth: 640
     readonly property int cardOffset: 24
@@ -153,6 +158,7 @@ Singleton {
     readonly property real scaleCardOpen: 0.92
     readonly property real scaleToggle: 0.8
     readonly property real opacityDisabled: 0.4
+    readonly property real opacityHover: 0.5
 
     // ── Input ────────────────────────────────────────────────────────────────
     readonly property real scrollStep: 0.05

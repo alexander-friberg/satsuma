@@ -94,12 +94,17 @@ retired: the window frame uses `outline` like everything else.
 | `sliderValueWidth` | `48` | Value text column (`NN%`) right of a card slider. |
 | `sliderGap` | `16` | Icon ↔ track ↔ value in a card slider (components-extended.png; cards.png measures 14). |
 | `rowHeight` | `64` | List rows: networks, devices, outputs, power actions, launcher results. |
+| `rowPadding` | `20` | Left/right padding inside a row's outline (measured from the stroke's inner edge; cards.png). |
+| `rowGap` | `16` | Icon → label, and status → trailing element, in a row (measured 16–18; Alex, #7). |
+| `rowSpacing` | `4` | Between rows in a list (pitch 68 in cards.png and context-launcher.png; measured, off-grid). |
+| `rowCardInset` | `20` | Card's outer edge → a row's or tile's outer edge: rows and tiles draw past `cardPadding` (Alex, #5 / #7). |
 | `tileHeight` | `88` | Profile tiles (power profile). |
+| `tileGap` | `8` | Between profile tiles, and icon → label inside a tile (cards.png). |
 | `badgeSize` | `32` | Unread badge height / min-width. |
 | `launcherWidth` | `640` | App launcher card. |
 | `cardOffset` | `24` | Gap between a card's bottom and the bar pills it opened from. |
 | `cardWidth` | `404` | Reference card from `components.png`; cards may grow, radius and stroke do not change. |
-| `cardPadding` | `32` | Inner padding (rounded to grid; measured ≈ 27–35). List rows draw past it to 20 from the card's outer edge (cards.png; Alex, #5). |
+| `cardPadding` | `32` | Inner padding (rounded to grid; measured ≈ 27–35). List rows draw past it to `rowCardInset` 20 from the card's outer edge (cards.png; Alex, #5). |
 | `cardDividerGap` | `16` | Title row → divider and divider → body (measured 20 / 16–24; Alex, #5). A body that needs more space adds it itself. |
 | `cardControlGap` | `16` | Between title-row controls, and between the title and the first control. |
 | `dotSize` | `38` | Workspace dot diameter. |
@@ -182,6 +187,7 @@ Lucide names used so far: `globe`, `terminal`, `folder`, `music`, `settings`,
 | `scaleCardOpen` | `0.92` | Card open: scale from this to 1 (`durNormal`, `easeEnter`); close reverses with `easeExit`. |
 | `scaleToggle` | `0.8` | Switch disc dip on toggle: down with `easeExit`, back with `easeEnter`, `durFast` in total. |
 | `opacityDisabled` | `0.4` | Content of a disabled component; the outline is unchanged. |
+| `opacityHover` | `0.5` | Outline of a hovered, non-selected list row or profile tile (`durFast`). |
 
 ### Input
 

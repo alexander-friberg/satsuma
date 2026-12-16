@@ -50,7 +50,7 @@ value comes from [tokens.md](tokens.md).
 
 ## List row — `ListRow.qml`
 
-- Height `rowHeight` 64, horizontal padding 20, gap 14–16.
+- Height `rowHeight` 64, padding `rowPadding` 20 inside the stroke, gaps `rowGap` 16.
 - Content: icon (`iconRow` 28) · label (`fontLabel`) · optional status text
   (`textMuted`, 15) · optional trailing element (compact switch, lock icon).
 - **Normal:** no outline (a transparent 5 px border keeps the size stable).
@@ -58,7 +58,14 @@ value comes from [tokens.md](tokens.md).
   radius `radiusCard`. No fill.
 - Used for: Wi-Fi networks, Bluetooth devices, audio outputs, power actions, launcher
   results.
-- Hover on a non-selected row: outline fades in at 50% opacity, `durFast`.
+- Hover on a non-selected row: outline fades in at `opacityHover` 50%, `durFast`.
+- **In a list (`RowList.qml`):** rows sit `rowSpacing` 4 apart. Inside a card they
+  draw past `cardPadding` to `rowCardInset` 20 from the card's outer edge. A list has
+  **one** selection outline: it starts on the active item (connected network,
+  active output, Lock), ↑/↓ move it and it slides between rows (`durFast`,
+  `easeEnter`). Enter or a click activates a row (Alex, #7).
+- The launcher's larger rows (label 20, icon ≈ 32) are settled in the launcher
+  issue (#31).
 
 ## Notification item — `NotificationItem.qml`
 
@@ -72,8 +79,10 @@ value comes from [tokens.md](tokens.md).
 
 ## Profile tile — `ProfileTile.qml` (seen in cards.png)
 
-- A three-way choice shown as equal tiles in a grid, gap 8.
+- A three-way choice shown as equal tiles in a grid, gap `tileGap` 8. In a card the
+  grid runs to `rowCardInset` 20 from the card's outer edge, like list rows.
 - Tile height `tileHeight` 88, radius `radiusCard`. Icon (`iconRow` 28) above a label
-  (14).
-- Selected tile: `outline`, `stroke` 5. Others: no outline.
+  (14), `tileGap` 8 apart, centred in the tile.
+- Selected tile: `outline`, `stroke` 5. Others: no outline; hover shows it at
+  `opacityHover` 50%, `durFast`, as on list rows (Alex, #7).
 - Used for the power profile (Saver / Balanced / Performance).

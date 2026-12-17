@@ -103,12 +103,12 @@ In numbers:
 ### 1.5 Design tokens
 
 Every value comes from [`docs/design/tokens.md`](docs/design/tokens.md). Sizes are px
-at 1920 × 1080, and **one design px is one physical px**: the shell looks like the
-mockups whatever the monitor's Hyprland scale (Alex, #20; monitors with different
-scales at once are not handled yet, #32). `scripts/run-shell.sh`
-starts it with `QT_SCALE_FACTOR` = 1 / the monitor's scale, which cancels Hyprland's
-scaling; the session's own `QT_SCALE_FACTOR` (for other Qt apps, #3) never reaches
-the shell. New spacing follows an 8 px grid (4 px inside cards, v2). Component sizes measured from the
+at 1920 × 1080, and **one design px is one logical px**: Hyprland scales the shell by
+the monitor's scale like every other app (Alex, #113; from #20 to #113 the shell
+cancelled the scale and drew one design px per physical px, which was too small at
+1.6). `scripts/run-shell.sh` starts it without `QT_SCALE_FACTOR`, so the session's
+own value (for other Qt apps, #3) never reaches the shell. The Hyprland window frame
+still divides its sizes by the scale (§4.5, #62; Alex tuned it that way, #109). New spacing follows an 8 px grid (4 px inside cards, v2). Component sizes measured from the
 mockups stay as measured.
 
 ---
@@ -441,7 +441,8 @@ satsuma/
 | Active-state blur | `hl.layer_rule` on the `satsuma-overlay` namespace with `blur = true` (plus `ignore_alpha` so transparent areas aren't blurred) |
 
 Sizes go through `px()` in `hypr/satsuma.lua`: divided by the monitor scale, so the
-frame is 1:1 with the mockups like the shell (§1.5, #62).
+frame is 1:1 with the mockups in physical px (#62). Since #113 the shell follows the
+scale instead (§1.5); the frame keeps the values Alex tuned (#109).
 
 Check the exact call signatures against the wiki for the installed Hyprland version
 before writing them (2.3).

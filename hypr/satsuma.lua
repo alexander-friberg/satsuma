@@ -27,7 +27,8 @@ local T = {
 }
 
 -- ── 1:1 with the mockups ───────────────────────────────────────────────────────
--- Token sizes are physical px (design doc §1.5); Hyprland's are logical, so divide
+-- Frame sizes are physical px (#62; the shell follows the scale since #113, design
+-- doc §1.5); Hyprland's are logical, so divide
 -- by the monitor scale (focused monitor; mixed scales aren't handled yet, #32).
 -- Re-read on every reload, not when the scale changes at runtime.
 -- On a cold start the monitors may not exist yet: then scale 1 until the next reload.

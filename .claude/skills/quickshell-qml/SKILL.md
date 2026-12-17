@@ -79,9 +79,9 @@ Keep handler functions thin: they call into a module or service.
 
 ## 6. Run, reload, debug
 
-- Run the dev shell: `scripts/run-shell.sh` (in the background). It sets
-  `QT_SCALE_FACTOR` = 1 / the monitor scale so one design px = one physical px
-  (design doc §1.5, #20). IPC and kill still use `qs -p shell/ …`. Quickshell
+- Run the dev shell: `scripts/run-shell.sh` (in the background). It removes
+  `QT_SCALE_FACTOR`, so the shell follows the monitor scale and one design px = one
+  logical px (design doc §1.5, #113). IPC and kill still use `qs -p shell/ …`. Quickshell
   reloads when files change. Watch its output for QML errors after every save.
 - Alex's real bar (Waybar) may run at the same time during development. Don't kill it.
 - Lint every changed file: `scripts/lint.sh <files>` (paths relative to `shell/`;

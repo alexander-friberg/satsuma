@@ -245,8 +245,10 @@ Item {
         nubWidth: Theme.batteryBarNubWidth
         nubHeight: Theme.batteryBarNubHeight
         nubGap: Theme.batteryBarNubGap
+        boltSize: Theme.batteryBarBolt
         level: Battery.level
         low: Battery.low
+        charging: Battery.charging
         layer.enabled: !root.active
         layer.effect: TextShadow {}
         x: status.x + status.batterySlot.x

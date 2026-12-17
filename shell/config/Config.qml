@@ -26,6 +26,15 @@ Singleton {
     // Most notifications kept in the notification center; older ones are dropped.
     property int notificationLimit: 50
 
+    // Power card actions (cards.md → Power), each a command run detached, at once,
+    // with no confirmation. Lock asks logind, so whatever locker listens locks.
+    property list<string> lockCommand: ["loginctl", "lock-session"]
+    // Lua config (0.55+): dispatchers are hl.dsp.*, run through `hyprctl eval`.
+    property list<string> logoutCommand: ["hyprctl", "eval", "hl.dispatch(hl.dsp.exit())"]
+    property list<string> suspendCommand: ["systemctl", "suspend"]
+    property list<string> rebootCommand: ["systemctl", "reboot"]
+    property list<string> shutdownCommand: ["systemctl", "poweroff"]
+
     // Apps on the arc launcher, by desktop entry id (the .desktop file name without
     // ".desktop"; design doc §6 Q3). Empty: the slot shows but does nothing.
     property string browser: "firefox"

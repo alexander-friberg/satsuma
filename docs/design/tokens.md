@@ -161,7 +161,7 @@ retired: the window frame uses `outline` like everything else.
 | `batteryRadius` | `5` | Battery glyph body corners. (#18) |
 | `batteryInset` | `4` | Outline's inner edge → charge segments. (#18) |
 | `batterySegmentGap` | `3` | Between charge segments (each segment fully round). (#18) |
-| `batterySegments` | `6` | Charge segments in the small battery; filled by sixths (bar-inactive.png). (#18) |
+| `batterySegments` | `6` | Charge segments in the small battery; filled by sixths, rounded to the nearest, at least one above 0% (#18, #75). |
 | `batteryNubWidth` | `3` | Battery nub, fully round, detached from the body. (#18) |
 | `batteryNubHeight` | `8` | (#18) |
 | `batteryNubGap` | `6` | Body → nub. Body width = battery width − gap − nub. (#18) |

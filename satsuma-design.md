@@ -307,14 +307,16 @@ runs. The frame therefore only appears when a window is open.
 | Workspace dots | Dots for occupied workspaces plus the active one. Click to switch, scroll to cycle. On every monitor. |
 | Clock | `HH:mm`, 24-hour. Moves between compact and large position on state change. |
 | Battery | Hidden without a battery. Shows charging state. `batteryLow` color under 15%. Click opens the Battery card (charge, health, power profile). |
-| Notifications (mail) | Replaces Mako. The unread count as text in the mail pill (v2, no badge). Click opens the notification card. |
+| Notifications (mail) | Replaces Mako. The unread count as text in the mail pill (v2, no badge). Click opens the notification card. New ones also pop up top-right for 5 s (#119, `notification-popup.md`). |
 | Arc launcher | Five apps from a config list (browser, terminal, files, music, settings). Hover shows a circle and the app's name; click launches and closes the overlay. Keys 1–5 launch them left → right the same way (#117). |
 | Quick settings | **Click:** Bluetooth / Wi-Fi toggle on/off, volume toggles mute, brightness toggles night mode. **Scroll:** volume / brightness ±5%. **Right-click:** opens that segment's card, centred on the segment. |
 | Power | Opens a card: lock (Satsuma's lock screen, `docs/design/lock-screen.md`), log out, suspend, reboot, shut down. **Every action runs immediately on click, with no confirmation.** |
 
 ### 3.4 Cards
 
-Every popup is a `Card`: title, divider, body. App windows are not decorated.
+Every popup is a `Card`: title, divider, body. App windows are not decorated. One
+exception: notification popups are single glass notification tiles, top-right
+(Alex, #119; [`notification-popup.md`](docs/design/notification-popup.md)).
 Cards grow out of the element that opened them, above the bar, and only **one card
 is open at a time**.
 
@@ -467,6 +469,7 @@ the per-image files.
 | `cards.png` / `.md` | Every card: notifications (+ empty), volume, brightness, power, Wi-Fi, Bluetooth, battery. |
 | `context-volume-card.png` / `.md` | How a card sits over the active bar. |
 | `context-launcher.png` / `.md` | The app launcher card. |
+| `notification-popup.md` | Notification popups (no mockup; v2 parts, #119). |
 | `tokens.md` | Every color, size, font, icon and motion value. |
 | `v2/` (`README.md` + 7 mockups) | **The v2 redesign** (Alex, #93): glass and hairlines, smaller type, the growing arc, v2 card components, every card, the launcher. Wins over the v1 files above for everything it shows; implemented by #94–#101. |
 

@@ -14,11 +14,6 @@ import qs.theme
 Item {
     id: root
 
-    // Line under the app name (pure, for tests).
-    function lineOf(summary: string, body: string): string {
-        return summary !== "" && body !== "" ? summary + ": " + body : summary + body;
-    }
-
     readonly property bool empty: Notifications.unread === 0
 
     implicitWidth: Theme.cardWidth - 2 * Theme.cardPadding
@@ -56,7 +51,7 @@ Item {
             icon: item.model.glyph
             appName: item.model.appName
             age: Notifications.ageOf(item.model.time, clock.date.getTime())
-            body: root.lineOf(item.model.summary, item.model.body)
+            body: Notifications.lineOf(item.model.summary, item.model.body)
             last: item.index === list.count - 1
             onDismissed: Notifications.dismiss(item.model.id)
             Component.onCompleted: {

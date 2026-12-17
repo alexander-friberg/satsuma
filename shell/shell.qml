@@ -13,6 +13,7 @@ Scope {
     CardHost {}
     Launcher {}
     LockScreen {}
+    NotificationPopups {}
 
     // Keybinds reach the shell here (design doc §4.4, §6 Q1):
     // qs -p shell/ ipc call satsuma toggleOverlay

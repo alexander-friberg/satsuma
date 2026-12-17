@@ -102,13 +102,14 @@ hl.layer_rule({
     no_anim = true,
 })
 
--- v2 glass (#94, v2/README.md §9): the bar pills, cards and the launcher are
--- translucent glass that Hyprland blurs behind. ignore_alpha 0.42 blurs only behind
--- pixels at least that opaque: the glass fills (.45, .72) and solid text, but not
--- fully transparent areas, shadows (≤ .40) or text-shadow fringes (.35).
+-- v2 glass (#94, v2/README.md §9): the bar pills, cards, the launcher and the
+-- notification popups (#119) are translucent glass that Hyprland blurs behind.
+-- ignore_alpha 0.42 blurs only behind pixels at least that opaque: the glass fills
+-- (.45, .72) and solid text, but not fully transparent areas, shadows (≤ .40) or
+-- text-shadow fringes (.35).
 hl.layer_rule({
     name         = "satsuma-glass",
-    match        = { namespace = "^satsuma-(bar|card|launcher)$" },
+    match        = { namespace = "^satsuma-(bar|card|launcher|popup)$" },
     no_anim      = true,
     blur         = true,
     ignore_alpha = 0.42,

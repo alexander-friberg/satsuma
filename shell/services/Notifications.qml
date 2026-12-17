@@ -14,7 +14,13 @@ import qs.config
 Singleton {
     id: root
 
-    // Newest first. Roles: id, appName, glyph, summary, body, time (ms since epoch).
+    // A new notification (not a replacement) was added at the top of `list`: the
+    // popups show it (#119). `removed` fires when one leaves the center.
+    signal arrived(int id)
+    signal removed(int id)
+
+    // Newest first. Roles: id, appName, glyph, summary, body, time (ms since epoch),
+    // critical (urgency Critical: its popup stays until dismissed, #119).
     // A ListModel, so a flood inserts rows instead of rebuilding the list.
     readonly property ListModel list: ListModel {}
     readonly property int unread: root.list.count
@@ -33,7 +39,9 @@ Singleton {
     function clearAll(): void {
         for (const id of Object.keys(root.live))
             root.live[id].dismiss();
-        root.list.clear();
+        // Anything still listed (no live object) goes too, with its signal.
+        while (root.list.count > 0)
+            root.remove(root.list.get(0).id);
     }
 
     function remove(id: int): void {
@@ -41,9 +49,24 @@ Singleton {
         for (let i = 0; i < root.list.count; i++) {
             if (root.list.get(i).id === id) {
                 root.list.remove(i);
+                root.removed(id);
                 return;
             }
         }
+    }
+
+    // The row for `id`, or null.
+    function find(id: int): var {
+        for (let i = 0; i < root.list.count; i++) {
+            if (root.list.get(i).id === id)
+                return root.list.get(i);
+        }
+        return null;
+    }
+
+    // One line for a tile: "summary: body", or whichever is set. Pure, for tests.
+    function lineOf(summary: string, body: string): string {
+        return summary !== "" && body !== "" ? summary + ": " + body : summary + body;
     }
 
     function update(id: int, role: string, value: string): void {
@@ -102,8 +125,10 @@ Singleton {
                 glyph: root.glyphOf(n.appName, n.desktopEntry),
                 summary: n.summary,
                 body: n.body,
-                time: Date.now()
+                time: Date.now(),
+                critical: n.urgency === NotificationUrgency.Critical
             });
+            root.arrived(n.id);
             while (root.list.count > Config.notificationLimit) {
                 const old = root.list.get(root.list.count - 1).id;
                 const o = root.live[old];

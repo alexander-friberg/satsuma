@@ -409,6 +409,7 @@ satsuma/
 | `strokeFrame` 6 | `general.border_size` |
 | `outline` | `general["col.active_border"]` and `["col.inactive_border"]` |
 | `radiusFrame` 56 | `decoration.rounding`, every window incl. floating and dialogs (Alex, #9) |
+| `radiusFramePower` 4 | `decoration.rounding_power`: boxier squircle corners (Alex, #85) |
 | `gapsOut` 16 | `general.gaps_out` (all sides; the bar reserves its own space) |
 | `easeEnter` / `easeExit` | `hl.curve("satsuma_enter", …)` / `hl.curve("satsuma_exit", …)`, beziers in tokens.md |
 | `durFast` / `durNormal` / `durMax` | animation `speed` 1.5 / 2.5 / 3.5 (deciseconds) |

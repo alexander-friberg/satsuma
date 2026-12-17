@@ -44,6 +44,8 @@ Singleton {
     readonly property int strokeDivider: 1
     readonly property int radiusCard: 20
     readonly property int radiusFrame: 56
+    // Hyprland decoration.rounding_power (hypr/satsuma.lua), mirrored one-to-one (#85).
+    readonly property real radiusFramePower: 4
 
     // Bar elements and the launcher search field: always fully round.
     function radiusPill(height: real): real {

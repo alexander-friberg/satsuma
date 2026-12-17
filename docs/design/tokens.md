@@ -192,7 +192,8 @@ Lucide names used so far: `globe`, `terminal`, `folder`, `music`, `settings`,
 `battery-charging`, `chevron-up`, `chevron-down`, `menu`, `square`, `minus`, `x`,
 `search`, `lock`, `log-out`, `moon`, `rotate-cw`, `headphones`, `speaker`, `keyboard`,
 `smartphone`, `download`, `leaf`, `scale`, `zap`, `wifi-high`, `wifi-low`,
-`wifi-zero`, `wifi-off` (#18: Wi-Fi signal level and disconnected).
+`wifi-zero`, `wifi-off` (#18: Wi-Fi signal level and disconnected). `bluetooth-off`,
+`volume-x` (#22: quick-settings off / muted states).
 
 ---
 

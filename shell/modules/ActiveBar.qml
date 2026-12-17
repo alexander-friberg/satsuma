@@ -9,7 +9,7 @@ import qs.theme
 // mail pill, right the quick-settings pill and the power pill, all centred on one
 // line `marginBottom` above the screen bottom. The clock and arc in the middle belong
 // to the overlay (they move between states). Clicks are wired by later issues
-// (#22 quick settings, #24 mail, #29 power, #30 battery).
+// (#24 mail, #29 power, #30 battery); quick settings is its own module (#22).
 Item {
     id: root
 
@@ -49,29 +49,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         spacing: Theme.gapPills
 
-        // Quick settings: four icons, each centred in a quarter of the pill (the
-        // pill centres its content; static until #22).
-        Pill {
-            id: quick
-
-            size: "wide"
-            onScrim: true
-
-            Row {
-                spacing: quick.width / 4 - Theme.iconBar
-
-                Repeater {
-                    model: ["bluetooth", "wifi", "volume-2", "sun"]
-
-                    Icon {
-                        required property string modelData
-
-                        name: modelData
-                        size: Theme.iconBar
-                    }
-                }
-            }
-        }
+        QuickSettings {}
 
         Pill {
             size: "narrow"

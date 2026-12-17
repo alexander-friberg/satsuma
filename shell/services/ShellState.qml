@@ -15,8 +15,7 @@ Singleton {
     property bool active: false
 
     // The overlay is on screen: open, or still playing its close animation. The
-    // inactive bar hides its clock and arc peek meanwhile, because the overlay's
-    // copies stand in for them during the transition.
+    // overlay's backdrop stays up meanwhile, and the bar stays above it (#86).
     readonly property bool overlayUp: root.active || closing.running
 
     // The open card's kind ("" = none; one card at a time, cards.md) and where it

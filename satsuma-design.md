@@ -270,6 +270,9 @@ The shell has two states. Details and the transition steps are in
 - **Open:** click the chevron/arc peek. Optionally, hover the bottom screen edge
   (`revealOnEdgeHover`, default off).
 - **Close:** click empty space, press `Esc`, or launch an app from the arc.
+- **One bar** (Alex, #86): both states are the same bar, whose elements change in
+  place (`satsuma-bar`); the active state's dim and blur are a separate layer behind
+  it (`satsuma-overlay`).
 
 ### 3.2 Window frame
 

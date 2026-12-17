@@ -14,7 +14,7 @@ import qs.theme
 // clamped to `marginX`. One card at a time: switching plays the exit, then the enter,
 // both at durFast (150 + 150 ≤ durMax).
 // Bodies: notifications (#24), volume (#25), brightness (#26), Wi-Fi (#27),
-// Bluetooth (#28), power (#29); battery comes with #30.
+// Bluetooth (#28), power (#29), battery (#30).
 Scope {
     Variants {
         model: Quickshell.screens
@@ -113,6 +113,12 @@ Scope {
                     PowerCard {}
                 }
 
+                Component {
+                    id: batteryBody
+
+                    BatteryCard {}
+                }
+
                 Connections {
                     target: ShellState
                     function onCardChanged(): void {
@@ -133,7 +139,7 @@ Scope {
                         x: Math.max(Theme.marginX, Math.min(parent.width - Theme.marginX - width, host.centreX - width / 2))
                         y: host.bottom - height
                         origin: Qt.point(host.centreX - x, height)
-                        title: ({ notifications: "Notifications", power: "Power", bluetooth: "Bluetooth", wifi: "Wi-Fi", volume: "Volume", brightness: "Brightness" })[host.shown] ?? host.shown
+                        title: ({ notifications: "Notifications", power: "Power", battery: "Battery", bluetooth: "Bluetooth", wifi: "Wi-Fi", volume: "Volume", brightness: "Brightness" })[host.shown] ?? host.shown
                         // Toggle cards: the master switch replaces the x (cards.md).
                         titleControl: host.shown === "wifi" || host.shown === "bluetooth" ? "switch" : "close"
                         switchChecked: host.shown === "wifi" ? Wifi.enabled : host.shown === "bluetooth" && BluetoothState.enabled
@@ -152,7 +158,7 @@ Scope {
 
                         Loader {
                             focus: true
-                            sourceComponent: ({ notifications: notificationsBody, volume: volumeBody, brightness: brightnessBody, wifi: wifiBody, bluetooth: bluetoothBody, power: powerBody })[host.shown] ?? null
+                            sourceComponent: ({ notifications: notificationsBody, volume: volumeBody, brightness: brightnessBody, wifi: wifiBody, bluetooth: bluetoothBody, power: powerBody, battery: batteryBody })[host.shown] ?? null
                         }
                     }
                 }

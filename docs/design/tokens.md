@@ -128,6 +128,7 @@ retired: the window frame uses `outline` like everything else.
 | `cardPadding` | `32` | Inner padding (rounded to grid; measured ≈ 27–35). List rows draw past it to `rowCardInset` 20 from the card's outer edge (cards.png; Alex, #5). |
 | `cardDividerGap` | `16` | Title row → divider and divider → body (measured 20 / 16–24; Alex, #5). A body that needs more space adds it itself. |
 | `cardRowsVisible` | `6` | List rows shown in a card before the list scrolls (Wi-Fi networks, Bluetooth devices; cards.md gives no limit, agent decision #27). |
+| `cardLineGap` | `8` | Between stacked `fontSmall` lines in a card body (battery: capacity, cycles; measured pitch 27). #30. |
 | `cardItemGap` | `20` | Between controls stacked in a card body: slider ↔ switch row ↔ slider (measured 20–21 in cards.png, volume and brightness). #25. |
 | `cardSectionGap` | `24` | Above a section label in a card body ("Output"; measured ≈ 23). #25. |
 | `cardLabelGap` | `12` | Section label → its rows (measured ≈ 11–12). #25. |
@@ -145,6 +146,8 @@ retired: the window frame uses `outline` like everything else.
 | `arcIconLift` | `8` | Launcher icon hover lift along the arc's normal (bar-active.md). #21. |
 | `arcPeekWidth` | `416` | Inactive state: visible width of the arc peeking up from the screen edge. |
 | `batteryLarge` | `124 × 58` | Active bar battery. |
+| `batteryCard` | `112 × 52` | Battery card glyph (measured in cards.png). Agent decision #30. |
+| `batteryCardGap` | `24` | Battery card: glyph → percentage and time (measured ≈ 22; grid). #30. |
 | `batterySmall` | `68 × 28` | Inactive compact status battery. |
 | `chevronWidth` | `34` | Chevron in the inactive bar (the sheet draws it larger). |
 | `chevronHeight` | `16` | |

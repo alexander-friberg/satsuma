@@ -38,6 +38,33 @@ Singleton {
     readonly property color batteryLow: root.switchOff // alias, not a new color
     readonly property color batteryFill: root.dotActive // alias, not a new color
 
+    // v2: glass, fills and text (#94; tokens.md → v2). No outline colour in v2.
+    readonly property color glassFill: "#b81e1e22" // rgba(30,30,34,.72)
+    readonly property color glassFillBar: "#731e1e22" // rgba(30,30,34,.45)
+    readonly property color glassBorder: "#1affffff" // white .10
+    readonly property color glassBorderBar: "#24ffffff" // white .14
+    readonly property color separator: "#14ffffff" // white .08
+    readonly property color fillTile: "#0fffffff" // white .06
+    readonly property color fillHover: "#14ffffff" // white .08
+    readonly property color fillControl: "#1fffffff" // white .12
+    readonly property color fillSelected: "#2effffff" // white .18
+    readonly property color fillPressed: "#24ffffff" // white .14
+    readonly property color textPrimary: "#ebffffff" // white .92
+    readonly property color textSecondary: "#8cffffff" // white .55
+    readonly property color textTertiary: "#73ffffff" // white .45
+    readonly property color accent: "#6d9863"
+    readonly property color onFill: "#1c1c20"
+    // Shadows: y offset, blur, colour (tokens.md: shadowCard, shadowLauncher, shadowText).
+    readonly property int shadowCardY: 12
+    readonly property int shadowCardBlur: 32
+    readonly property color shadowCardColor: "#66000000" // black .40
+    readonly property int shadowLauncherY: 24
+    readonly property int shadowLauncherBlur: 60
+    readonly property color shadowLauncherColor: "#73000000" // black .45
+    readonly property int shadowTextY: 1
+    readonly property int shadowTextBlur: 2
+    readonly property color shadowTextColor: "#59000000" // black .35
+
     // ── Stroke and radius ────────────────────────────────────────────────────
     readonly property int stroke: 3
     readonly property int strokeFrame: 6
@@ -59,6 +86,7 @@ Singleton {
 
     // ── Spacing and layout ───────────────────────────────────────────────────
     readonly property int grid: 8
+    readonly property int gridCard: 4 // v2: grid inside cards (#94)
     readonly property int marginX: 56
     readonly property int marginBottom: 40
     readonly property int marginTop: 24
@@ -174,6 +202,15 @@ Singleton {
     readonly property int fontBadge: 14
     readonly property int fontBadgeWeight: Font.Bold // the only bold text
     readonly property int fontWeight: Font.Normal // Regular
+    // v2 type (#94)
+    readonly property int fontCaption: 11
+    readonly property int fontBody: 12
+    readonly property int fontRow: 13
+    readonly property int fontEmphasis: 14
+    readonly property int fontInput: 18
+    readonly property int fontWeightLight: Font.Light // 300
+    readonly property int fontWeightMedium: Font.Medium // 500
+    readonly property int fontWeightSemiBold: Font.DemiBold // 600
 
     // ── Icons ────────────────────────────────────────────────────────────────
     // iconSet: Lucide SVGs bundled in shell/assets/icons/.
@@ -204,6 +241,8 @@ Singleton {
     readonly property int durMax: Config.reducedMotion ? 0 : 350
     readonly property int stagger: Config.reducedMotion ? 0 : 30
     readonly property int arcIconDelay: Config.reducedMotion ? 0 : 60
+    // v2: closing the active state (#94).
+    readonly property int durClose: Config.reducedMotion ? 0 : 200
     // Caret on/off step, not an animation; 0 = steady caret.
     readonly property int caretBlink: Config.reducedMotion ? 0 : 500
 

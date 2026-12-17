@@ -24,33 +24,43 @@ If this document and a mockup disagree, this document wins. If this document and
 
 ### 1.1 Component design language
 
-Components follow the mockup images as closely as possible: minimalist, heavily
-rounded, and purposeful, so a single glance tells you what a component does.
+Satsuma follows the **v2 design** ([`docs/design/v2/README.md`](docs/design/v2/README.md),
+Alex, #93): minimal, quiet, and purposeful, so a single glance tells you what a
+component does. Surfaces are **frosted glass** (a dark translucent fill that
+Hyprland blurs behind) with a **1 px hairline** border; there are no thick outlines.
+State (hover, pressed, selected, open) is shown with **white fills**, never with a
+ring or an outline.
 
-Every visible element is built from the base components described in
-[`docs/design/components.md`](docs/design/components.md) (Pill, Switch, Chevron,
-IconButton, Card) and [`components-extended.md`](docs/design/components-extended.md)
-(Slider, Badge, SearchField, ListRow, NotificationItem, ProfileTile). A new kind of
+Every visible element is built from the base components (`shell/components/`), as
+specified in the v2 spec §6 and, for what v2 doesn't redraw, in
+[`components.md`](docs/design/components.md) and
+[`components-extended.md`](docs/design/components-extended.md). A new kind of
 element needs a mockup or an explicit decision before it is built.
 
-**Rounding:** elements in the bar are fully round (`radiusPill`). Cards use
-`radiusCard` (20), and so does **everything inside a card** (rows, sliders, buttons,
-tiles), so inner shapes echo the card. The one exception is the launcher's search
-field, which stays a full pill and sticks out on purpose. Switches are always circles.
+**Rounding:** fixed small radii: bar pills 10, cards 16 (launcher 20), notification
+tiles 12, rows 8, segments 6–8, buttons 6, app chips 7. Fully round only where the
+shape is the point: the search field, toggles, capsule sliders, icon chips, the arc
+icons' hover circle and the workspace dots.
+
+> **Migration (#94–#101):** until its issue moves it to v2, a component keeps its
+> v1 look (outlines in `outline` at `stroke` 3, `radiusPill` in the bar,
+> `radiusCard` 20 everywhere in a card). The v1 rule text is in git history and in
+> the v1 mockup docs.
 
 ### 1.2 Coloring
 
-Color is only used *inside* components. Every outline uses the same single outline
-color (`outline`, `#909090`) so the design stays cohesive.
+v2 has **one colour**, `accent` (`#6d9863`: toggle on, an active icon chip).
+Everything else is white or black at a fixed opacity, from tokens:
 
-- This includes the Hyprland window border. There is no accent outline: the cream
-  frame in `bar-inactive.png` is retired in favor of `outline`.
-- Over the bar's dark scrim the outline is drawn at 85% opacity (`outlineInBar`).
-  It is the same color, not a second one.
-- Allowed color inside components: switch fills, the battery-low state, workspace
-  dot shades, the badge fill, text (`text` and `textMuted`). All of it comes from
-  tokens.
-- `textMuted` (`#a6a6a6`) is for secondary text only. It is never an outline.
+- Text: `textPrimary` (.92), `textSecondary` (.55, status, body, values),
+  `textTertiary` (.45, section labels, hints, ages).
+- Surfaces: `glassFill` (cards, launcher) and `glassFillBar` (bar pills), with the
+  hairlines `glassBorder` / `glassBorderBar`; `separator` for 1 px rules.
+- States: `fillTile`, `fillHover`, `fillControl`, `fillSelected`, `fillPressed`.
+- Shadows: `shadowCard`, `shadowLauncher`; `shadowText` keeps text legible on the
+  bare wallpaper.
+- The battery-low state keeps `batteryLow` (`#986363`; Alex confirmed, #93).
+- The window border is a hairline too (#100).
 
 ### 1.3 Flow and animations
 
@@ -62,13 +72,14 @@ rather than a straight line.
 In numbers:
 
 - **Durations:** `durFast` 150 ms (hover, press, toggle), `durNormal` 250 ms (cards,
-  state changes), `durMax` 350 ms as a hard ceiling, for sequences too.
+  state changes), `durClose` 200 ms (closing the active state, v2), `durMax` 350 ms
+  as a hard ceiling, for sequences too.
 - **Curves:** things appearing or growing use `Easing.OutBack` (overshoot 1.2).
   Things disappearing or shrinking use `Easing.OutCubic`. Linear easing is not allowed.
 - **Sequences:** items in a group arrive one after another, 30 ms apart (`stagger`).
   Exits play together, without stagger.
 - **Direction:** elements move from where they come from. A card grows out of the
-  button that opened it, and the arc rises from the bottom edge.
+  button that opened it, and the arc grows out of its peek.
 - **Hyprland matches the shell:** window and layer animations use the same curves and
   durations (see 4.5), so windows and shell move alike.
 - **Reduced motion:** one setting (`reducedMotion`) sets every duration to 0. Components
@@ -76,12 +87,18 @@ In numbers:
 
 ### 1.4 Typography and icons
 
-- One font family: **JetBrains Mono Nerd Font**, regular weight (the badge digits are
-  the only bold text). Sizes: clock 48 / 36 (lock screen 64; #87), card titles 32, search 22, labels 18,
-  secondary 15, small 14.
-- Secondary text (timestamps, statuses, notification bodies, hints) uses `textMuted`.
-- Icons: **Lucide** SVGs bundled in the repo, stroke 2 (Lucide units), colored `text`.
-  Component glyphs (chevron, hamburger, window controls) use `outline`.
+- One font family: **JetBrains Mono Nerd Font**, in four weights: 300 (the active
+  clock), 400 (default), 500 (inactive clock, buttons, segments, a selected launcher
+  result) and 600 (card titles, section labels, notification app names). v1's bold
+  badge digits go with the badge (#98).
+- v2 sizes: 11 (section labels, ages, hints), 12 (status, body, values), 13 (row
+  labels, pill text), 14 (card titles), 18 (launcher input); clock 44 active, 15
+  inactive. Exact uses: v2 spec §2 and tokens.md.
+- Section labels are uppercase 11 / 600 in `textTertiary`.
+- Icons: **Lucide** SVGs bundled in the repo, at 14–24 px with stroke 1.5–1.75
+  (Lucide units) per the v2 spec, colored with the text tokens.
+- Inside cards, sizes, gaps and paddings follow a **4 px grid** (`gridCard`); the
+  bar keeps the 8 px grid.
 
 ### 1.5 Design tokens
 
@@ -91,7 +108,7 @@ mockups whatever the monitor's Hyprland scale (Alex, #20; monitors with differen
 scales at once are not handled yet, #32). `scripts/run-shell.sh`
 starts it with `QT_SCALE_FACTOR` = 1 / the monitor's scale, which cancels Hyprland's
 scaling; the session's own `QT_SCALE_FACTOR` (for other Qt apps, #3) never reaches
-the shell. New spacing follows an 8 px grid. Component sizes measured from the
+the shell. New spacing follows an 8 px grid (4 px inside cards, v2). Component sizes measured from the
 mockups stay as measured.
 
 ---
@@ -296,17 +313,21 @@ runs. The frame therefore only appears when a window is open.
 
 ### 3.4 Cards
 
-Every popup is a `Card`: title, divider, body. Window controls (expand / minimize /
-exit) and the hamburger menu appear **only on shell cards**; app windows are not
-decorated. Cards grow out of the element that opened them, 24 px above the bar, and
-only **one card is open at a time**.
+Every popup is a `Card`: title, divider, body. App windows are not decorated.
+Cards grow out of the element that opened them, above the bar, and only **one card
+is open at a time**.
 
-- Title row: title + close `x` by default. **Toggle cards** (Wi-Fi, Bluetooth) show
-  their master switch there instead of the `x`. The **launcher** shows its search
-  field there instead of a title.
-- Every card and its contents: [`cards.md`](docs/design/cards.md). The Brightness
-  card's warmth slider only shows while night mode is on. The Battery card hides the
-  charge-cycles row when the hardware doesn't report it.
+- Title row (v2, Alex on #96 Q1): title, then an optional trailing element (a
+  toggle, a value, a text button), then the close `x`. **Toggle cards** (Wi-Fi,
+  Bluetooth) have their master toggle as the trailing element, before the `x`. No
+  window controls (expand / minimize / exit) and no hamburger. The **launcher**
+  shows its search field there instead of a title.
+- Every card and its contents: v2 spec §7 ([`v2/README.md`](docs/design/v2/README.md)),
+  built in #96; until then [`cards.md`](docs/design/cards.md). The Display card's
+  warmth slider is always shown, greyed out while night mode is off (Alex on #96
+  Q2). The Battery card hides the charge-cycles row when the hardware doesn't
+  report it.
+- Distance to the bar: 24 in v1, 12 in v2 (#96).
 
 ### 3.5 App launcher card
 

@@ -24,7 +24,7 @@ doesn't cover ([§10](#10-what-v2-keeps-from-v1)).
 | [`context-launcher.png`](context-launcher.png) | The app launcher on the desktop (spec panel) |
 | [`context-volume-card.png`](context-volume-card.png) | The sound card opened from quick settings, over the active bar |
 
-The mockups are drawn at 3840 × 2160, **2× the design canvas**. Every value in this
+The mockups are drawn at 2× the design canvas (3840 × 2160; `arc-growth.png` is a 3840 × 1520 strip at the same scale). Every value in this
 doc (and on the mockups' spec panels) is in px at 1920 × 1080, and one design px is
 one physical px (design doc §1.5). `@.45` means white at 45 % opacity unless a
 colour is given. `14/600` means font size 14, weight 600.
@@ -183,7 +183,7 @@ The arc's four stages (drawn at 70 % on the sheet):
 
 | Component | Spec |
 |---|---|
-| **Card** | Width 320, radius 16, padding 16. Fill `glassFill` + Hyprland blur, border 1 `glassBorder`, shadow `shadowCard`. Title row 24 high: title 14 / 600 left, an optional trailing element right (text button, toggle, value). Under it a separator, 1 px `separator`, with 10 above and below. **No close `x`, no window controls, no hamburger** (see [Q1](#q1)). |
+| **Card** | Width 320, radius 16, padding 16. Fill `glassFill` + Hyprland blur, border 1 `glassBorder`, shadow `shadowCard`. Title row 24 high: title 14 / 600 left, an optional trailing element right (text button, toggle, value). Under it a separator, 1 px `separator`, with 10 above and below. The **close `x`** stays at the right end of the title row, after any trailing element; **no window controls, no hamburger** ([Q1](#q1), Alex). |
 | **Section label** | Uppercase, 11 / 600, `textTertiary` (`SECTION`, `OUTPUT`, `KNOWN NETWORK`, `HEALTH`…). |
 | **Toggle** (replaces v1 Switch) | 30 × 18, radius 9. Knob 14, `#fff`, inset 2, shadow `0 1 3 @.35`. Off: track `fillSelected` (white `.18`). On: track `accent`. The knob travels 12 (`durFast`, OutBack). |
 | **Text button** | Height 24, padding 0 10, radius 6, 12 / 500. Fill white `.10`, hover `.16`, pressed `.22`. ("Clear all", "Hover" on the sheet shows the hover state.) |
@@ -205,7 +205,7 @@ Titles change: **Sound** (v1 Volume), **Display** (v1 Brightness). The sample da
 | **Notifications** | Text button "Clear all" | Notification tiles, newest first. |
 | **Notifications, empty** | – | Centred Lucide `bell` in `textTertiary`, then "No notifications" 12 `textSecondary` (v1: mail glyph, "All caught up"). |
 | **Sound** | – | Capsule slider (volume icon) + value; "Mute" row with a toggle; separator; `OUTPUT` label; outputs as plain-icon rows, the active one with a check. |
-| **Display** | – | Capsule slider (`sun`) + value; "Night mode" row with a toggle; warmth capsule slider (`moon`) + value; hint "Warmth shows only while night mode is on." 11 `textTertiary` (see [Q2](#q2)). |
+| **Display** | – | Capsule slider (`sun`) + value; "Night mode" row with a toggle; warmth capsule slider (`moon`) + value; hint "Warmth shows only while night mode is on." 11 `textTertiary`. The warmth slider is always shown, greyed out (`opacityDisabled`) while night mode is off ([Q2](#q2), Alex). |
 | **Wi-Fi** | Toggle (master) | `KNOWN NETWORK` label, the connected network as a row with an active (green) chip; `OTHER NETWORKS` label, the rest with grey chips. A lock on the right marks secured networks. Signal strength in the chip's wifi glyph. |
 | **Bluetooth** | Toggle (master) | `DEVICES` label; devices as chip rows (headphones, keyboard, phone glyphs); connected = active chip + status "connected". |
 | **Power** | – | Plain-icon rows Lock, Log out; separator; Suspend, Reboot, Shut down. Keyboard focus shows as the row's fill (Lock in the mockup). Actions still run immediately (design doc §3.3). |
@@ -247,15 +247,15 @@ Spotlight-style, centred, top at 22 % of the screen height (240 at 1080; v1 24 %
   one `Card` component.
 - The one-bar architecture (#86): the status row and the pills are one bar that
   changes in place.
-- Lock screen (`lock-screen.md`): not redesigned ([Q4](#q4)).
-- Window frame (Hyprland border and rounding, #85): not shown in v2 ([Q3](#q3)).
+- Lock screen (`lock-screen.md`): not redesigned by the mockups; restyled with v2 parts ([Q4](#q4), #101).
+- Window frame (Hyprland border and rounding, #85): not shown in v2; the border becomes a hairline ([Q3](#q3), #100).
 - Wi-Fi password entry (#70), notification scrolling, the warmth slider's
   behaviour, keyboard navigation in cards and the launcher: same behaviour, v2
   styling.
 - Battery low (< 15 %): v2 shows no low state. Agent decision: the battery fill
   turns `batteryLow` `#986363`, as in v1.
 
-### Agent decisions (Alex to confirm)
+### Agent decisions (confirmed by Alex, #93)
 
 - The arc's rest baseline is **y 1064** (from the open sequence). The inactive
   spec panel also says "12 above the screen edge", which would be y 1068.
@@ -269,26 +269,28 @@ Spotlight-style, centred, top at 22 % of the screen height (240 at 1080; v1 24 %
   would need a custom shape, which can come later if wanted.
 - One Hyprland blur strength (§9).
 
-## Open questions
+## Decided questions
+
+All four answered by Alex on #96, #100 and #101.
 
 <a id="q1"></a>**Q1. Card controls.** v2 cards have no close `x`, no window controls
 (expand / minimize / exit) and no hamburger, all of which v1 required on shell cards
-(design doc §3.4). Proposal: drop all three; cards close by clicking outside or
-`Esc`, as the toggle cards already do. (Issue #96)
+(design doc §3.4). **Decided:** keep the close `x`; drop the window controls and the
+hamburger. (Issue #96)
 
 <a id="q2"></a>**Q2. Display card warmth slider.** v1 shows the warmth slider only
 while night mode is on. The v2 mockup shows it with night mode on, plus the hint
 "Warmth shows only while night mode is on.". Proposal: the slider always stays
 visible, greyed out (`opacityDisabled`) while night mode is off, with the hint
-under it. (Issue #96)
+under it. **Decided: ok.** (Issue #96)
 
 <a id="q3"></a>**Q3. Window frame.** The Hyprland border is still 6 px `#909090`, the
 last thick outline. Proposal: 1 px at white `.14` (the pills' hairline); rounding
-56 / power 4 unchanged. (Issue #100)
+56 / power 4 unchanged. **Decided: ok.** (Issue #100)
 
 <a id="q4"></a>**Q4. Lock screen.** v2 doesn't redesign it. Proposal: restyle it with v2
 parts: clock 44 / 300 with the date under it, the password field as the v2 search
-field, `glassFill` behind it. (Issue #101)
+field, `glassFill` behind it. **Decided: ok.** (Issue #101)
 
 ## 11. Implementation
 

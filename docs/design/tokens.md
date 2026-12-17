@@ -231,12 +231,14 @@ Lucide names used so far: `globe`, `terminal`, `folder`, `music`, `settings`,
 
 ### Hyprland equivalents
 
-Hyprland `speed` is in deciseconds (1 = 100 ms).
+Hyprland `speed` is in deciseconds (1 = 100 ms). Sizes (`strokeFrame`, `radiusFrame`,
+`gapsOut`) are divided by the monitor scale and rounded, so windows match the mockups
+1:1 like the shell (#62; on scale 1.6: border 4, rounding 35, gaps 10).
 
 | Token | Hyprland |
 |---|---|
 | `easeEnter` | curve `satsuma_enter`, bezier `0.34, 1.56, 0.64, 1` |
 | `easeExit` | curve `satsuma_exit`, bezier `0.33, 1, 0.68, 1` (cubic ease-out) |
 | `durFast` / `durNormal` / `durMax` | speed `1.5` / `2.5` / `3.5` |
-| `gapsOut` | `general.gaps_out` `16` (all sides) |
+| `gapsOut` | `general.gaps_out` `16` through `px()` (all sides) |
 | `scaleCardOpen` | window `popin 92%` (windows open/close like cards; agent decision #9, Alex to confirm) |

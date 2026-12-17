@@ -406,6 +406,9 @@ satsuma/
 | `durFast` / `durNormal` / `durMax` | animation `speed` 1.5 / 2.5 / 3.5 (deciseconds) |
 | Active-state blur | `hl.layer_rule` on the `satsuma-overlay` namespace with `blur = true` (plus `ignore_alpha` so transparent areas aren't blurred) |
 
+Sizes go through `px()` in `hypr/satsuma.lua`: divided by the monitor scale, so the
+frame is 1:1 with the mockups like the shell (§1.5, #62).
+
 Check the exact call signatures against the wiki for the installed Hyprland version
 before writing them (2.3).
 

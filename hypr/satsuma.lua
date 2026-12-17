@@ -1,6 +1,7 @@
 -- Satsuma: window frame, animations and shell layer rules (#9).
 --
--- Every value comes from docs/design/tokens.md (design doc §4.5). Load it last in
+-- Every value comes from docs/design/tokens.md (design doc §4.5); sizes are drawn
+-- 1:1 with the mockups (#62). Load it last in
 -- ~/.config/hypr/hyprland.lua, after anything that sets borders or animations
 -- (e.g. Noctalia's apply_theme), so these values win:
 --
@@ -24,18 +25,37 @@ local T = {
     popin         = "popin 92%",        -- scaleCardOpen 0.92
 }
 
+-- ── 1:1 with the mockups ───────────────────────────────────────────────────────
+-- Token sizes are physical px (design doc §1.5); Hyprland's are logical, so divide
+-- by the monitor scale (focused monitor; mixed scales aren't handled yet, #32).
+-- Re-read on every reload, not when the scale changes at runtime.
+-- On a cold start the monitors may not exist yet: then scale 1 until the next reload.
+local function monitorScale()
+    local monitors = hl.get_monitors()
+    for _, m in ipairs(monitors) do
+        if m.focused then return m.scale end
+    end
+    return monitors[1] and monitors[1].scale or 1
+end
+
+local scale = monitorScale()
+
+local function px(v)
+    return math.floor(v / scale + 0.5)
+end
+
 -- ── Window frame ───────────────────────────────────────────────────────────────
 hl.config({
     general = {
-        border_size = T.strokeFrame,
+        border_size = px(T.strokeFrame),
         col = {
             active_border   = T.outline,
             inactive_border = T.outline,
         },
-        gaps_out = T.gapsOut,
+        gaps_out = px(T.gapsOut),
     },
     decoration = {
-        rounding = T.radiusFrame,
+        rounding = px(T.radiusFrame),
     },
 })
 

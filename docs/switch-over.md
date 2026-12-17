@@ -27,7 +27,8 @@ repo side is already in place. Each step can be undone the same way.
 ## Steps
 
 0. **Install hyprpaper** (not on the system yet; Noctalia drew the wallpaper):
-   `sudo pacman -S hyprpaper`. Your `~/.config/hypr/hyprpaper.conf` is already set up.
+   `sudo pacman -Syu hyprpaper` (a full upgrade: a plain `-S` fails when the system is
+   behind the repo). Your `~/.config/hypr/hyprpaper.conf` is already set up.
 1. **Autostart.** Run `nvim ~/.config/hypr/autostart.lua` and replace the line
    ```lua
    hl.exec_cmd("noctalia")

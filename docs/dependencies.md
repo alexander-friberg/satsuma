@@ -32,7 +32,7 @@ Status: **planned** (expected, not yet installed by an issue) · **in use** · *
 | power-profiles-daemon | Power profile tiles in the Battery card (`services/Battery.qml`, #11; 0.30) | in use |
 | wireplumber (`wpctl`) | Volume / mute keys (`hypr/satsuma.lua`, #32) | in use |
 | brightnessctl | Brightness keys (`hypr/satsuma.lua`, #32) | in use |
-| hyprpaper | Draws the wallpaper (design doc §3.7, #32 Q3) | **new, not installed yet:** Alex installs it (`sudo pacman -S hyprpaper`, switch-over.md step 0) |
+| hyprpaper | Draws the wallpaper (design doc §3.7, #32 Q3) | in use (installed by Alex with `sudo pacman -Syu hyprpaper`; a plain `-S` fails as a partial upgrade) |
 | hyprsunset | Night mode toggle + warmth slider (chosen in #13; v0.4.0, `hyprctl hyprsunset`) | in use |
 
 ## Replaced (to uninstall once the shell takes over)

@@ -8,6 +8,27 @@ Newest entry first.
 
 ---
 
+## 2026-12-17 — the switch
+
+**What happened:** Alex ran `sudo pacman -Syu hyprpaper` themselves. A plain `-S` failed
+because the repo's hyprpaper needs hyprgraphics 0.8, and the installed Hyprland was
+built against 0.7; Hyprland stayed at 0.57.2 (rebuild -2 → -4). Alex then logged out
+and back in, and asked the agent to make the switch. The agent edited
+`~/.config/hypr/autostart.lua` (`noctalia` → hyprpaper + `scripts/run-shell.sh`) and
+removed `require("binds.noctalia")` from `hyprland.lua` (backups `*.bak-satsuma`).
+Mistake: the agent's shell still held the old session's `HYPRLAND_INSTANCE_SIGNATURE`,
+so its reload went to the dead session while `pkill -x noctalia` stopped the new
+session's Noctalia, leaving Alex briefly without a shell. Redone against the current
+session: reload (no config errors), hyprpaper and the shell started through
+`hl.exec_cmd`; `package.loaded["binds.noctalia"]` is false after the reload, so the
+reload does reset the Lua state and Satsuma's keys are on.
+
+**Why / decision:** Alex's request. Lesson: read the live instance from
+`/run/user/1000/hypr/` before any `hyprctl` call after a logout.
+
+**Follow-up:** Alex's design feedback after a first look: #83 (blur), #84 (battery),
+#85 (corners), #86 (one bar), #87 (minimal, thinner lines).
+
 ## 2026-12-17 — questions, reading the live config
 
 **What happened:** The issue assumed Waybar, Mako and Wofi; Alex's live config (read

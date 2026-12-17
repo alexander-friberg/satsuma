@@ -443,7 +443,8 @@ Not decided yet. Agents must ask before relying on any of these.
 
 1. ~~**Keybind to open the active state.**~~ **Decided (#20):** the shell adds no
    keybind; it exposes `qs ipc call satsuma toggleOverlay`, which Alex binds if wanted.
-2. **Keybind for the app launcher card.**
+2. ~~**Keybind for the app launcher card.**~~ **Decided (#31):** `SUPER + Space`
+   (Alex on #31); bound in `hypr/satsuma.lua` from the switch-over (#32) on.
 3. ~~**Arc apps**~~ **Decided (#21):** config variables `browser` (firefox), `terminal`
    (kitty), `filebrowser` (thunar), `musicplayer` (spotify), `settings` (placeholder,
    set later), left → right.

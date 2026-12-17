@@ -11,11 +11,17 @@ Scope {
     Bar {}
     Overlay {}
     CardHost {}
+    Launcher {}
 
     // Keybinds reach the shell here (design doc §4.4, §6 Q1):
     // qs -p shell/ ipc call satsuma toggleOverlay
+    // qs -p shell/ ipc call satsuma toggleLauncher  (SUPER + Space, §6 Q2)
     IpcHandler {
         target: "satsuma"
+
+        function toggleLauncher(): void {
+            ShellState.toggleLauncher(Workspaces.focusedName);
+        }
 
         function toggleOverlay(): void {
             ShellState.toggle();

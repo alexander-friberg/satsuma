@@ -38,6 +38,22 @@ Singleton {
         root.card = "";
     }
 
+    // The app launcher (design doc §3.5) is open, on the monitor named
+    // `launcherScreen`: the caller passes the focused one (Workspaces.focusedName;
+    // a service here can't read another singleton of its own folder, see #20).
+    property bool launcherOpen: false
+    property string launcherScreen: ""
+
+    function toggleLauncher(screenName: string): void {
+        if (!root.launcherOpen)
+            root.launcherScreen = screenName;
+        root.launcherOpen = !root.launcherOpen;
+    }
+
+    function closeLauncher(): void {
+        root.launcherOpen = false;
+    }
+
     function open(): void {
         root.active = true;
     }

@@ -294,7 +294,7 @@ The shell has two states. Details and the transition steps are in
 ### 3.2 Window frame
 
 The rounded frame in the mockups is the **Hyprland window border**, not a shell
-surface: border `strokeFrame` 6 in `outline`, window rounding `radiusFrame` 10,
+surface: a hairline border `strokeFrame` 1 in `glassBorderBar` (#100), window rounding `radiusFrame` 10,
 `gapsOut` 16 around windows. The bar's surfaces (dots, compact status) reserve their
 own strip with a layer-shell exclusive zone, so windows clear them only while the bar
 runs. The frame therefore only appears when a window is open.
@@ -431,8 +431,8 @@ satsuma/
 
 | Token | Hyprland setting |
 |---|---|
-| `strokeFrame` 6 | `general.border_size` |
-| `outline` | `general["col.active_border"]` and `["col.inactive_border"]` |
+| `strokeFrame` 1 | `general.border_size`, at least 1 after scaling (#100) |
+| `glassBorderBar` | `general["col.active_border"]` and `["col.inactive_border"]` (#100; was `outline`) |
 | `radiusFrame` 10 | `decoration.rounding`, every window incl. floating and dialogs (Alex, #9; 10 since #109) |
 | `radiusFramePower` 4 | `decoration.rounding_power`: boxier squircle corners (Alex, #85) |
 | `gapsOut` 16 | `general.gaps_out` (all sides; the bar reserves its own space) |

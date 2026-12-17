@@ -62,7 +62,7 @@ Singleton {
 
     // ── Stroke and radius ────────────────────────────────────────────────────
     readonly property int stroke: 3
-    readonly property int strokeFrame: 6
+    readonly property int strokeFrame: 1
     readonly property int strokeDivider: 1
     readonly property int radiusCard: 16
     readonly property int radiusFrame: 10

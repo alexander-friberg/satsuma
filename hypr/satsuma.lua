@@ -12,8 +12,8 @@
 
 -- ── Tokens (mirror tokens.md; Hyprland units) ──────────────────────────────────
 local T = {
-    strokeFrame   = 6,                  -- general.border_size
-    outline       = "rgba(909090ff)",   -- #909090, Hyprland writes RRGGBBAA
+    strokeFrame   = 1,                  -- general.border_size (hairline, #100)
+    glassBorderBar = "rgba(ffffff24)",  -- white .14, Hyprland writes RRGGBBAA (#100)
     radiusFrame   = 10,                 -- decoration.rounding
     radiusFramePower = 4,               -- decoration.rounding_power (squircle, #85)
     gapsOut       = 16,                 -- all sides; the bar reserves its own space
@@ -48,10 +48,11 @@ end
 -- ── Window frame ───────────────────────────────────────────────────────────────
 hl.config({
     general = {
-        border_size = px(T.strokeFrame),
+        -- At least 1: a hairline would round to 0 on scales above 2.
+        border_size = math.max(1, px(T.strokeFrame)),
         col = {
-            active_border   = T.outline,
-            inactive_border = T.outline,
+            active_border   = T.glassBorderBar,
+            inactive_border = T.glassBorderBar,
         },
         gaps_out = px(T.gapsOut),
     },

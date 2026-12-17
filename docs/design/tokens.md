@@ -21,11 +21,11 @@ Values were measured from the mockups in this folder.
 
 | Token | Value | Notes |
 |---|---|---|
-| `outline` | `#909090` | Every component outline, the arc, the window border. |
+| `outline` | `#909090` | Every v1 component outline. The window border uses `glassBorderBar` since #100. |
 | `outlineInBar` | `#d9909090` | Same color at 85% opacity, used over the bar's dark scrim (reads ≈ `#7f8081` / `#8a8a8b` in the mockup). |
 
 There is **no accent outline**. The cream frame in `bar-inactive.png` (`#ccc6a5`) is
-retired: the window frame uses `outline` like everything else.
+retired. Since #100 the window frame is a `glassBorderBar` hairline.
 
 ### Surfaces
 
@@ -83,7 +83,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | Token | Value | Used by |
 |---|---|---|
 | `stroke` | `3` | All v1 component outlines (the arc has `arcStroke` since #97): one line weight everywhere, the regular bar's (Alex, #87; was 5 from the mockups). |
-| `strokeFrame` | `6` | Hyprland window border (`general.border_size`). |
+| `strokeFrame` | `1` | Hyprland window border (`general.border_size`), a hairline in `glassBorderBar` (#100; was 6 in `outline`). Never below 1 after scaling. |
 | `strokeDivider` | `1` | Card title rule. |
 | `radiusPill` | `height / 2` | Elements **in the bar**: mail, quick-settings group, power, bar-scale slider. Also the launcher search field. Always fully round, never a fixed number. |
 | `radiusCard` | `16` | Cards and popups (v2, #95; was 20). The launcher has its own `radiusLauncher` 20 (#99). Elements inside a card have their own v2 radii (rows `radiusRow`, tiles `radiusTile`…). |
@@ -343,7 +343,7 @@ device kinds).
 
 Hyprland `speed` is in deciseconds (1 = 100 ms). Sizes (`strokeFrame`, `radiusFrame`,
 `gapsOut`) are divided by the monitor scale and rounded, so windows match the mockups
-1:1 like the shell (#62; on scale 1.6: border 4, rounding 6, gaps 10).
+1:1 like the shell (#62; on scale 1.6: border 1, rounding 6, gaps 10; the border never goes below 1).
 
 | Token | Hyprland |
 |---|---|

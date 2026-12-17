@@ -14,7 +14,7 @@ import qs.theme
 // clamped to `marginX`. One card at a time: switching plays the exit, then the enter,
 // both at durFast (150 + 150 ≤ durMax).
 // Bodies: notifications (#24), volume (#25), brightness (#26), Wi-Fi (#27),
-// Bluetooth (#28); power and battery come with #29 / #30.
+// Bluetooth (#28), power (#29); battery comes with #30.
 Scope {
     Variants {
         model: Quickshell.screens
@@ -107,6 +107,12 @@ Scope {
                     BluetoothCard {}
                 }
 
+                Component {
+                    id: powerBody
+
+                    PowerCard {}
+                }
+
                 Connections {
                     target: ShellState
                     function onCardChanged(): void {
@@ -114,7 +120,9 @@ Scope {
                     }
                 }
 
-                Item {
+                // A focus scope, so a body can take the keyboard (the power card starts on
+                // Lock) while Esc still bubbles up to here.
+                FocusScope {
                     anchors.fill: parent
                     focus: true
                     Keys.onEscapePressed: ShellState.closeCard()
@@ -125,7 +133,7 @@ Scope {
                         x: Math.max(Theme.marginX, Math.min(parent.width - Theme.marginX - width, host.centreX - width / 2))
                         y: host.bottom - height
                         origin: Qt.point(host.centreX - x, height)
-                        title: ({ notifications: "Notifications", bluetooth: "Bluetooth", wifi: "Wi-Fi", volume: "Volume", brightness: "Brightness" })[host.shown] ?? host.shown
+                        title: ({ notifications: "Notifications", power: "Power", bluetooth: "Bluetooth", wifi: "Wi-Fi", volume: "Volume", brightness: "Brightness" })[host.shown] ?? host.shown
                         // Toggle cards: the master switch replaces the x (cards.md).
                         titleControl: host.shown === "wifi" || host.shown === "bluetooth" ? "switch" : "close"
                         switchChecked: host.shown === "wifi" ? Wifi.enabled : host.shown === "bluetooth" && BluetoothState.enabled
@@ -143,7 +151,8 @@ Scope {
                         }
 
                         Loader {
-                            sourceComponent: ({ notifications: notificationsBody, volume: volumeBody, brightness: brightnessBody, wifi: wifiBody, bluetooth: bluetoothBody })[host.shown] ?? null
+                            focus: true
+                            sourceComponent: ({ notifications: notificationsBody, volume: volumeBody, brightness: brightnessBody, wifi: wifiBody, bluetooth: bluetoothBody, power: powerBody })[host.shown] ?? null
                         }
                     }
                 }

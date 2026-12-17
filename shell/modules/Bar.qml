@@ -97,7 +97,7 @@ Scope {
                     left: true
                     right: true
                 }
-                implicitHeight: Theme.marginTop + Theme.dotSize
+                implicitHeight: Theme.reservedTop
                 color: "transparent"
                 exclusionMode: ExclusionMode.Auto
                 WlrLayershell.namespace: "satsuma-dots"

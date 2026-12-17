@@ -444,8 +444,9 @@ Not decided yet. Agents must ask before relying on any of these.
 1. ~~**Keybind to open the active state.**~~ **Decided (#20):** the shell adds no
    keybind; it exposes `qs ipc call satsuma toggleOverlay`, which Alex binds if wanted.
 2. **Keybind for the app launcher card.**
-3. **Arc apps:** which program goes in each slot (browser, terminal, files, music,
-   settings)? There is no "settings" app yet. What should that slot open?
+3. ~~**Arc apps**~~ **Decided (#21):** config variables `browser` (firefox), `terminal`
+   (kitty), `filebrowser` (thunar), `musicplayer` (spotify), `settings` (placeholder,
+   set later), left → right.
 4. ~~**Window rounding of 56 applies to every window**~~ **Decided (#9):** keep 56
    on every window, floating ones and dialogs included; revisit with a screenshot if
    small dialogs look wrong.

@@ -113,6 +113,9 @@ Singleton {
     readonly property int gapBatteryMail: 72
     readonly property int gapPills: 32
     readonly property int batteryLargeSegments: 4
+    readonly property int arcIconOffset: 56
+    readonly property int arcIconStep: 12 // degrees
+    readonly property int arcIconLift: 8
     readonly property int arcPeekWidth: 416
     // batteryLarge 124 × 58 and batterySmall 68 × 28
     readonly property int batteryLargeWidth: 124
@@ -174,6 +177,7 @@ Singleton {
     readonly property int durNormal: Config.reducedMotion ? 0 : 250
     readonly property int durMax: Config.reducedMotion ? 0 : 350
     readonly property int stagger: Config.reducedMotion ? 0 : 30
+    readonly property int arcIconDelay: Config.reducedMotion ? 0 : 60
     // Caret on/off step, not an animation; 0 = steady caret.
     readonly property int caretBlink: Config.reducedMotion ? 0 : 500
 

@@ -18,6 +18,12 @@ Item {
     property bool chipActive: false
     // The selected row of a choice (the sound output): a check at the right end.
     property bool checked: false
+    // The launcher's result row (v2 spec §8, #99): `resultRowHeight` 40, radius
+    // `radiusResultRow`, items `resultRowGap` apart, the icon in an AppChip, the
+    // label `fontEmphasis`, the status (the app's kind) in `textTertiary`. While
+    // `selected` the label is `fontWeightMedium` and a `↵` hint ends the row.
+    property bool result: false
+    property bool selected: false
     // Inside a Card body: the row draws past `cardPadding` to `rowCardInset` from
     // the card's edge, so its text lines up with the card title (v2 spec §6). Its
     // layout size stays the body's width.
@@ -25,6 +31,7 @@ Item {
 
     default property alias trailing: trailingSlot.data
 
+    readonly property int gap: root.result ? Theme.resultRowGap : Theme.rowGap
     readonly property bool hovered: mouse.containsMouse
     readonly property bool pressed: mouse.pressed
     readonly property int bleed: inCard ? Theme.cardPadding - Theme.rowCardInset : 0
@@ -37,7 +44,7 @@ Item {
     }
 
     implicitWidth: Theme.cardWidth - 2 * Theme.cardPadding
-    implicitHeight: Theme.rowHeight
+    implicitHeight: root.result ? Theme.resultRowHeight : Theme.rowHeight
 
     Item {
         id: face
@@ -50,7 +57,7 @@ Item {
             id: fill
 
             anchors.fill: parent
-            radius: Theme.radiusRow
+            radius: root.result ? Theme.radiusResultRow : Theme.radiusRow
             color: "transparent"
 
             states: [
@@ -106,18 +113,24 @@ Item {
 
                 visible: root.icon !== ""
                 anchors.verticalCenter: parent.verticalCenter
-                width: root.chip ? Theme.chipSize : Theme.iconRow
+                width: root.result ? Theme.appChipSize : root.chip ? Theme.chipSize : Theme.iconRow
                 height: width
 
+                AppChip {
+                    visible: root.result
+                    anchors.fill: parent
+                    icon: root.icon
+                }
+
                 IconChip {
-                    visible: root.chip
+                    visible: root.chip && !root.result
                     anchors.fill: parent
                     icon: root.icon
                     active: root.chipActive
                 }
 
                 Icon {
-                    visible: !root.chip
+                    visible: !root.chip && !root.result
                     anchors.fill: parent
                     name: root.icon
                     size: Theme.iconRow
@@ -127,31 +140,31 @@ Item {
 
             Text {
                 anchors.left: lead.visible ? lead.right : parent.left
-                anchors.leftMargin: lead.visible ? Theme.rowGap : 0
+                anchors.leftMargin: lead.visible ? root.gap : 0
                 anchors.right: end.left
-                anchors.rightMargin: end.width > 0 ? Theme.rowGap : 0
+                anchors.rightMargin: end.width > 0 ? root.gap : 0
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.label
                 elide: Text.ElideRight
                 color: Theme.textPrimary
                 font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontRow
-                font.weight: Theme.fontWeight
+                font.pixelSize: root.result ? Theme.fontEmphasis : Theme.fontRow
+                font.weight: root.result && root.selected ? Theme.fontWeightMedium : Theme.fontWeight
             }
 
-            // Right end: status · trailing element · check.
+            // Right end: status · trailing element · check · (result rows) the ↵ hint.
             Row {
                 id: end
 
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
-                spacing: Theme.rowGap
+                spacing: root.gap
 
                 Text {
                     visible: root.status !== ""
                     anchors.verticalCenter: parent.verticalCenter
                     text: root.status
-                    color: Theme.textSecondary
+                    color: root.result ? Theme.textTertiary : Theme.textSecondary
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontBody
                     font.weight: Theme.fontWeight
@@ -172,6 +185,16 @@ Item {
                     name: "check"
                     size: Theme.iconRow
                     color: Theme.textPrimary
+                }
+
+                Text {
+                    visible: root.result && root.selected
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: "↵"
+                    color: Theme.textTertiary
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontBody
+                    font.weight: Theme.fontWeight
                 }
             }
         }

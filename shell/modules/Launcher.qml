@@ -7,12 +7,15 @@ import qs.components
 import qs.services
 import qs.theme
 
-// The app launcher (design doc §3.5, context-launcher.md): a `satsuma-launcher`
-// surface on the monitor that was focused when it opened, above everything, with no
-// blur or dim. The card is `launcherWidth` wide, centred, its top at `launcherTop`
-// of the screen height. The search field takes the title slot and has the keyboard;
-// up to `cardRowsVisible` results (best first, the first selected); ↑/↓ move, Enter
-// launches and closes, Esc or a click outside closes. Footer: the key hints.
+// The app launcher (design doc §3.5, context-launcher.md; v2 spec §8, #99): a
+// `satsuma-launcher` surface on the monitor that was focused when it opened, above
+// everything, with no dim. Spotlight-style: a glass card `launcherWidth` wide,
+// radius `radiusLauncher`, padding `launcherPadding`, `shadowLauncher`, centred,
+// its top at `launcherTop` of the screen height. The search field takes the title
+// slot and has the keyboard; then `APPLICATIONS` and up to `cardRowsVisible` result
+// rows (app chip, name, kind; best first, the first selected, with `↵`); ↑/↓ move,
+// Enter launches and closes, Esc or a click outside closes. Footer: the key hints
+// under a separator.
 // Opened by IPC `satsuma toggleLauncher` (SUPER + Space, bound from #32 on).
 Scope {
     Variants {
@@ -85,11 +88,17 @@ Scope {
                     y: parent.height * Theme.launcherTop
                     width: Theme.launcherWidth
                     origin: Qt.point(width / 2, 0)
+                    padding: Theme.launcherPadding
+                    cornerRadius: Theme.radiusLauncher
+                    shadowY: Theme.shadowLauncherY
+                    shadowBlur: Theme.shadowLauncherBlur
+                    shadowColor: Theme.shadowLauncherColor
+                    separated: false
                     titleControl: "none"
                     titleItem: SearchField {
                         id: field
 
-                        width: Theme.launcherWidth - 2 * Theme.cardPadding
+                        width: Theme.launcherWidth - 2 * Theme.launcherPadding
                         onTextChanged: list.currentIndex = 0
                         onNavigate: delta => delta < 0 ? list.moveUp() : list.moveDown()
                         onAccepted: list.activate()
@@ -97,18 +106,31 @@ Scope {
                     }
 
                     Column {
-                        width: Theme.launcherWidth - 2 * Theme.cardPadding
-                        spacing: Theme.cardItemGap
+                        width: Theme.launcherWidth - 2 * Theme.launcherPadding
+
+                        SectionLabel {
+                            visible: surface.results.length > 0
+                            leftPadding: Theme.launcherLabelLeft
+                            topPadding: Theme.launcherLabelTop
+                            bottomPadding: Theme.launcherLabelBottom
+                            text: "Applications"
+                        }
 
                         RowList {
                             id: list
 
                             width: parent.width
-                            inCard: true
+                            result: true
                             // The search field keeps the keyboard; the cursor still shows.
                             cursorVisible: true
-                            model: surface.results.map(a => ({ icon: a.glyph, label: a.name, status: a.category }))
+                            model: surface.results.map(a => ({ icon: a.glyph, label: a.name, status: a.kind }))
                             onActivated: i => surface.launch(i)
+                        }
+
+                        Separator {
+                            width: parent.width
+                            gapAbove: Theme.launcherFooterGap
+                            gapBelow: Theme.launcherFooterGap
                         }
 
                         Row {
@@ -116,15 +138,15 @@ Scope {
                             spacing: Theme.launcherHintGap
 
                             Repeater {
-                                model: ["↑↓ select", "Enter launch", "Esc close"]
+                                model: ["↑↓ select", "↵ open", "esc close"]
 
                                 Text {
                                     required property string modelData
 
                                     text: modelData
-                                    color: Theme.textMuted
+                                    color: Theme.textTertiary
                                     font.family: Theme.fontFamily
-                                    font.pixelSize: Theme.fontTiny
+                                    font.pixelSize: Theme.fontCaption
                                     font.weight: Theme.fontWeight
                                 }
                             }

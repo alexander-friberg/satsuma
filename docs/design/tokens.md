@@ -86,7 +86,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `strokeFrame` | `6` | Hyprland window border (`general.border_size`). |
 | `strokeDivider` | `1` | Card title rule. |
 | `radiusPill` | `height / 2` | Elements **in the bar**: mail, quick-settings group, power, bar-scale slider. Also the launcher search field. Always fully round, never a fixed number. |
-| `radiusCard` | `16` | Cards and popups (v2, #95; was 20). The launcher is built on Card, so it is 16 until #99 gives it its own 20. Elements inside a card have their own v2 radii (rows `radiusRow`, tiles `radiusTile`…). |
+| `radiusCard` | `16` | Cards and popups (v2, #95; was 20). The launcher has its own `radiusLauncher` 20 (#99). Elements inside a card have their own v2 radii (rows `radiusRow`, tiles `radiusTile`…). |
 | `radiusSwitch` | `size / 2` | Toggles are always fully round. |
 | `radiusFrame` | `56` | Windows (`decoration.rounding`). |
 | `radiusFramePower` | `4` | Window corner shape (`decoration.rounding_power`): 2 is a circular arc, higher is a boxier squircle whose curve starts later along the edge (Alex, #85; value by eye). |
@@ -119,7 +119,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `searchHeight` | `44` | Search field: the launcher's and the Wi-Fi password field (v2, #95; was 76). |
 | `sliderValueWidth` | `34` | Value column (`NN%`) right of a capsule slider (v2, #95; was 48). |
 | `sliderGap` | `8` | Capsule slider track → value column (v2, #95; was 16). |
-| `rowHeight` | `32` | List rows: networks, devices, outputs, power actions (v2, #95; was 64). The launcher's rows become 40 in #99 (32 until then). |
+| `rowHeight` | `32` | List rows: networks, devices, outputs, power actions (v2, #95; was 64). The launcher's result rows are `resultRowHeight` 40 (#99). |
 | `rowPadding` | `8` | Left/right padding inside a row (v2, #95; was 20). |
 | `rowGap` | `10` | Icon → label → status → trailing element → check in a row; notification chip → text (v2, #95; was 16). |
 | `rowSpacing` | `2` | Between rows in a list (v2, #95; was 4). |
@@ -137,8 +137,15 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `launcherWidth` | `640` | App launcher card. |
 | `lockClockY` | `0.35` | Lock screen: clock centre, as a fraction of the screen height. Agent decision #76 (no mockup; Alex approved designing from the tokens). |
 | `lockGap` | `48` | Lock screen: clock → password field. Agent decision #76. |
-| `launcherTop` | `0.24` | Launcher card top, as a fraction of the screen height (context-launcher.md: 260 at 1080p). #31. |
-| `launcherHintGap` | `32` | Between the launcher footer's key hints (measured ≈ 33). Agent decision #31. |
+| `launcherTop` | `0.22` | Launcher card top, as a fraction of the screen height (240 at 1080p) (v2 spec §8, #99; was 0.24). |
+| `launcherHintGap` | `16` | Between the launcher footer's key hints (v2 context-launcher.png, measured ≈ 16; #99, was 32). |
+| `radiusLauncher` | `20` | The launcher card (v2 spec §8, #99). |
+| `launcherPadding` | `12` | The launcher card's padding. |
+| `launcherLabelTop` / `launcherLabelLeft` / `launcherLabelBottom` | `14` / `8` / `6` | The `APPLICATIONS` label's margins. |
+| `launcherFooterGap` | `10` | Above and below the separator over the launcher footer (measured). |
+| `resultRowHeight` | `40` | Launcher result rows. |
+| `radiusResultRow` | `10` | Launcher result rows and their cursor plate. |
+| `resultRowGap` | `12` | Chip → name → kind → `↵` in a result row. |
 | `cardOffset` | `12` | Gap between a card's bottom and the bar pills it opened from (v2 spec §7, #96; was 24). |
 | `cardWidth` | `320` | Card width (v2, #95; was 404). Cards may grow; radius and border don't change. |
 | `cardPadding` | `16` | Inner padding (v2, #95; was 32). List rows draw past it to `rowCardInset` from the card's edge. |

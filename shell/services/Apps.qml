@@ -47,6 +47,9 @@ Singleton {
             id: e.id,
             name: e.name,
             category: main ? main[1] : (e.genericName || "Application"),
+            // The launcher's "kind" column (v2 spec §8): the generic name, else the
+            // category.
+            kind: e.genericName || (main ? main[1] : "Application"),
             glyph: main ? main[2] : "square",
             icon: e.icon ?? "",
             keywords: [e.genericName ?? "", ...(e.keywords ?? []), ...cats].join(" ").toLowerCase(),

@@ -8,6 +8,16 @@ Newest entry first.
 
 ---
 
+
+## 2026-12-17 — Alex confirms
+
+**What happened:** Alex confirmed every agent decision of this issue in chat ("I confirm
+all"), after the merge; also recorded as a comment on the issue.
+
+**Why / decision:** The decisions below stand as made.
+
+**Follow-up:** none
+
 ## 2026-12-17 — visual check and flood test
 
 Compared: live screenshots (not committed) vs cards.png and bar-active.png. Filled

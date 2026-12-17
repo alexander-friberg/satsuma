@@ -13,8 +13,8 @@ import qs.theme
 // The card's bottom sits at ShellState.cardBottom, centred on ShellState.cardCentreX,
 // clamped to `marginX`. One card at a time: switching plays the exit, then the enter,
 // both at durFast (150 + 150 ≤ durMax).
-// Bodies: notifications (#24), volume (#25), brightness (#26); the others come with
-// their issues (#27–#30), until then a card has its title.
+// Bodies: notifications (#24), volume (#25), brightness (#26), Wi-Fi (#27); the
+// others come with their issues (#28–#30), until then a card has its title.
 Scope {
     Variants {
         model: Quickshell.screens
@@ -95,6 +95,12 @@ Scope {
                     BrightnessCard {}
                 }
 
+                Component {
+                    id: wifiBody
+
+                    WifiCard {}
+                }
+
                 Connections {
                     target: ShellState
                     function onCardChanged(): void {
@@ -114,8 +120,15 @@ Scope {
                         y: host.bottom - height
                         origin: Qt.point(host.centreX - x, height)
                         title: ({ notifications: "Notifications", bluetooth: "Bluetooth", wifi: "Wi-Fi", volume: "Volume", brightness: "Brightness" })[host.shown] ?? host.shown
-                        // Placeholder: Wi-Fi / Bluetooth get their master switch (#26, #27).
-                        titleControl: "close"
+                        // Toggle cards: the master switch replaces the x (cards.md). Bluetooth's
+                        // comes with its card (#28).
+                        titleControl: host.shown === "wifi" ? "switch" : "close"
+                        switchChecked: host.shown === "wifi" && Wifi.enabled
+                        switchEnabled: host.shown !== "wifi" || Wifi.available
+                        onToggled: {
+                            if (host.shown === "wifi")
+                                Wifi.setEnabled(!Wifi.enabled);
+                        }
                         onCloseRequested: ShellState.closeCard()
                         onClosed: {
                             host.shown = "";
@@ -123,7 +136,7 @@ Scope {
                         }
 
                         Loader {
-                            sourceComponent: ({ notifications: notificationsBody, volume: volumeBody, brightness: brightnessBody })[host.shown] ?? null
+                            sourceComponent: ({ notifications: notificationsBody, volume: volumeBody, brightness: brightnessBody, wifi: wifiBody })[host.shown] ?? null
                         }
                     }
                 }

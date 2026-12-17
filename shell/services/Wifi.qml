@@ -27,6 +27,15 @@ Singleton {
     readonly property var networks: root.networkModel ? root.listOf(root.networkModel.values) : []
     readonly property var current: root.networks.find(n => n.connected) ?? null
 
+    // Lucide glyph for a signal strength (0–1): the wifi glyph's arcs show it
+    // (cards.md → Wi-Fi). Pure, for tests.
+    function strengthGlyph(strength: real): string {
+        return strength >= 0.75 ? "wifi"
+             : strength >= 0.5 ? "wifi-high"
+             : strength >= 0.25 ? "wifi-low"
+             : "wifi-zero";
+    }
+
     // The first Wi-Fi device, or null. Pure, for tests.
     function wifiDevice(devices: var): var {
         return devices.find(d => d.type === DeviceType.Wifi) ?? null;

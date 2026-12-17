@@ -86,11 +86,13 @@ In numbers:
 ### 1.5 Design tokens
 
 Every value comes from [`docs/design/tokens.md`](docs/design/tokens.md). Sizes are px
-at 1920 × 1080 and scale with each monitor's Hyprland scale factor. New spacing
-follows an 8 px grid. Component sizes measured from the mockups stay as measured.
-The shell runs with `QT_SCALE_FACTOR` unset, so only the Hyprland scale applies
-(a Qt scale factor in the session env would enlarge the whole shell; decided by
-Alex in #3).
+at 1920 × 1080, and **one design px is one physical px**: the shell looks like the
+mockups whatever the monitor's Hyprland scale (Alex, #20; monitors with different
+scales at once are not handled yet, #32). `scripts/run-shell.sh`
+starts it with `QT_SCALE_FACTOR` = 1 / the monitor's scale, which cancels Hyprland's
+scaling; the session's own `QT_SCALE_FACTOR` (for other Qt apps, #3) never reaches
+the shell. New spacing follows an 8 px grid. Component sizes measured from the
+mockups stay as measured.
 
 ---
 
@@ -436,15 +438,16 @@ New mockups follow the same pattern: `<name>.png` + `<name>.md`, referencing tok
 
 Not decided yet. Agents must ask before relying on any of these.
 
-1. **Keybind to open the active state.** Only the chevron (and optional edge hover) is
-   decided. Should a key open it too?
+1. ~~**Keybind to open the active state.**~~ **Decided (#20):** the shell adds no
+   keybind; it exposes `qs ipc call satsuma toggleOverlay`, which Alex binds if wanted.
 2. **Keybind for the app launcher card.**
 3. **Arc apps:** which program goes in each slot (browser, terminal, files, music,
    settings)? There is no "settings" app yet. What should that slot open?
 4. ~~**Window rounding of 56 applies to every window**~~ **Decided (#9):** keep 56
    on every window, floating ones and dialogs included; revisit with a screenshot if
    small dialogs look wrong.
-5. **`wallpaperDim` strength** (40% proposed) needs tuning by eye.
+5. ~~**`wallpaperDim` strength**~~ **Decided (#20):** start at 40% (`#66000000`); Alex
+   tunes it by eye from a screenshot.
 6. **Font sizes in mono:** check the clock and titles against the mockups once built.
 7. **Layer rule 4.3.3** (one-way layers) is proposed, not yet confirmed.
 8. ~~**Exact `gaps_out`**~~ **Decided (#9):** `gapsOut` 16 on all sides; the bar's

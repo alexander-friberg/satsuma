@@ -22,14 +22,38 @@ Row {
              : "wifi-zero";
     }
 
+    // Active state: the overlay takes over (#20). Battery and Wi-Fi fade out
+    // (durFast, easeExit) and back in (easeEnter).
+    states: State {
+        name: "away"
+        when: ShellState.active
+        PropertyChanges {
+            battery.opacity: 0
+            charging.opacity: 0
+            wifiIcon.opacity: 0
+        }
+    }
+    transitions: [
+        Transition {
+            to: "away"
+            NumberAnimation { property: "opacity"; duration: Theme.durFast; easing.type: Theme.easeExit }
+        },
+        Transition {
+            from: "away"
+            NumberAnimation { property: "opacity"; duration: Theme.durFast; easing.type: Theme.easeEnter; easing.overshoot: Theme.overshoot }
+        }
+    ]
+
     SystemClock {
         id: clock
 
         precision: SystemClock.Minutes
     }
 
+    // Hidden while the overlay is up: its clock starts here and moves to the centre.
     Text {
         anchors.verticalCenter: parent.verticalCenter
+        opacity: ShellState.overlayUp ? 0 : 1
         text: Qt.formatTime(clock.date, "HH:mm")
         color: Theme.text
         font.family: Theme.fontFamily
@@ -37,6 +61,8 @@ Row {
     }
 
     BatteryGlyph {
+        id: battery
+
         anchors.verticalCenter: parent.verticalCenter
         visible: Battery.present
         level: Battery.level
@@ -45,6 +71,8 @@ Row {
 
     // Charging: a bolt after the battery (battery-charging, bar-inactive.md).
     Icon {
+        id: charging
+
         anchors.verticalCenter: parent.verticalCenter
         visible: Battery.present && Battery.charging
         name: "zap"
@@ -52,6 +80,8 @@ Row {
     }
 
     Icon {
+        id: wifiIcon
+
         anchors.verticalCenter: parent.verticalCenter
         visible: Wifi.available
         name: root.wifiGlyph(Wifi.enabled, Wifi.current !== null, Wifi.current ? Wifi.current.strength : 0)

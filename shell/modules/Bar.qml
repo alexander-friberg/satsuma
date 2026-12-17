@@ -3,16 +3,17 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
+import qs.config
 import qs.services
 import qs.theme
 
 // The always-on shell surfaces, per monitor (design doc §3.1 inactive state, §3.6):
 // - `satsuma-bar` along the bottom edge: compact status; the primary monitor also
-//   gets the arc peek. Takes no input until the active state needs it.
+//   gets the arc peek, which opens the active state on click (#20); with
+//   `revealOnEdgeHover`, so does hovering a `grid`-high strip at the bottom edge.
 // - `satsuma-dots` along the top edge: the workspace dots; only the dot row takes
 //   input.
-// Windows keep the screen: no exclusive zones (spacing comes from Hyprland's
-// gaps_out, design doc §6 Q8).
+// No exclusive zones yet: #59 makes the bar reserve its space.
 //
 // Quickshell's type info marks PanelWindow uncreatable (it's created through a
 // proxy), so qmllint warns although it works: silenced on those lines only.
@@ -41,7 +42,15 @@ Scope {
                 exclusionMode: ExclusionMode.Ignore
                 WlrLayershell.namespace: "satsuma-bar"
                 WlrLayershell.layer: WlrLayer.Top
-                mask: Region {}
+                // Input only where it acts: the arc peek and chevron (primary), and
+                // the bottom edge strip when edge reveal is on.
+                mask: Region {
+                    item: bar.primary ? peek : null
+
+                    Region {
+                        item: Config.revealOnEdgeHover && bar.primary ? edge : null
+                    }
+                }
 
                 CompactStatus {
                     id: status
@@ -51,6 +60,20 @@ Scope {
 
                     x: Theme.marginX
                     y: bar.height - status.reach
+                }
+
+                Item {
+                    id: edge
+
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.bottom: parent.bottom
+                    height: Theme.grid
+                    enabled: Config.revealOnEdgeHover && bar.primary
+
+                    HoverHandler {
+                        onHoveredChanged: if (hovered) ShellState.open()
+                    }
                 }
 
                 ArcPeek {
@@ -75,7 +98,8 @@ Scope {
                 color: "transparent"
                 exclusionMode: ExclusionMode.Ignore
                 WlrLayershell.namespace: "satsuma-dots"
-                WlrLayershell.layer: WlrLayer.Top
+                // Above the overlay (which is on Top): the dots show in both states.
+                WlrLayershell.layer: WlrLayer.Overlay
                 mask: Region {
                     item: dots.hitArea
                 }

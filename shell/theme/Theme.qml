@@ -21,6 +21,7 @@ Singleton {
     // Surfaces
     readonly property color surface: "#2d2d2d"
     readonly property color scrim: "#0f0f12"
+    readonly property int scrimHeight: 240
     readonly property color wallpaperDim: "#66000000" // design doc §6 Q5: tune by eye
 
     // Content
@@ -108,6 +109,10 @@ Singleton {
     readonly property int dotPitch: 94
     readonly property int arcWidth: 600
     readonly property int arcHeight: 80
+    readonly property int arcBottom: 120
+    readonly property int gapBatteryMail: 72
+    readonly property int gapPills: 32
+    readonly property int batteryLargeSegments: 4
     readonly property int arcPeekWidth: 416
     // batteryLarge 124 × 58 and batterySmall 68 × 28
     readonly property int batteryLargeWidth: 124
@@ -187,6 +192,7 @@ Singleton {
     readonly property real scaleBadgePop: 1.15
     readonly property real opacityDisabled: 0.4
     readonly property real opacityHover: 0.5
+    readonly property int barSlide: 16
     readonly property int notificationSlide: 16
 
     // ── Input ────────────────────────────────────────────────────────────────

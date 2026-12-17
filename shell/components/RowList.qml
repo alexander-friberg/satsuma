@@ -20,6 +20,10 @@ Item {
     // Inside a Card body: rows draw past the padding (see ListRow.inCard).
     property bool inCard: false
     property bool onScrim: false
+    // Optional content shown under one row, pushing the rows below it down (the
+    // Wi-Fi card's password field, #70). -1 / null: none.
+    property int expandedIndex: -1
+    property Component expansion: null
 
     readonly property int count: rows.count
     readonly property int pitch: Theme.rowHeight + Theme.rowSpacing
@@ -72,27 +76,41 @@ Item {
 
             model: root.model
 
-            ListRow {
-                id: row
+            Column {
+                id: slot
 
                 required property var modelData
                 required property int index
 
                 width: column.width
-                icon: modelData.icon ?? ""
-                label: modelData.label ?? ""
-                status: modelData.status ?? ""
-                selected: index === root.currentIndex
-                showSelected: false
-                inCard: root.inCard
-                onScrim: root.onScrim
-                onClicked: root.select(index)
+                spacing: Theme.rowSpacing
 
-                Icon {
-                    visible: (row.modelData.trailingIcon ?? "") !== ""
-                    name: row.modelData.trailingIcon ?? ""
-                    size: Theme.iconRow
-                    color: Theme.textMuted
+                ListRow {
+                    id: row
+
+                    width: slot.width
+                    icon: slot.modelData.icon ?? ""
+                    label: slot.modelData.label ?? ""
+                    status: slot.modelData.status ?? ""
+                    selected: slot.index === root.currentIndex
+                    showSelected: false
+                    inCard: root.inCard
+                    onScrim: root.onScrim
+                    onClicked: root.select(slot.index)
+
+                    Icon {
+                        visible: (slot.modelData.trailingIcon ?? "") !== ""
+                        name: slot.modelData.trailingIcon ?? ""
+                        size: Theme.iconRow
+                        color: Theme.textMuted
+                    }
+                }
+
+                Loader {
+                    width: slot.width
+                    active: slot.index === root.expandedIndex && root.expansion !== null
+                    visible: active
+                    sourceComponent: root.expansion
                 }
             }
         }
@@ -102,9 +120,12 @@ Item {
     SelectOutline {
         id: highlight
 
-        // Where the current row is. Moves by `slide`, not by binding, so a jump in
-        // from "no selection" doesn't slide in from the top.
+        // Where the current row is (an expansion above it pushes it down). Moves by
+        // `slide`, not by binding, so a jump in from "no selection" doesn't slide in
+        // from the top.
         readonly property real target: Math.max(0, root.currentIndex) * root.pitch
+            + (root.expandedIndex >= 0 && root.currentIndex > root.expandedIndex
+               ? (rows.itemAt(root.expandedIndex)?.height ?? Theme.rowHeight) - Theme.rowHeight : 0)
         readonly property bool shown: root.currentIndex >= 0 && root.count > 0
 
         x: -root.bleed

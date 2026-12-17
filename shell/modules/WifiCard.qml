@@ -8,19 +8,23 @@ import qs.theme
 // Body of the Wi-Fi card (cards.md → Wi-Fi); the master switch is in the title row
 // (CardHost). Networks as list rows: glyph by strength, "connected" (selected) or
 // "saved", a lock on secured networks that aren't saved. A click connects to a saved
-// or open network; one that needs a password does nothing for now (no password
-// entry yet). Scans while the card is open. More than `cardRowsVisible` networks:
+// or open network; on one that needs a password the row opens a password field under
+// it (#70): Enter joins ("connecting…"), a failure clears the field and says why in
+// its placeholder, Esc or a second click closes it. Scans while the card is open. More than `cardRowsVisible` networks:
 // the list scrolls. Radio off, or nothing in range: the empty state, as in the
 // notification card.
 Item {
     id: root
 
+    // The network whose password field is open ("" = none).
+    property string asking: ""
+
     // Row model for the list (pure, for tests).
-    function rowsOf(nets: var): var {
+    function rowsOf(nets: var, joining: string): var {
         return nets.map(n => ({
             icon: Wifi.strengthGlyph(n.strength),
             label: n.name,
-            status: n.connected ? "connected" : n.known ? "saved" : "",
+            status: n.connected ? "connected" : n.name === joining ? "connecting…" : n.known ? "saved" : "",
             trailingIcon: n.secured && !n.known ? "lock" : ""
         }));
     }
@@ -32,6 +36,35 @@ Item {
 
     Component.onCompleted: Wifi.setScanning(true)
     Component.onDestruction: Wifi.setScanning(false)
+
+    // Joined: the field closes.
+    Connections {
+        target: Wifi
+        function onCurrentChanged(): void {
+            if (Wifi.current && Wifi.current.name === root.asking)
+                root.asking = "";
+        }
+    }
+
+    function activate(index: int): void {
+        const n = Wifi.networks[index];
+        if (Wifi.connectTo(n.name))
+            root.asking = "";
+        else if (n.secured && !n.known) {
+            root.asking = root.asking === n.name ? "" : n.name;
+            Qt.callLater(root.showField);
+        }
+    }
+
+    // Scroll so the open field is in view (it may open under the last visible row).
+    function showField(): void {
+        const i = list.expandedIndex;
+        if (i < 0)
+            return;
+        const bottom = (i + 1) * list.pitch + Theme.pillHeight;
+        if (bottom > scroller.contentY + scroller.height)
+            scroller.contentY = bottom - scroller.height;
+    }
 
     Flickable {
         id: scroller
@@ -52,9 +85,37 @@ Item {
             x: list.bleed
             width: root.width
             inCard: true
-            model: root.rowsOf(Wifi.networks)
+            model: root.rowsOf(Wifi.networks, Wifi.joining)
             currentIndex: Wifi.networks.findIndex(n => n.connected)
-            onActivated: i => Wifi.connectTo(Wifi.networks[i].name)
+            expandedIndex: Wifi.networks.findIndex(n => n.name === root.asking)
+            expansion: passwordField
+            onActivated: i => root.activate(i)
+        }
+    }
+
+    // The password field under the asking row (a SearchField with `inCard`: the card-radius outline,
+    // `lock` glyph, dots). Focused when it opens.
+    Component {
+        id: passwordField
+
+        SearchField {
+            id: field
+
+            icon: "lock"
+            password: true
+            inCard: true
+            placeholder: Wifi.joinFailed === root.asking ? Wifi.joinFailure : "Password"
+            onAccepted: Wifi.connectWithPassword(root.asking, field.text)
+            onCancelled: root.asking = ""
+
+            // A failed attempt: clear the field for the next try.
+            Connections {
+                target: Wifi
+                function onJoinFailedChanged(): void {
+                    if (Wifi.joinFailed === root.asking)
+                        field.text = "";
+                }
+            }
         }
     }
 

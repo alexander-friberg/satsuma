@@ -1,4 +1,5 @@
 pragma Singleton
+pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
@@ -82,6 +83,55 @@ Singleton {
             return false;
         n.connect();
         return true;
+    }
+
+    // Joining a secured network with a password (#70): the network being joined, and
+    // why the last attempt failed ("" = none). Cleared once it connects.
+    property string joining: ""
+    property string joinFailed: ""
+    property string joinFailure: ""
+
+    function connectWithPassword(name: string, psk: string): bool {
+        if (!root.networkModel || psk === "")
+            return false;
+        const n = root.networkModel.values.find(n => n.name === name);
+        if (!n)
+            return false;
+        root.joinFailed = "";
+        root.joining = name;
+        n.connectWithPsk(psk);
+        return true;
+    }
+
+    // Failure text for the password field (pure, for tests).
+    function failureText(reason: int): string {
+        return reason === ConnectionFailReason.WifiNetworkLost ? "Network lost"
+             : reason === ConnectionFailReason.Unknown ? "Couldn't connect"
+             : "Wrong password"; // no secrets, auth timeout, client failed / disconnected
+    }
+
+    onCurrentChanged: {
+        if (root.current && root.current.name === root.joining)
+            root.joining = "";
+    }
+
+    // Every network's failures; only the one being joined counts.
+    Instantiator {
+        model: root.networkModel
+        delegate: Connections {
+            id: watch
+
+            required property var modelData
+
+            target: watch.modelData
+            function onConnectionFailed(reason: int): void {
+                if (watch.modelData.name !== root.joining)
+                    return;
+                root.joinFailure = root.failureText(reason);
+                root.joinFailed = root.joining;
+                root.joining = "";
+            }
+        }
     }
 
     function disconnect(): void {

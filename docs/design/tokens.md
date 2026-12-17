@@ -42,12 +42,8 @@ retired: the window frame uses `outline` like everything else.
 |---|---|---|
 | `text` | `#ffffff` | All text and icons. |
 | `textMuted` | `#a6a6a6` | Secondary text: timestamps, notification bodies, status ("connected"), placeholders, hints. 5.7:1 on `surface`. Not an outline color. |
-| `divider` | `#ffffff` | 1px rule under card titles. |
-| `switchOn` | `#6d9863` | ON fill. |
-| `switchOnRing` | `#b2c8ac` | Thin light ring just inside the ON fill. |
-| `switchOff` | `#986363` | OFF fill. Also the battery-low color. |
-| `switchOffRing` | `#c8acac` | Thin light ring just inside the OFF fill. |
-| `switchNeutral` | `#d9d9d9` | Fill for a general switch with no on/off meaning. |
+| `switchOff` | `#986363` | The battery-low colour (v1 OFF fill; `batteryLow` aliases it). |
+| `switchNeutral` | `#d9d9d9` | The badge fill until #98 retires it. |
 | `dotActive` | `#d9d9d9` | Current workspace dot. |
 | `dotInactive` | `#575757` | Other occupied workspace dots. |
 | `batteryLow` | → `switchOff` | Battery below 15%. Alias, not a new color. |
@@ -75,7 +71,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `textPrimary` | white `.92` | Titles, labels, values. |
 | `textSecondary` | white `.55` | Status, body, values, the date. |
 | `textTertiary` | white `.45` | Section labels, ages, hints, footer, placeholder. |
-| `accent` | `#6d9863` | Toggle on, active icon chip. The one colour (same value as `switchOn`). |
+| `accent` | `#6d9863` | Toggle on, active icon chip. The one colour. |
 | `onFill` | `#1c1c20` | Icon on a capsule slider's white fill. |
 | `shadowCard` | `0 12 32`, black `.40` | Cards (y offset, blur, colour). |
 | `shadowLauncher` | `0 24 60`, black `.45` | Launcher card. |
@@ -91,8 +87,8 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `strokeFrame` | `6` | Hyprland window border (`general.border_size`). |
 | `strokeDivider` | `1` | Card title rule. |
 | `radiusPill` | `height / 2` | Elements **in the bar**: mail, quick-settings group, power, bar-scale slider. Also the launcher search field. Always fully round, never a fixed number. |
-| `radiusCard` | `20` | Cards, popups, launcher card, **and every element inside a card** (rows, sliders, buttons, tiles); see the inner radius rule in components-extended.md. |
-| `radiusSwitch` | `size / 2` | Switches are always circles, in the bar or in cards. |
+| `radiusCard` | `16` | Cards and popups (v2, #95; was 20). The launcher is built on Card, so it is 16 until #99 gives it its own 20. Elements inside a card have their own v2 radii (rows `radiusRow`, tiles `radiusTile`…). |
+| `radiusSwitch` | `size / 2` | Toggles are always fully round. |
 | `radiusFrame` | `56` | Windows (`decoration.rounding`). |
 | `radiusFramePower` | `4` | Window corner shape (`decoration.rounding_power`): 2 is a circular arc, higher is a boxier squircle whose curve starts later along the edge (Alex, #85; value by eye). |
 
@@ -117,24 +113,16 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `pillHeight` | `56` | Bar pills (mail, quick settings, power). Minimal active bar, agent decision #87 (was 76 from the mockup). |
 | `pillWideWidth` | `192` | Quick-settings pill; "button with text". #87 (was 263). |
 | `pillNarrowWidth` | `104` | Mail, power. #87 (was 147). |
-| `searchHeight` | `76` | Launcher search field and the Wi-Fi password field (the bar pills' height until #87; kept for them). |
+| `searchHeight` | `44` | Search field: the launcher's and the Wi-Fi password field (v2, #95; was 76). |
 | `pillCompactHeight` | `38` | Buttons inside cards. |
 | `pillCompactWidth` | `132` | Buttons inside cards. |
-| `switchSize` | `76` | Outer ring diameter (bar scale). Inside: `switchGap`, then the disc (50 incl. `switchRing`, fill 40). |
-| `switchCompactSize` | `44` | Switch inside cards. Inside: `switchCompactGap`, then a plain disc (24), no light ring. |
-| `switchGap` | `10` | Gap between the outline and the disc, bar size. #87: was 8 with `stroke` 5; widened so the disc keeps its mockup size (50) with the thinner outline. |
-| `switchCompactGap` | `7` | Same, compact size (measured 5 with `stroke` 5; #87 widened it so the disc stays 24). |
-| `switchRing` | `5` | Light ring around the disc, bar size only (compact has none, per the mockup). |
-| `sliderCompactHeight` | `38` | Slider inside cards (fill inset `sliderCompactInset`). |
-| `sliderInset` | `8` | Bar-size slider: gap between the outline's inner edge and the fill. |
-| `sliderCompactInset` | `5` | Same, in cards. The fill is always fully round (radius = half its height, 9 in cards). |
-| `sliderValueWidth` | `48` | Value text column (`NN%`) right of a card slider. |
-| `sliderGap` | `16` | Icon ↔ track ↔ value in a card slider (components-extended.png; cards.png measures 14). |
-| `rowHeight` | `64` | List rows: networks, devices, outputs, power actions, launcher results. |
-| `rowPadding` | `20` | Left/right padding inside a row's outline (measured from the stroke's inner edge; cards.png). |
-| `rowGap` | `16` | Icon → label, and status → trailing element, in a row (measured 16–18; Alex, #7). |
-| `rowSpacing` | `4` | Between rows in a list (pitch 68 in cards.png and context-launcher.png; measured, off-grid). |
-| `rowCardInset` | `20` | Card's outer edge → a row's or tile's outer edge: rows and tiles draw past `cardPadding` (Alex, #5 / #7). |
+| `sliderValueWidth` | `34` | Value column (`NN%`) right of a capsule slider (v2, #95; was 48). |
+| `sliderGap` | `8` | Capsule slider track → value column (v2, #95; was 16). |
+| `rowHeight` | `32` | List rows: networks, devices, outputs, power actions (v2, #95; was 64). The launcher's rows become 40 in #99 (32 until then). |
+| `rowPadding` | `8` | Left/right padding inside a row (v2, #95; was 20). |
+| `rowGap` | `10` | Icon → label → status → trailing element → check in a row; notification chip → text (v2, #95; was 16). |
+| `rowSpacing` | `2` | Between rows in a list (v2, #95; was 4). |
+| `rowCardInset` | `8` | Card's outer edge → a row's outer edge: rows draw 8 past `cardPadding`, so their text lines up with the title (v2, #95; was 20). |
 | `tileHeight` | `88` | Profile tiles (power profile). |
 | `tileGap` | `8` | Between profile tiles, and icon → label inside a tile (cards.png). |
 | `badgeSize` | `24` | Unread badge height / min-width. #87 (was 32, with the smaller pills). |
@@ -142,11 +130,10 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `badgeRing` | `3` | (#87, was 5, with `stroke`) Ring in the colour behind the badge that cuts it out of its host's outline. |
 | `badgeOffsetTop` | `8` | Badge top above its host pill's top (#87, was 10 measured). |
 | `badgeOffsetRight` | `4` | Badge right edge past its host pill's right edge (#87, was 6 measured). |
-| `searchPadding` | `28` | Search field: stroke's inner edge → search icon (measured 27.5). |
-| `searchGap` | `16` | Search icon → input text. |
-| `caretWidth` | `3` | Search field caret. |
-| `caretHeight` | `28` | Search field caret. |
-| `notificationGap` | `16` | Notification item content ↔ the 1 px rule between items, above and below (measured ≈ 14; grid). |
+| `searchPadding` | `16` | Search field: edge → icon, and input → edge (v2, #95; was 28). |
+| `searchGap` | `10` | Search icon → input text (v2, #95; was 16). |
+| `caretWidth` | `2` | Search field caret (v2, #95; was 3). |
+| `caretHeight` | `20` | Search field caret, for `fontInput` 18 (v2, #95; was 28). |
 | `notificationLineGap` | `4` | App-name line → body (measured). |
 | `notificationBodyLines` | `2` | Body lines before the ellipsis. |
 | `notificationVisible` | `5` | Items shown in the notification card before it scrolls (cards.md "~5"). #24. |
@@ -162,15 +149,15 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `pressedRing` | `40` | Ring around the icon whose card is open (context-volume-card.md), in `outlineInBar`. #23; #87 (was 52, fits the 56 pill). |
 | `pressedRingStroke` | `3` | Its stroke (context-volume-card.md). #23. |
 | `cardOffset` | `24` | Gap between a card's bottom and the bar pills it opened from. |
-| `cardWidth` | `404` | Reference card from `components.png`; cards may grow, radius and stroke do not change. |
-| `cardPadding` | `32` | Inner padding (rounded to grid; measured ≈ 27–35). List rows draw past it to `rowCardInset` 20 from the card's outer edge (cards.png; Alex, #5). |
-| `cardDividerGap` | `16` | Title row → divider and divider → body (measured 20 / 16–24; Alex, #5). A body that needs more space adds it itself. |
+| `cardWidth` | `320` | Card width (v2, #95; was 404). Cards may grow; radius and border don't change. |
+| `cardPadding` | `16` | Inner padding (v2, #95; was 32). List rows draw past it to `rowCardInset` from the card's edge. |
+| `cardDividerGap` | `10` | Title row → separator and separator → body (v2, #95; was 16). |
 | `cardRowsVisible` | `6` | List rows shown in a card before the list scrolls (Wi-Fi networks, Bluetooth devices; cards.md gives no limit, agent decision #27). |
 | `cardLineGap` | `8` | Between stacked `fontSmall` lines in a card body (battery: capacity, cycles; measured pitch 27). #30. |
 | `cardItemGap` | `20` | Between controls stacked in a card body: slider ↔ switch row ↔ slider (measured 20–21 in cards.png, volume and brightness). #25. |
 | `cardSectionGap` | `24` | Above a section label in a card body ("Output"; measured ≈ 23). #25. |
 | `cardLabelGap` | `12` | Section label → its rows (measured ≈ 11–12). #25. |
-| `cardControlGap` | `16` | Between title-row controls, and between the title and the first control. |
+| `cardControlGap` | `8` | Between title-row items (trailing item, toggle, close `x`), and between the title and the first of them (v2, #95; was 16). |
 | `dotSize` | `38` | Workspace dot diameter. |
 | `dotPitch` | `94` | Center-to-center (gap 56). |
 | `arcWidth` | `600` | Active arc chord, centered on screen. |
@@ -214,7 +201,6 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `fontClockSmall` | `36` | Inactive compact status clock. |
 | `fontTitle` | `32` | Card titles. |
 | `fontLabel` | `18` | Labels, list rows, notification app name. |
-| `fontSearch` | `22` | Launcher search input. |
 | `fontSmall` | `15` | `textMuted` lines: notification body, status, sub-labels. |
 | `fontTiny` | `14` | Ages, tile labels, key hints. |
 | `fontBadge` | `14`, bold | Badge digits; the only bold text. #87 (was 16). |
@@ -237,6 +223,44 @@ in #97 / #98.
 | `fontWeightMedium` | `500` | Inactive clock, buttons, segments, the selected launcher result. |
 | `fontWeightSemiBold` | `600` | Card titles, section labels, notification app names. |
 
+### v2 card components (#95)
+
+Sizes and fills of the v2 card components ([v2/README.md](v2/README.md) §6).
+
+| Token | Value | Notes |
+|---|---|---|
+| `cardTitleHeight` | `24` | Card title row (taller content grows it). |
+| `radiusRow` | `8` | List rows, the row cursor, a search field inside a card. |
+| `radiusTile` | `12` | Notification tiles. |
+| `radiusButton` | `6` | Text buttons. |
+| `radiusChip` | `7` | App chips (notification tiles, launcher rows): plain rounded corners, no squircle (Alex confirmed, #93). |
+| `radiusSegmentTrack` / `radiusSegment` | `8` / `6` | Segmented control track / selected segment. |
+| `toggleWidth` × `toggleHeight` | `30 × 18` | Toggle track, fully round. |
+| `toggleKnob` | `14` | Toggle knob; travels `toggleWidth − toggleKnob − 2 × toggleInset` = 12 (durFast, easeEnter). |
+| `toggleInset` | `2` | Track edge → knob. |
+| `toggleKnobColor` | `#ffffff` | Knob. |
+| `toggleShadow` | `0 1 3`, black `.35` | Knob shadow (y, blur, colour). |
+| `buttonHeight` | `24` | Text button. |
+| `buttonPadding` | `10` | Text button, left and right. |
+| `fillButton` / `fillButtonHover` / `fillButtonPressed` | white `.10` / `.16` / `.22` | Text button fills. |
+| `sliderHeight` | `26` | Capsule slider, fully round. |
+| `sliderFill` | white `.88` | Capsule slider fill (track `fillControl`). |
+| `sliderIconInset` | `8` | Fill's left end → its icon. |
+| `iconSlider` | `14` | Icon inside the capsule slider, in `onFill`. |
+| `meterHeight` | `4` | Meter, fully round (track `fillControl`). |
+| `meterFill` | white `.85` | Meter fill. |
+| `segmentedHeight` | `28` | Segmented control. |
+| `segmentedPadding` | `2` | Track edge → segments. |
+| `segmentShadow` | `0 1 2`, black `.30` | Selected segment (y, blur, colour). |
+| `opacityUnselected` | `0.75` | Unselected segment labels. |
+| `chipSize` / `iconChip` | `24` / `14` | Icon chip (networks, devices) and its icon. |
+| `appChipSize` / `iconAppChip` | `28` / `16` | App chip of a notification tile and its icon. |
+| `tilePaddingV` / `tilePaddingH` | `10` / `12` | Notification tile padding. |
+| `notificationTileGap` | `6` | Between notification tiles. |
+| `iconSearch` | `18` | Search field glyph, in `iconMuted`. |
+| `iconMuted` | white `.60` | The search field's glyph. |
+| `iconClose` | `14` | Close `x` of a card, dismiss `x` of a tile, in `textSecondary`. |
+
 > The mockups were drawn in a proportional font. Mono glyphs are wider, so check the
 > clock and card titles against the mockups once implemented and adjust size, not
 > family.
@@ -252,8 +276,7 @@ in #97 / #98.
 | `iconLauncher` | `40` | Icons on the arc. #87 (was 52). |
 | `iconBar` | `44` | Compact status (Wi-Fi). |
 | `iconPill` | `28` | Icons in the active bar's pills: quick settings, mail, power. #87 (was `iconBar` 44). |
-| `iconCard` | `32` | Window controls, hamburger, slider icons, search icon. |
-| `iconRow` | `28` | Icons in list rows, notification items, profile tiles, compact pills. |
+| `iconRow` | `14` | Plain icons in list rows, the check, trailing icons (lock), compact pills (v2, #95; was 28). |
 
 Icons are colored `text`. The chevron, hamburger and window-control glyphs in
 `components.png` are drawn in `outline` (they are component parts, not content).
@@ -294,7 +317,6 @@ device kinds).
 | `scalePress` | `0.96` | Whole Pill on press (`durFast`, `easeExit`, back with `easeEnter`). |
 | `scaleHoverGlyph` | `1.1` | IconButton glyph on hover (`durFast`, `easeEnter`). |
 | `scaleCardOpen` | `0.92` | Card open: scale from this to 1 (`durNormal`, `easeEnter`); close reverses with `easeExit`. |
-| `scaleToggle` | `0.8` | Switch disc dip on toggle: down with `easeExit`, back with `easeEnter`, `durFast` in total. |
 | `scaleBadgePop` | `1.15` | Badge count change: 1 → this (`easeEnter`) → 1 (`easeExit`), `durFast` in total. |
 | `opacityDisabled` | `0.4` | Content of a disabled component; the outline is unchanged. |
 | `opacityHover` | `0.5` | Outline of a hovered, non-selected list row or profile tile (`durFast`). |

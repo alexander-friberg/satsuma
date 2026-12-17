@@ -116,7 +116,6 @@ Column {
 
         Slider {
             width: parent.width
-            compact: true
             readOnly: true
             value: Battery.health
         }

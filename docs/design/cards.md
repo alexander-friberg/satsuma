@@ -11,9 +11,9 @@ The values in the mockup (62%, 312 cycles, network names…) are sample data.
 
 ## Title row
 
-- Default: title left, close `x` right (outline color, `iconCard`).
-- **Toggle cards** (Wi-Fi, Bluetooth): the master on/off **compact switch** replaces
-  the `x`. These cards close by clicking outside or `Esc`, like every card.
+- Default: title left, close `x` right (`iconClose`, `textSecondary`).
+- **Toggle cards** (Wi-Fi, Bluetooth): the master on/off **toggle** sits before the
+  `x` (v2, Alex #96 Q1). Every card also closes by clicking outside or `Esc`.
 - **App launcher card:** the search field takes the title's place (see
   context-launcher.md).
 
@@ -23,8 +23,8 @@ The values in the mockup (62%, 312 cycles, network names…) are sample data.
 |---|---|---|
 | **Notifications** | Click on mail pill | Notification items (newest first, scrolls after ~5), "Clear all" compact button bottom-right. |
 | **Notifications, empty** | Same, with nothing unread | Centered mail glyph (outline color, 52) and "All caught up" in `textMuted`. |
-| **Volume** | Right-click on volume icon | Compact slider with value; "Mute" row with compact switch (OFF = red); "Output" label then audio outputs as list rows, the active one selected. Click a row to switch output. |
-| **Brightness** | Right-click on brightness icon | Compact slider; "Night mode" row with compact switch; **warmth slider** (moon icon) shown only while night mode is on: it appears with `durNormal`, `easeEnter`, and collapses with `easeExit`. |
+| **Volume** | Right-click on volume icon | Slider with value; "Mute" row with a toggle; "Output" label then audio outputs as list rows, the active one selected. Click a row to switch output. |
+| **Brightness** | Right-click on brightness icon | Slider; "Night mode" row with a toggle; **warmth slider** (moon icon) shown only while night mode is on: it appears with `durNormal`, `easeEnter`, and collapses with `easeExit`. |
 | **Power** | Click on power pill | Five list rows: Lock, Log out, Suspend, Reboot, Shut down. **Each acts immediately on click, with no confirmation.** Keyboard focus starts on Lock. |
 | **Wi-Fi** | Right-click on Wi-Fi icon | Master switch in title row. Networks as list rows: connected one selected with "connected", known ones "saved", secured ones show a lock. Signal strength is shown by the wifi glyph's arcs. Click a row to connect. |
 | **Bluetooth** | Right-click on Bluetooth icon | Master switch in title row. Devices as list rows with a fitting glyph and "connected" / "paired". Click a row to connect/disconnect. |

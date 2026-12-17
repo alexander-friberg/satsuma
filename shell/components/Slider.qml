@@ -1,29 +1,28 @@
 import QtQuick
 import qs.theme
 
-// Value slider and read-only meter (components-extended.md → Slider).
+// Capsule slider (v2 spec §6 → Capsule slider, "Control Center style"; #95): a
+// fully round `sliderHeight` track in `fillControl`, filled from the left in
+// `sliderFill`. The icon sits inside the fill, `sliderIconInset` from its left, in
+// `onFill`; the value (`NN%`) is right of the track, `fontBody` `textSecondary`,
+// in a `sliderValueWidth` column. `readOnly` keeps the look without input (the
+// battery card's health until #96 moves it to Meter).
+//
 // Controlled: the owner sets `value` (0–1) from the service; user input emits
 // `moved(newValue)`. (A property named `value` already emits valueChanged whenever
 // the owner sets it, so user input gets its own signal.)
 Item {
     id: root
 
-    // Card size (sliderCompactHeight, radiusCard) or bar size (pillHeight, pill).
-    property bool compact: false
     property real value: 0
-    // The meter: same look, no input (battery health).
     property bool readOnly: false
-    // Over the bar's dark scrim: outlineInBar (design doc §1.2).
-    property bool onScrim: false
-    // Card size only (Alex, #6: no icon or value at bar size for now).
     property string icon
     property bool showValue: false
 
     signal moved(real newValue)
 
-    readonly property bool hasIcon: compact && icon !== ""
-    readonly property bool hasValue: compact && showValue
-    readonly property int inset: compact ? Theme.sliderCompactInset : Theme.sliderInset
+    readonly property bool hasIcon: icon !== ""
+    readonly property bool hasValue: showValue
 
     // What the value text shows: the pointer while dragging, otherwise `value`.
     readonly property real shown: dragging ? dragValue : clamp(value)
@@ -36,56 +35,47 @@ Item {
     }
 
     implicitWidth: Theme.cardWidth - 2 * Theme.cardPadding
-    implicitHeight: compact ? Theme.sliderCompactHeight : Theme.pillHeight
-
-    Icon {
-        visible: root.hasIcon
-        anchors.verticalCenter: parent.verticalCenter
-        name: root.icon
-        size: Theme.iconCard
-        opacity: root.enabled ? 1 : Theme.opacityDisabled
-    }
+    implicitHeight: Theme.sliderHeight
+    opacity: root.enabled ? 1 : Theme.opacityDisabled
 
     Rectangle {
         id: track
 
-        x: root.hasIcon ? Theme.iconCard + Theme.sliderGap : 0
-        width: root.width - x - (root.hasValue ? Theme.sliderGap + Theme.sliderValueWidth : 0)
+        width: root.width - (root.hasValue ? Theme.sliderGap + Theme.sliderValueWidth : 0)
         height: root.height
-        radius: root.compact ? Theme.radiusCard : Theme.radiusPill(height)
-        color: "transparent" // no fill: the outline only
-        border.width: Theme.stroke
-        border.color: root.onScrim ? Theme.outlineInBar : Theme.outline
+        radius: Theme.radiusPill(height)
+        color: Theme.fillControl
 
-        // The area the fill may cover: inside the outline, minus the inset.
-        Item {
-            id: area
+        Rectangle {
+            id: fill
 
-            anchors.fill: parent
-            anchors.margins: Theme.stroke + root.inset
-
-            Rectangle {
-                id: fill
-
-                // `glide` follows `value` with durFast / easeExit (clicks, scrolls,
-                // the service). While dragging the fill shows the pointer instead,
-                // with no lag; glide stops animating then, so it is already at the
-                // owner's value on release.
-                property real glide: root.clamp(root.value)
-                Behavior on glide {
-                    enabled: !root.dragging
-                    NumberAnimation { duration: Theme.durFast; easing.type: Theme.easeExit }
-                }
-                readonly property real level: root.dragging ? root.dragValue : glide
-
-                visible: level > 0
-                height: area.height
-                // Linear in the value, but never shorter than a circle (a dot).
-                width: Math.max(height, level * area.width)
-                radius: Theme.radiusPill(height)
-                color: Theme.switchNeutral
-                opacity: root.enabled ? 1 : Theme.opacityDisabled
+            // `glide` follows `value` with durFast / easeExit (clicks, scrolls, the
+            // service). While dragging the fill shows the pointer instead, with no
+            // lag; glide stops animating then, so it is already at the owner's value
+            // on release.
+            property real glide: root.clamp(root.value)
+            Behavior on glide {
+                enabled: !root.dragging
+                NumberAnimation { duration: Theme.durFast; easing.type: Theme.easeExit }
             }
+            readonly property real level: root.dragging ? root.dragValue : glide
+
+            visible: level > 0
+            height: track.height
+            // Linear in the value, but never shorter than a circle (a dot).
+            width: Math.max(height, level * track.width)
+            radius: Theme.radiusPill(height)
+            color: Theme.sliderFill
+        }
+
+        // Inside the fill's left end, dark on the white fill.
+        Icon {
+            visible: root.hasIcon
+            x: Theme.sliderIconInset
+            anchors.verticalCenter: parent.verticalCenter
+            name: root.icon
+            size: Theme.iconSlider
+            color: Theme.onFill
         }
 
         MouseArea {
@@ -97,7 +87,7 @@ Item {
             property real wheelAcc: 0
 
             function valueAt(x: real): real {
-                return root.clamp((x - area.x) / area.width);
+                return root.clamp(x / track.width);
             }
 
             // Click: jump (the fill glides there). Drag: follow the pointer.
@@ -144,10 +134,9 @@ Item {
         width: Theme.sliderValueWidth
         horizontalAlignment: Text.AlignRight
         text: Math.round(root.shown * 100) + "%"
-        color: Theme.text
-        opacity: root.enabled ? 1 : Theme.opacityDisabled
+        color: Theme.textSecondary
         font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontLabel
+        font.pixelSize: Theme.fontBody
         font.weight: Theme.fontWeight
     }
 }

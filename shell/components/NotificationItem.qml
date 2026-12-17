@@ -1,9 +1,12 @@
 import QtQuick
 import qs.theme
 
-// One notification (components-extended.md → Notification item): glyph · app name
-// · age, body below (2 lines, then ellipsis), dismiss x. Items are separated by a
-// 1 px rule in `outline`; the last one has none. No outline per item.
+// One notification as a tile (v2 spec §6 → Notification tile; #95): a `fillTile`
+// plate (`radiusTile`, padding `tilePaddingV` × `tilePaddingH`) with the app chip
+// (`appChipSize`, `radiusChip`, glyph `iconAppChip`) · app name (`fontRow` 600) ·
+// age (`fontCaption`, `textTertiary`), the body below (`fontBody`, `textSecondary`,
+// 2 lines, then ellipsis), and a dismiss x revealed on hover. Tiles are
+// `notificationTileGap` apart; the last has no gap below.
 //
 // Motion: enter() grows the item in (the items below shift down) while the content
 // slides from notificationSlide above and fades in; dismiss() collapses it, then
@@ -46,8 +49,8 @@ Item {
     implicitHeight: fullHeight * reveal
     clip: true
 
-    readonly property real fullHeight: content.height
-        + (last ? 0 : 2 * Theme.notificationGap + Theme.strokeDivider)
+    readonly property real fullHeight: content.height + 2 * Theme.tilePaddingV
+        + (last ? 0 : Theme.notificationTileGap)
 
     NumberAnimation {
         id: grow
@@ -104,53 +107,74 @@ Item {
         onClicked: root.clicked()
     }
 
+    // The tile: slides in from notificationSlide above and fades in with `reveal`.
+    Rectangle {
+        id: tile
+
+        width: parent.width
+        height: content.height + 2 * Theme.tilePaddingV
+        y: -Theme.notificationSlide * (1 - root.reveal)
+        opacity: Math.max(0, Math.min(1, root.reveal))
+        radius: Theme.radiusTile
+        color: Theme.fillTile
+    }
+
     Item {
         id: content
 
-        width: parent.width
-        height: bodyText.visible ? bodyText.y + bodyText.height : appText.height
-        y: -Theme.notificationSlide * (1 - root.reveal)
-        opacity: Math.max(0, Math.min(1, root.reveal))
+        x: Theme.tilePaddingH
+        y: tile.y + Theme.tilePaddingV
+        width: parent.width - 2 * Theme.tilePaddingH
+        height: Math.max(chip.height, bodyText.visible ? bodyText.y + bodyText.height : appText.height)
+        opacity: tile.opacity
 
-        Icon {
-            id: glyph
+        Rectangle {
+            id: chip
 
-            name: root.icon
-            size: Theme.iconRow
+            width: Theme.appChipSize
+            height: Theme.appChipSize
+            radius: Theme.radiusChip
+            color: Theme.fillControl
+
+            Icon {
+                anchors.centerIn: parent
+                name: root.icon
+                size: Theme.iconAppChip
+                color: Theme.textPrimary
+            }
         }
 
         Text {
             id: appText
 
-            anchors.left: glyph.right
+            anchors.left: chip.right
             anchors.leftMargin: Theme.rowGap
             anchors.right: ageText.left
             anchors.rightMargin: Theme.rowGap
             text: root.appName
             elide: Text.ElideRight
-            color: Theme.text
+            color: Theme.textPrimary
             font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontLabel
-            font.weight: Theme.fontWeight
+            font.pixelSize: Theme.fontRow
+            font.weight: Theme.fontWeightSemiBold
         }
 
         Text {
             id: ageText
 
             anchors.right: parent.right
-            anchors.rightMargin: root.reach * (Theme.iconRow + Theme.rowGap)
+            anchors.rightMargin: root.reach * (Theme.iconClose + Theme.rowGap)
             anchors.verticalCenter: appText.verticalCenter
             text: root.age
-            color: Theme.textMuted
+            color: Theme.textTertiary
             font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontTiny
+            font.pixelSize: Theme.fontCaption
             font.weight: Theme.fontWeight
         }
 
         IconButton {
             anchors.right: parent.right
             anchors.verticalCenter: appText.verticalCenter
-            size: Theme.iconRow
             glyph: "x"
             opacity: Math.max(0, Math.min(1, root.reach))
             visible: root.reach > 0
@@ -169,19 +193,10 @@ Item {
             wrapMode: Text.Wrap
             maximumLineCount: Theme.notificationBodyLines
             elide: Text.ElideRight
-            color: Theme.textMuted
+            color: Theme.textSecondary
             font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSmall
+            font.pixelSize: Theme.fontBody
             font.weight: Theme.fontWeight
         }
-    }
-
-    // Rule between items, full width.
-    Rectangle {
-        visible: !root.last
-        y: content.height + Theme.notificationGap
-        width: parent.width
-        height: Theme.strokeDivider
-        color: Theme.outline
     }
 }

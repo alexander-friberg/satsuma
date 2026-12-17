@@ -1,15 +1,15 @@
 import QtQuick
 import qs.theme
 
-// Glyph button for shell cards only (components.md): hamburger `menu` and the
-// window controls `square`, `minus`, `x`. Drawn in `outline` at `stroke`.
+// Glyph button for shell cards only (v2 spec §6): the close `x` in a card's title
+// row and a notification tile's dismiss `x` (v2 drops the window controls and the
+// hamburger, Alex #96 Q1). A Lucide glyph `iconClose` in `textSecondary`.
 Item {
     id: root
 
-    // "menu" | "square" | "minus" | "x"
+    // Lucide name; "x" today.
     property string glyph: "x"
-    // iconCard in the card's title row; iconRow for a notification's dismiss x.
-    property int size: Theme.iconCard
+    property int size: Theme.iconClose
     readonly property bool hovered: mouse.containsMouse
 
     signal clicked
@@ -23,8 +23,7 @@ Item {
         anchors.fill: parent
         name: root.glyph
         size: root.size
-        color: Theme.outline
-        strokeWidth: Theme.lucideStroke(Theme.stroke, root.size)
+        color: Theme.textSecondary
         opacity: root.enabled ? 1 : Theme.opacityDisabled
 
         // Hover: the glyph grows (easeEnter) and settles back (easeExit).
@@ -51,6 +50,7 @@ Item {
 
         anchors.fill: parent
         hoverEnabled: true
+        cursorShape: Qt.PointingHandCursor
         onClicked: root.clicked()
     }
 }

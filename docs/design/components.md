@@ -8,6 +8,13 @@ component in `shell/components/`.
 
 All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d2d`).
 
+> **v2 (#95).** The card parts are now v2: see the
+> [v2 spec §6](v2/README.md#6-card-components--card-componentspng) and tokens.md
+> → *v2 card components*. Here that supersedes **Switch** (now `Toggle.qml`),
+> **Hamburger** and **window controls** (removed; `IconButton.qml` is only the
+> close `x`), and **Card** (glass, 320, radius 16). Pill, Chevron, Backdrop and the
+> pressed ring stay v1 until the bar moves to v2 (#97, #98).
+
 ---
 
 ## Pill button — `Pill.qml`
@@ -26,22 +33,17 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
   - press: whole pill scales to 0.96, `durFast`, `easeExit`, then back with `easeEnter`
   - disabled: content at 40% opacity, outline unchanged
 
-## Switch — `Switch.qml`
+## Toggle — `Toggle.qml` (v2, #95; replaces v1's Switch)
 
-"On / Off switches, can be white if just general switch".
-
-- A circular pill: outer ring `outline`, `stroke` 3, diameter `switchSize` 76
-  (bar) or `switchCompactSize` 44 (cards).
-- Inside: a gap (`switchGap` 10 at bar size, `switchCompactGap` 7 compact), then a
-  filled disc. Disc diameter = size − 2 × (`stroke` + gap): 50 at bar size, with a
-  light ring `switchRing` 5 (fill 40); 24 at compact size, **no light ring** (as in
-  the mockup's example card):
-  - ON: fill `switchOn`, ring `switchOnRing`
-  - OFF: fill `switchOff`, ring `switchOffRing`
-  - neutral (no on/off meaning): fill `switchNeutral`, no ring
-- Toggle animation: the inner disc scales 1 → `scaleToggle` 0.8 → 1 while its color
-  crossfades, `durFast` in total (down with `easeExit`, back with `easeEnter`). The
-  outline never changes. No hover state: the dip is the feedback.
+- Track `toggleWidth` × `toggleHeight` (30 × 18), fully round. Off: `fillSelected`;
+  on: `accent`. The colour crossfades, `durFast`, `easeExit`.
+- Knob `toggleKnob` 14, `toggleKnobColor` white, `toggleInset` 2 inside the track,
+  shadow `toggleShadow` (0 1 3, black .35). It travels 12, `durFast`, `easeEnter`
+  (OutBack).
+- Controlled: the owner sets `checked` and flips it on `toggled()`. Disabled at
+  `opacityDisabled`.
+- `switchOff`, `switchNeutral`: still used outside toggles (battery low, badge),
+  see tokens.md.
 
 ## Chevron (pull up / pull down) — `Chevron.qml`
 
@@ -50,44 +52,32 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
 - Up = "open / expand", down = "close / collapse". Flip with a 180° rotation,
   `durNormal`, `easeEnter`, rather than swapping glyphs.
 
-## Hamburger menu — `IconButton.qml` (glyph `menu`)
+## Close `x` — `IconButton.qml`
 
-- Three bars, `outline`, `stroke` 3, rounded caps, about 62 × 52 on the sheet.
-  Built from Lucide `menu` at `iconCard`, rendered at `stroke` 3 (see `iconStroke`).
-- Used **only inside shell cards** to open card-level options.
-
-## Expand / minimize / exit — `IconButton.qml` (glyphs `square`, `minus`, `x`)
-
-- `outline`, `stroke` 3, about 60 × 60 each on the sheet. Built from Lucide `square`,
-  `minus`, `x` at `iconCard`, rendered at `stroke` 3 (see `iconStroke`).
-- Used **only in shell cards** (top-right of a card's title row), never on app
-  windows. Expand = grow card (a request; the card's module decides, see Card),
-  minimize = collapse to its title row, exit = close.
-- Hover: glyph scales to 1.1, `durFast`, `easeEnter`.
+- Lucide `x` at `iconClose` 14, `textSecondary`. Hover: scale to 1.1, `durFast`,
+  `easeEnter`.
+- The close `x` of a card's title row and the dismiss `x` of a notification tile.
+- v2 has **no hamburger and no window controls** (square, minus): Alex, #96 Q1.
 
 ## Card — `Card.qml`
 
-"Example widget" on the sheet.
+v2 ([v2 spec §6](v2/README.md), card-components.png).
 
-- Outline `outline`, `stroke` 3, radius `radiusCard` 20, fill `surface`.
-- Reference size `cardWidth` 404 × 468; height follows content.
+- Frosted glass: fill `glassFill` (Hyprland blurs behind the `satsuma-card` layer),
+  1 px `glassBorder` hairline, shadow `shadowCard` (0 12 32, black .40, drawn
+  behind the glass; agent decision #95). Radius `radiusCard` 16.
+- Width `cardWidth` 320; height follows content. Padding `cardPadding` 16.
 - Layout from top:
-  1. Title: `fontTitle` 32, `text`, padding `cardPadding` 32. Toggle cards put their
-     master switch here instead of the close `x`; the launcher puts its search field
-     here instead of a title (see [cards.md](cards.md))
-  2. Divider: `strokeDivider` 1, `divider` color, inset by `cardPadding`
-  3. Body: compact Pills, compact Switches, lists, sliders, spaced on the 8px grid
-- Title row height follows its content, at least `switchCompactSize` 44 (the
-  launcher's `searchHeight` 76 search field makes it taller). Divider gap `cardDividerGap` 16 above
-  and below; spacing between body items belongs to each card's body. List rows draw
-  past `cardPadding` to 20 from the outer edge.
-- Optional title-row controls on the right: hamburger, then window controls
-  (square, minus, x; the `x` is "exit", so it isn't doubled). Spaced
-  `cardControlGap` 16, also between the title and the first control; the title
-  elides. On toggle cards the switch stays rightmost.
-- Expand emits a request; what "grow" means is up to the card's module. Minimize
-  collapses the card to its title row (`durNormal`, `easeExit`; restore
-  `easeEnter`).
+  1. Title row, `cardTitleHeight` 24: title `fontEmphasis` 14 / `fontWeightSemiBold`,
+     `textPrimary`, eliding; then an optional trailing item (`trailingItem`: a
+     value, a text button); toggle cards' master `Toggle`; the close `x`. Items
+     `cardControlGap` 8 apart. `titleControl` "close" (x), "switch" (toggle, then
+     x), "none". The launcher puts its search field in the title's place
+     (`titleItem`), which makes the row taller.
+  2. Separator: `strokeDivider` 1, `separator`, inset by `cardPadding`,
+     `cardDividerGap` 10 above and below.
+  3. Body: its own layout per card (cards.md, #96). List rows draw past
+     `cardPadding` to `rowCardInset` 8 from the card's edge.
 - Open: scale `scaleCardOpen` 0.92 → 1 and opacity 0 → 1 from the button that
   opened it, `durNormal`, `easeEnter`. Close: reverse with `easeExit`.
 

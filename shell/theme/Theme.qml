@@ -27,11 +27,7 @@ Singleton {
     // Content
     readonly property color text: "#ffffff"
     readonly property color textMuted: "#a6a6a6"
-    readonly property color divider: "#ffffff"
-    readonly property color switchOn: "#6d9863"
-    readonly property color switchOnRing: "#b2c8ac"
     readonly property color switchOff: "#986363"
-    readonly property color switchOffRing: "#c8acac"
     readonly property color switchNeutral: "#d9d9d9"
     readonly property color dotActive: "#d9d9d9"
     readonly property color dotInactive: "#575757"
@@ -69,7 +65,7 @@ Singleton {
     readonly property int stroke: 3
     readonly property int strokeFrame: 6
     readonly property int strokeDivider: 1
-    readonly property int radiusCard: 20
+    readonly property int radiusCard: 16
     readonly property int radiusFrame: 56
     // Hyprland decoration.rounding_power (hypr/satsuma.lua), mirrored one-to-one (#85).
     readonly property real radiusFramePower: 4
@@ -79,7 +75,7 @@ Singleton {
         return height / 2;
     }
 
-    // Switches are always circles.
+    // Toggles (and switches) are always fully round.
     function radiusSwitch(size: real): real {
         return size / 2;
     }
@@ -98,24 +94,16 @@ Singleton {
     readonly property int pillHeight: 56
     readonly property int pillWideWidth: 192
     readonly property int pillNarrowWidth: 104
-    readonly property int searchHeight: 76
+    readonly property int searchHeight: 44
     readonly property int pillCompactHeight: 38
     readonly property int pillCompactWidth: 132
-    readonly property int switchSize: 76
-    readonly property int switchCompactSize: 44
-    readonly property int switchGap: 10
-    readonly property int switchCompactGap: 7
-    readonly property int switchRing: 5
-    readonly property int sliderCompactHeight: 38
-    readonly property int sliderInset: 8
-    readonly property int sliderCompactInset: 5
-    readonly property int sliderValueWidth: 48
-    readonly property int sliderGap: 16
-    readonly property int rowHeight: 64
-    readonly property int rowPadding: 20
-    readonly property int rowGap: 16
-    readonly property int rowSpacing: 4
-    readonly property int rowCardInset: 20
+    readonly property int sliderValueWidth: 34
+    readonly property int sliderGap: 8
+    readonly property int rowHeight: 32
+    readonly property int rowPadding: 8
+    readonly property int rowGap: 10
+    readonly property int rowSpacing: 2
+    readonly property int rowCardInset: 8
     readonly property int tileHeight: 88
     readonly property int tileGap: 8
     readonly property int badgeSize: 24
@@ -123,11 +111,10 @@ Singleton {
     readonly property int badgeRing: 3
     readonly property int badgeOffsetTop: 8
     readonly property int badgeOffsetRight: 4
-    readonly property int searchPadding: 28
-    readonly property int searchGap: 16
-    readonly property int caretWidth: 3
-    readonly property int caretHeight: 28
-    readonly property int notificationGap: 16
+    readonly property int searchPadding: 16
+    readonly property int searchGap: 10
+    readonly property int caretWidth: 2
+    readonly property int caretHeight: 20
     readonly property int notificationLineGap: 4
     readonly property int notificationBodyLines: 2
     readonly property int notificationVisible: 5
@@ -151,10 +138,53 @@ Singleton {
     readonly property int batteryCardGap: 24
     readonly property int cardSectionGap: 24
     readonly property int cardLabelGap: 12
-    readonly property int cardWidth: 404
-    readonly property int cardPadding: 32
-    readonly property int cardDividerGap: 16
-    readonly property int cardControlGap: 16
+    readonly property int cardWidth: 320
+    readonly property int cardPadding: 16
+    readonly property int cardDividerGap: 10
+    // v2 card components (#95; tokens.md → v2 card components)
+    readonly property int cardTitleHeight: 24
+    readonly property int radiusRow: 8
+    readonly property int radiusTile: 12
+    readonly property int radiusButton: 6
+    readonly property int radiusChip: 7
+    readonly property int radiusSegmentTrack: 8
+    readonly property int radiusSegment: 6
+    readonly property int toggleWidth: 30
+    readonly property int toggleHeight: 18
+    readonly property int toggleKnob: 14
+    readonly property int toggleInset: 2
+    readonly property color toggleKnobColor: "#ffffff"
+    readonly property int toggleShadowY: 1
+    readonly property int toggleShadowBlur: 3
+    readonly property color toggleShadowColor: "#59000000" // black .35
+    readonly property int buttonHeight: 24
+    readonly property int buttonPadding: 10
+    readonly property color fillButton: "#1affffff" // white .10
+    readonly property color fillButtonHover: "#29ffffff" // white .16
+    readonly property color fillButtonPressed: "#38ffffff" // white .22
+    readonly property int sliderHeight: 26
+    readonly property color sliderFill: "#e0ffffff" // white .88
+    readonly property int sliderIconInset: 8
+    readonly property int iconSlider: 14
+    readonly property int meterHeight: 4
+    readonly property color meterFill: "#d9ffffff" // white .85
+    readonly property int segmentedHeight: 28
+    readonly property int segmentedPadding: 2
+    readonly property int segmentShadowY: 1
+    readonly property int segmentShadowBlur: 2
+    readonly property color segmentShadowColor: "#4d000000" // black .30
+    readonly property real opacityUnselected: 0.75
+    readonly property int chipSize: 24
+    readonly property int iconChip: 14
+    readonly property int appChipSize: 28
+    readonly property int iconAppChip: 16
+    readonly property int tilePaddingV: 10
+    readonly property int tilePaddingH: 12
+    readonly property int notificationTileGap: 6
+    readonly property int iconSearch: 18
+    readonly property color iconMuted: "#99ffffff" // white .60
+    readonly property int iconClose: 14
+    readonly property int cardControlGap: 8
     readonly property int dotSize: 38
     readonly property int dotPitch: 94
     readonly property int arcWidth: 600
@@ -196,7 +226,6 @@ Singleton {
     readonly property int fontClockSmall: 36
     readonly property int fontTitle: 32
     readonly property int fontLabel: 18
-    readonly property int fontSearch: 22
     readonly property int fontSmall: 15
     readonly property int fontTiny: 14
     readonly property int fontBadge: 14
@@ -219,8 +248,7 @@ Singleton {
     readonly property int iconLauncher: 40
     readonly property int iconBar: 44
     readonly property int iconPill: 28
-    readonly property int iconCard: 32
-    readonly property int iconRow: 28
+    readonly property int iconRow: 14
 
     // Path of a bundled Lucide icon, e.g. icon("wifi").
     function icon(name: string): string {
@@ -257,7 +285,6 @@ Singleton {
     readonly property real scalePress: 0.96
     readonly property real scaleHoverGlyph: 1.1
     readonly property real scaleCardOpen: 0.92
-    readonly property real scaleToggle: 0.8
     readonly property real scaleBadgePop: 1.15
     readonly property real opacityDisabled: 0.4
     readonly property real opacityHover: 0.5

@@ -12,8 +12,10 @@ changes anything visible.
 
 - From the issue's `plan.md` (field "Mockups to compare"), pick the PNG(s) in
   `docs/design/` and read the matching `.md` for exact sizes and positions.
-- Mockups are 1920×1080. If the monitor differs, compare proportions and scale by
-  `monitor width / 1920`.
+- Mockups are 1920×1080 design px, and one design px is one logical px (design doc
+  §1.5, #113). Compare a capture against the mockup at `logical width / 1920`
+  (`grim -g` takes logical coordinates; a 1920×1080 panel at scale 1.6 is 1200×675
+  logical). The Hyprland window frame is the exception: physical px (#62).
 
 ## 2. Respect Alex's desktop (it is a live session)
 

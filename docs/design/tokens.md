@@ -5,7 +5,7 @@ The single source of truth for every color, size, font and timing in Satsuma.
 takes its values from here too. If a value is not in this file, it does not exist
 yet: add it here first (and note it in the devlog), then use it.
 
-All sizes are **px at 1920×1080**, one design px = one physical px on any monitor scale (design doc §1.5, #20).
+All sizes are **px at 1920×1080**, one design px = one logical px: the shell grows with the monitor's scale (design doc §1.5, #113; one physical px from #20 to #113). The Hyprland window frame is the exception: its sizes are physical px (`px()`, #62).
 Values were measured from the mockups in this folder.
 
 > Qt color note: QML writes alpha first, `#AARRGGBB`. Hyprland writes `rgba(RRGGBBAA)`.
@@ -341,8 +341,9 @@ device kinds).
 ### Hyprland equivalents
 
 Hyprland `speed` is in deciseconds (1 = 100 ms). Sizes (`strokeFrame`, `radiusFrame`,
-`gapsOut`) are divided by the monitor scale and rounded, so windows match the mockups
-1:1 like the shell (#62; on scale 1.6: border 1, rounding 6, gaps 10; the border never goes below 1).
+`gapsOut`) are divided by the monitor scale and rounded, so the window frame matches
+the mockups 1:1 in physical px (#62); unlike the shell, which follows the scale since
+#113 (design doc §1.5). On scale 1.6: border 1, rounding 6, gaps 10; the border never goes below 1.
 
 | Token | Hyprland |
 |---|---|

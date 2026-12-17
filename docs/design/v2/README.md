@@ -26,7 +26,7 @@ doesn't cover ([§10](#10-what-v2-keeps-from-v1)).
 
 The mockups are drawn at 2× the design canvas (3840 × 2160; `arc-growth.png` is a 3840 × 1520 strip at the same scale). Every value in this
 doc (and on the mockups' spec panels) is in px at 1920 × 1080, and one design px is
-one physical px (design doc §1.5). `@.45` means white at 45 % opacity unless a
+one logical px (design doc §1.5; one physical px until #113). `@.45` means white at 45 % opacity unless a
 colour is given. `14/600` means font size 14, weight 600.
 
 The card sheets ([`card-components.png`](card-components.png), [`cards.png`](cards.png))

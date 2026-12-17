@@ -320,12 +320,17 @@ launches, `Esc` closes. 640 wide, centered on the focused monitor. Details:
 
 ### 3.7 What the shell replaces
 
+Alex ran **Noctalia** (one Quickshell shell for all of these), not Waybar, Mako and
+Wofi (#32 Q1). Steps: `docs/switch-over.md`.
+
 | Tool | Status |
 |---|---|
-| Waybar | Replaced by the bar |
-| Mako | Replaced by the notification center |
-| Wofi | Replaced by the app launcher card |
-| Hyprpaper | Kept, draws the wallpaper |
+| Noctalia bar | Replaced by the bar |
+| Noctalia notifications | Replaced by the notification center |
+| Noctalia launcher | Replaced by the app launcher card |
+| Noctalia control center, session menu | Replaced by the quick-settings cards and the power card |
+| Noctalia wallpaper | Replaced by Hyprpaper (kept, draws the wallpaper; #32 Q3) |
+| Noctalia extras (wallpaper picker, calendar, settings, bar toggle, Alt+Tab switcher, plugins) | Dropped (#32 Q1); new issues if wanted |
 
 ---
 
@@ -390,7 +395,10 @@ satsuma/
 - Workspace and monitor data come from Quickshell's Hyprland integration, not from
   polling `hyprctl`.
 - Keybinds in `hypr/` that need the shell (e.g. the app launcher card) call into
-  Quickshell over its IPC.
+  Quickshell over its IPC. Shell keys (#32): SUPER+Space launcher, SUPER+C overlay,
+  SUPER+Escape power card, SUPER+B Bluetooth card, SUPER+I Wi-Fi card
+  (`toggleCard`, placed on its pill); volume and brightness keys use `wpctl` and
+  `brightnessctl`. They are bound only while Noctalia's binds aren't loaded.
 - Shell layers use fixed namespaces (e.g. `satsuma-bar`, `satsuma-overlay`, `satsuma-card`)
   so Hyprland layer rules can target them.
 
@@ -454,6 +462,10 @@ Not decided yet. Agents must ask before relying on any of these.
 5. ~~**`wallpaperDim` strength**~~ **Decided (#20):** start at 40% (`#66000000`); Alex
    tunes it by eye from a screenshot.
 6. **Font sizes in mono:** check the clock and titles against the mockups once built.
+   **Checked (#32), proposal: keep every size.** Card titles (32) match cards.png
+   (drawn in mono). The large clock (64) has the mockup's digit height (≈ 44 vs 42 px)
+   but is ≈ 15 % wider, because bar-active.png draws it in a proportional face.
+   Alex to confirm.
 7. **Layer rule 4.3.3** (one-way layers) is proposed, not yet confirmed.
 8. ~~**Exact `gaps_out`**~~ **Decided (#9):** `gapsOut` 16 on all sides; the bar's
    surfaces reserve their space with an exclusive zone (Alex, after trying 88 / 24).

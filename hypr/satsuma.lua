@@ -106,13 +106,27 @@ hl.layer_rule({
 })
 
 -- ── Shell keybinds ─────────────────────────────────────────────────────────────
--- SUPER + Space opens the app launcher (design doc §6 Q2, #31). Off until the
--- switch-over (#32): today the shell isn't running at login and Noctalia's launcher
--- owns SUPER + Space, so binding it now would take that key away from Alex.
-local shellBinds = false
+-- The shell's keys (#31, #32; Alex, #32 Q2). They switch on once Noctalia's binds are
+-- no longer loaded (docs/switch-over.md, step 2), so this file never takes keys away
+-- from a running Noctalia.
+local shellBinds = package.loaded["binds.noctalia"] == nil
 local shell = "qs -p /home/alex/projects/satsuma/shell ipc call satsuma "
 
+local function shellKey(keys, dispatcher)
+    hl.unbind(keys)
+    hl.bind(keys, dispatcher)
+end
+
 if shellBinds then
-    hl.unbind("SUPER + SPACE")
-    hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(shell .. "toggleLauncher"))
+    shellKey("SUPER + SPACE",  hl.dsp.exec_cmd(shell .. "toggleLauncher"))   -- §6 Q2
+    shellKey("SUPER + C",      hl.dsp.exec_cmd(shell .. "toggleOverlay"))
+    shellKey("SUPER + ESCAPE", hl.dsp.exec_cmd(shell .. "toggleCard power"))
+    shellKey("SUPER + B",      hl.dsp.exec_cmd(shell .. "toggleCard bluetooth"))
+    shellKey("SUPER + I",      hl.dsp.exec_cmd(shell .. "toggleCard wifi"))
+    -- Media keys: the system tools; the shell's services follow the change.
+    shellKey("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"))
+    shellKey("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
+    shellKey("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
+    shellKey("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 5%+"))
+    shellKey("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"))
 end

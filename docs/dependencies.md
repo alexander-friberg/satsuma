@@ -30,12 +30,13 @@ Status: **planned** (expected, not yet installed by an issue) · **in use** · *
 | NetworkManager | Wi-Fi state/toggle (`services/Wifi.qml` via Quickshell.Networking, #14) | in use |
 | bluez | Bluetooth state/toggle (`services/BluetoothState.qml` via Quickshell.Bluetooth, #15) | in use |
 | power-profiles-daemon | Power profile tiles in the Battery card (`services/Battery.qml`, #11; 0.30) | in use |
+| wireplumber (`wpctl`) | Volume / mute keys (`hypr/satsuma.lua`, #32) | in use |
+| brightnessctl | Brightness keys (`hypr/satsuma.lua`, #32) | in use |
+| hyprpaper | Draws the wallpaper (design doc §3.7, #32 Q3) | in use (installed by Alex with `sudo pacman -Syu hyprpaper`; a plain `-S` fails as a partial upgrade) |
 | hyprsunset | Night mode toggle + warmth slider (chosen in #13; v0.4.0, `hyprctl hyprsunset`) | in use |
 
 ## Replaced (to uninstall once the shell takes over)
 
 | Package | Replaced by | Status |
 |---|---|---|
-| waybar | Bar | in use until replaced |
-| mako | Notification center | replaced by `services/Notifications.qml` (#16); stop it (or any other notification daemon) when switching to Satsuma |
-| wofi | App launcher card | in use until replaced |
+| noctalia | Bar, notification center, launcher, cards, lock screen (Alex ran Noctalia, not Waybar / Mako / Wofi; #32 Q1) | replaced once Alex follows `docs/switch-over.md`; uninstall after a few days without missing it |

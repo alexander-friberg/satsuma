@@ -36,13 +36,13 @@ Singleton {
     property list<string> shutdownCommand: ["systemctl", "poweroff"]
 
     // Lock screen (#76): the PAM service that checks the password, and the wallpaper
-    // drawn behind it ("" = the plain `scrim` colour; nothing sets one yet, #32).
+    // drawn behind it ("" = the plain `scrim` colour). Same file as hyprpaper.conf (#32 Q3).
     property string lockPamService: "login"
-    property string wallpaper: ""
+    property string wallpaper: "/home/alex/wps/kaiju.png"
 
     // Apps on the arc launcher, by desktop entry id (the .desktop file name without
     // ".desktop"; design doc §6 Q3). Empty: the slot shows but does nothing.
-    property string browser: "firefox"
+    property string browser: "zen" // Zen Browser (Alex, #32 Q4)
     property string terminal: "kitty"
     property string filebrowser: "thunar"
     property string musicplayer: "spotify-launcher"

@@ -34,8 +34,8 @@ Hyprland moved its config to Lua in 0.55 and the API is still changing. **Never 
 
 | Token | Hyprland |
 |---|---|
-| `strokeFrame` 6 | `general.border_size` |
-| `outline` `#909090` | `general["col.active_border"]`, `general["col.inactive_border"]` (`rgba(909090ff)`) |
+| `strokeFrame` 1 | `general.border_size` (`math.max(1, px(…))`) |
+| `glassBorderBar` white `.14` | `general["col.active_border"]`, `general["col.inactive_border"]` (`rgba(ffffff24)`) |
 | `radiusFrame` 10 | `decoration.rounding` |
 | `easeEnter` / `easeExit` | curves `satsuma_enter` / `satsuma_exit` via `hl.curve` (beziers in tokens.md) |
 | `durFast` / `durNormal` / `durMax` | animation `speed` 1.5 / 2.5 / 3.5 (deciseconds) |

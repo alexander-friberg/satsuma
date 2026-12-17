@@ -286,7 +286,7 @@ under it. **Decided: ok.** (Issue #96)
 
 <a id="q3"></a>**Q3. Window frame.** The Hyprland border is still 6 px `#909090`, the
 last thick outline. Proposal: 1 px at white `.14` (the pills' hairline); rounding
-56 / power 4 unchanged. **Decided: ok.** (Issue #100)
+56 / power 4 unchanged. **Decided: ok.** (Issue #100; rounding later set to 10 by Alex, #109)
 
 <a id="q4"></a>**Q4. Lock screen.** v2 doesn't redesign it. Proposal: restyle it with v2
 parts: clock 44 / 300 with the date under it, the password field as the v2 search

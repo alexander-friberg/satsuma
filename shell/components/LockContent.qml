@@ -4,10 +4,11 @@ import QtQuick
 import Quickshell
 import qs.theme
 
-// What the lock screen shows (#76; no mockup, designed from the tokens as Alex
-// approved): the wallpaper (or `scrim`) with the active state's Backdrop over it, the
-// large clock at `lockClockY`, and a password field (`lock` glyph, dots) `lockGap`
-// below it. Enter emits `submitted(password)`; the owner checks it and calls fail()
+// What the lock screen shows (#76; restyled with v2 parts in #101, Q1): the
+// wallpaper (or `scrim`) with the active state's Backdrop over it, the active clock
+// (44 / 300) centred at `lockClockY` with the date under it as in the active bar,
+// and the v2 search field as the password field (`lock` glyph, dots) `lockGap` below
+// the date, on a `glassFill` pill. Enter emits `submitted(password)`; the owner checks it and calls fail()
 // on a wrong password (field cleared, the reason as its placeholder). Esc clears the
 // field and emits `cancelled`.
 Item {
@@ -57,24 +58,49 @@ Item {
         precision: SystemClock.Minutes
     }
 
+    // The active bar's clock: `fontClockLarge`, light, `textPrimary`.
     Text {
         id: time
 
         anchors.horizontalCenter: parent.horizontalCenter
         y: parent.height * Theme.lockClockY - height / 2
-        text: Qt.formatTime(clock.date, "hh:mm")
-        color: Theme.text
+        text: Qt.formatTime(clock.date, "HH:mm")
+        color: Theme.textPrimary
         font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontClockLock
+        font.pixelSize: Theme.fontClockLarge
+        font.weight: Theme.fontWeightLight
+    }
+
+    // The date under it, `ddd d MMM`, its baseline as far below the clock's as in
+    // the active bar (`clockBaselineBottom` − `dateBaselineBottom`).
+    Text {
+        id: date
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: time.y + time.baselineOffset + Theme.clockBaselineBottom - Theme.dateBaselineBottom - date.baselineOffset
+        text: Qt.formatDate(clock.date, "ddd d MMM")
+        color: Theme.textSecondary
+        font.family: Theme.fontFamily
+        font.pixelSize: Theme.fontBody
         font.weight: Theme.fontWeight
+    }
+
+    // `glassFill` behind the field (Q1): over the wallpaper the field reads as it
+    // does on the launcher's glass card.
+    Rectangle {
+        anchors.fill: field
+        radius: field.radius
+        color: Theme.glassFill
     }
 
     SearchField {
         id: field
 
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.top: time.bottom
+        anchors.top: date.bottom
         anchors.topMargin: Theme.lockGap
+        // The launcher's field width.
+        width: Theme.launcherWidth - 2 * Theme.launcherPadding
         icon: "lock"
         password: true
         enabled: !root.busy

@@ -494,7 +494,8 @@ Not decided yet. Agents must ask before relying on any of these.
    (drawn in mono). The large clock (64) has the mockup's digit height (≈ 44 vs 42 px)
    but is ≈ 15 % wider, because bar-active.png draws it in a proportional face.
    Alex to confirm. Since #87 the active clock is 48 (minimal bar) and 64 is the
-   lock screen's clock (`fontClockLock`).
+   lock screen's clock (`fontClockLock`). Since v2 (#98, #101) both are 44 / 300
+   (`fontClockLarge`); `fontClockLock` is gone.
 7. **Layer rule 4.3.3** (one-way layers) is proposed, not yet confirmed.
 8. ~~**Exact `gaps_out`**~~ **Decided (#9):** `gapsOut` 16 on all sides; the bar's
    surfaces reserve their space with an exclusive zone (Alex, after trying 88 / 24).

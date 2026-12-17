@@ -32,7 +32,7 @@ retired. Since #100 the window frame is a `glassBorderBar` hairline.
 | Token | Value | Notes |
 |---|---|---|
 | `surface` | `#2d2d2d` | Fill for cards, popups and the launcher card. |
-| `scrim` | `#0f0f12` | v1 bar gradient's bottom stop; still the lock screen's (until #101). The v2 active backdrop uses `scrimBar`. |
+| `scrim` | `#0f0f12` | v1 bar gradient's bottom stop; the lock screen's opaque base under the wallpaper (kept in #101: the lock surface needs an opaque colour, and v2 has none). The v2 active backdrop uses `scrimBar`. |
 | `scrimHeight` | `280` | Height of the active-state bottom gradient (v2 spec §4, #98; was 240). |
 | `scrimBar` | black `.55` | Bottom stop of the active-state gradient (transparent → `scrimBar`) (v2, #98). |
 | `wallpaperDim` | black `.38` | Laid over the blurred wallpaper in the active state: "dimmed to 62 %" (v2 spec §4, agent decision there; #98; was .40). |
@@ -136,7 +136,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `emptyStateGap` | `10` | Empty-state glyph → text (v2, #96; was 16). |
 | `launcherWidth` | `640` | App launcher card. |
 | `lockClockY` | `0.35` | Lock screen: clock centre, as a fraction of the screen height. Agent decision #76 (no mockup; Alex approved designing from the tokens). |
-| `lockGap` | `48` | Lock screen: clock → password field. Agent decision #76. |
+| `lockGap` | `48` | Lock screen: date → password field (#101; clock → field until then). Agent decision #76. |
 | `launcherTop` | `0.22` | Launcher card top, as a fraction of the screen height (240 at 1080p) (v2 spec §8, #99; was 0.24). |
 | `launcherHintGap` | `16` | Between the launcher footer's key hints (v2 context-launcher.png, measured ≈ 16; #99, was 32). |
 | `radiusLauncher` | `20` | The launcher card (v2 spec §8, #99). |
@@ -209,8 +209,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | Token | Value | Notes |
 |---|---|---|
 | `fontFamily` | `JetBrains Mono Nerd Font` | Single family for everything. |
-| `fontClockLarge` | `44` | Active clock, `fontWeightLight` (v2, #98; was 48). |
-| `fontClockLock` | `64` | Lock screen clock (the large clock's size until #87; kept for the lock screen). |
+| `fontClockLarge` | `44` | Active clock and the lock screen's, `fontWeightLight` (v2, #98; was 48; lock screen since #101, which removed `fontClockLock` 64). |
 | `fontClockSmall` | `15` | Inactive status clock, `fontWeightMedium` (v2, #97; was 36). |
 | `fontTitle` | `32` | Card titles. |
 | `fontLabel` | `18` | Labels, list rows, notification app name. |
@@ -231,7 +230,7 @@ in #97 / #98.
 | `fontRow` | `13` | Row labels, notification app (600), pill text. |
 | `fontEmphasis` | `14` | Card titles (600), launcher result names (500 when selected). |
 | `fontInput` | `18` | Launcher search input. |
-| `fontWeightLight` | `300` | The active clock. |
+| `fontWeightLight` | `300` | The active clock and the lock screen clock (#101). |
 | `fontWeightMedium` | `500` | Inactive clock, buttons, segments, the selected launcher result. |
 | `fontWeightSemiBold` | `600` | Card titles, section labels, notification app names. |
 

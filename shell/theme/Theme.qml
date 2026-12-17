@@ -99,6 +99,11 @@ Singleton {
     readonly property int notificationGap: 16
     readonly property int notificationLineGap: 4
     readonly property int notificationBodyLines: 2
+    readonly property int notificationVisible: 5
+    readonly property int notificationClearGap: 24
+    readonly property int iconEmpty: 52
+    readonly property int emptyStatePadding: 32
+    readonly property int emptyStateGap: 16
     readonly property int launcherWidth: 640
     readonly property int pressedRing: 52
     readonly property int pressedRingStroke: 3

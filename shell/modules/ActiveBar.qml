@@ -9,7 +9,8 @@ import qs.theme
 // mail pill, right the quick-settings pill and the power pill, all centred on one
 // line `marginBottom` above the screen bottom. The clock and arc in the middle belong
 // to the overlay (they move between states). Clicks are wired by later issues
-// (#24 mail, #29 power, #30 battery); quick settings is its own module (#22).
+// (#29 power, #30 battery); quick settings is its own module (#22). Mail opens the
+// notification card and carries the unread badge (#24).
 Item {
     id: root
 
@@ -36,10 +37,35 @@ Item {
             }
         }
 
-        Pill {
-            size: "narrow"
-            onScrim: true
-            icon: "mail"
+        // Mail: click opens the notification card above it (again: closes it).
+        Item {
+            width: mail.width
+            height: mail.height
+            anchors.verticalCenter: parent.verticalCenter
+
+            Pill {
+                id: mail
+
+                size: "narrow"
+                onScrim: true
+                icon: "mail"
+                onClicked: {
+                    if (ShellState.card === "notifications") {
+                        ShellState.closeCard();
+                        return;
+                    }
+                    // Window coordinates are screen coordinates (full-screen overlay).
+                    const p = mail.mapToItem(null, mail.width / 2, 0);
+                    ShellState.openCard("notifications", p.x, p.y);
+                }
+            }
+
+            // The ring cuts the badge out over the bar's dark scrim.
+            Badge {
+                host: mail
+                count: Notifications.unread
+                ringColor: Theme.scrim
+            }
         }
     }
 

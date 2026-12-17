@@ -294,7 +294,7 @@ The shell has two states. Details and the transition steps are in
 ### 3.2 Window frame
 
 The rounded frame in the mockups is the **Hyprland window border**, not a shell
-surface: border `strokeFrame` 6 in `outline`, window rounding `radiusFrame` 56,
+surface: border `strokeFrame` 6 in `outline`, window rounding `radiusFrame` 10,
 `gapsOut` 16 around windows. The bar's surfaces (dots, compact status) reserve their
 own strip with a layer-shell exclusive zone, so windows clear them only while the bar
 runs. The frame therefore only appears when a window is open.
@@ -419,10 +419,11 @@ satsuma/
 - Workspace and monitor data come from Quickshell's Hyprland integration, not from
   polling `hyprctl`.
 - Keybinds in `hypr/` that need the shell (e.g. the app launcher card) call into
-  Quickshell over its IPC. Shell keys (#32): SUPER+Space launcher, SUPER+C overlay,
-  SUPER+Escape power card, SUPER+B Bluetooth card, SUPER+I Wi-Fi card
-  (`toggleCard`, placed on its pill); volume and brightness keys use `wpctl` and
-  `brightnessctl`. They are bound only while Noctalia's binds aren't loaded.
+  Quickshell over its IPC. Shell keys (#32): SUPER+Space launcher, SUPER+Tab overlay
+  (was SUPER+C until #109), SUPER+Escape power card, SUPER+B Bluetooth card, SUPER+I
+  Wi-Fi card (`toggleCard`, placed on its pill); volume and brightness keys use `wpctl`
+  and `brightnessctl`. SUPER+T opens `kitty herdr` (#109). They are bound only while
+  Noctalia's binds aren't loaded.
 - Shell layers use fixed namespaces (e.g. `satsuma-bar`, `satsuma-overlay`, `satsuma-card`)
   so Hyprland layer rules can target them.
 
@@ -432,7 +433,7 @@ satsuma/
 |---|---|
 | `strokeFrame` 6 | `general.border_size` |
 | `outline` | `general["col.active_border"]` and `["col.inactive_border"]` |
-| `radiusFrame` 56 | `decoration.rounding`, every window incl. floating and dialogs (Alex, #9) |
+| `radiusFrame` 10 | `decoration.rounding`, every window incl. floating and dialogs (Alex, #9; 10 since #109) |
 | `radiusFramePower` 4 | `decoration.rounding_power`: boxier squircle corners (Alex, #85) |
 | `gapsOut` 16 | `general.gaps_out` (all sides; the bar reserves its own space) |
 | `easeEnter` / `easeExit` | `hl.curve("satsuma_enter", …)` / `hl.curve("satsuma_exit", …)`, beziers in tokens.md |
@@ -483,9 +484,9 @@ Not decided yet. Agents must ask before relying on any of these.
 3. ~~**Arc apps**~~ **Decided (#21):** config variables `browser` (firefox), `terminal`
    (kitty), `filebrowser` (thunar), `musicplayer` (spotify), `settings` (placeholder,
    set later), left → right.
-4. ~~**Window rounding of 56 applies to every window**~~ **Decided (#9):** keep 56
-   on every window, floating ones and dialogs included; revisit with a screenshot if
-   small dialogs look wrong.
+4. ~~**Window rounding of 56 applies to every window**~~ **Decided (#9):** one
+   rounding on every window, floating ones and dialogs included. **Changed (#109):**
+   Alex set it to 10 (was 56).
 5. ~~**`wallpaperDim` strength**~~ **Decided (#20):** start at 40% (`#66000000`); Alex
    tunes it by eye from a screenshot.
 6. **Font sizes in mono:** check the clock and titles against the mockups once built.

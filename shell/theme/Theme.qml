@@ -65,7 +65,7 @@ Singleton {
     readonly property int strokeFrame: 6
     readonly property int strokeDivider: 1
     readonly property int radiusCard: 16
-    readonly property int radiusFrame: 56
+    readonly property int radiusFrame: 10
     // Hyprland decoration.rounding_power (hypr/satsuma.lua), mirrored one-to-one (#85).
     readonly property real radiusFramePower: 4
 

@@ -21,6 +21,8 @@ Rectangle {
     readonly property bool compact: size === "compact"
     readonly property bool hovered: mouse.containsMouse
     readonly property bool pressed: mouse.pressed
+    // Pointer x inside the pill, for content that splits it into parts (quick settings).
+    readonly property real pointerX: mouse.mouseX
 
     signal clicked
     signal rightClicked

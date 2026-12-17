@@ -17,7 +17,7 @@ Added later (not on this sheet):
 
 | File | Content |
 |---|---|
-| [components-extended.md](components-extended.md) | Slider, badge, search field, list row, notification item, profile tile |
+| [components-extended.md](components-extended.md) | Slider, badge, search field, list row, notification tile, meter, segmented control |
 | [cards.md](cards.md) | Every card: notifications, volume, brightness, power, Wi-Fi, Bluetooth, battery |
 | [context-volume-card.md](context-volume-card.md) | A card open over the active bar |
 | [context-launcher.md](context-launcher.md) | App launcher card |

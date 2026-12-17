@@ -5,90 +5,68 @@ import qs.components
 import qs.services
 import qs.theme
 
-// Body of the brightness card (cards.md → Brightness): slider with the value,
-// "Night mode" row with a toggle, and the warmth slider (moon) shown only
-// while night mode is on: it opens with durNormal, easeEnter and collapses with
-// easeExit (one Transition per direction, see Pill).
+// Body of the display card (cards.md → Display; v2 spec §7, #96): the capsule
+// slider (`sun`) with its value, a "Night mode" row with a toggle, the warmth
+// slider (`moon`) with its value, and the hint under it. The warmth slider is
+// always shown, greyed out (`opacityDisabled`) while night mode is off (Alex, #96
+// Q2).
 Column {
     id: root
 
     width: Theme.cardWidth - 2 * Theme.cardPadding
+    spacing: Theme.cardItemGap
 
-    Column {
+    Slider {
         width: parent.width
-        spacing: Theme.cardItemGap
+        icon: "sun"
+        showValue: true
+        value: Brightness.level
+        enabled: Brightness.present
+        onMoved: v => Brightness.setLevel(v)
+    }
 
-        Slider {
-            width: parent.width
-            icon: "sun"
-            showValue: true
-            value: Brightness.level
-            enabled: Brightness.present
-            onMoved: v => Brightness.setLevel(v)
+    Item {
+        width: parent.width
+        height: Theme.cardControlRowHeight
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: "Night mode"
+            color: Theme.textPrimary
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.fontRow
+            font.weight: Theme.fontWeight
         }
 
-        Item {
-            width: parent.width
-            height: night.height
-
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                text: "Night mode"
-                color: Theme.text
-                font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontLabel
-                font.weight: Theme.fontWeight
-            }
-
-            Toggle {
-                id: night
-
-                anchors.right: parent.right
-                checked: Brightness.nightMode
-                onToggled: Brightness.toggleNightMode()
-            }
+        Toggle {
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            checked: Brightness.nightMode
+            onToggled: Brightness.toggleNightMode()
         }
     }
 
-    // The warmth slider with its `cardItemGap` above, so gap and slider open and close
-    // together.
-    Item {
-        id: warmthBox
-
-        // 1 = shown, 0 = collapsed.
-        property real reveal: 0
-
+    Slider {
         width: parent.width
-        height: (Theme.cardItemGap + warmth.height) * warmthBox.reveal
-        visible: warmthBox.reveal > 0
-        clip: true
-        opacity: warmthBox.reveal
+        icon: "moon"
+        showValue: true
+        value: Brightness.warmth
+        enabled: Brightness.nightMode
+        onMoved: v => Brightness.setWarmth(v)
 
-        Slider {
-            id: warmth
-
-            y: Theme.cardItemGap
-            width: parent.width
-            icon: "moon"
-            showValue: true
-            value: Brightness.warmth
-            onMoved: v => Brightness.setWarmth(v)
+        // Greying out is a fade: easeExit.
+        Behavior on opacity {
+            NumberAnimation { duration: Theme.durFast; easing.type: Theme.easeExit }
         }
+    }
 
-        states: State {
-            name: "shown"
-            when: Brightness.nightMode
-            PropertyChanges { warmthBox.reveal: 1 }
-        }
-        transitions: [
-            Transition {
-                to: "shown"
-                NumberAnimation { property: "reveal"; duration: Theme.durNormal; easing.type: Theme.easeEnter; easing.overshoot: Theme.overshoot }
-            },
-            Transition {
-                from: "shown"
-                NumberAnimation { property: "reveal"; duration: Theme.durNormal; easing.type: Theme.easeExit }
-            }
-        ]
+    Text {
+        width: parent.width
+        text: "Warmth shows only while night mode is on."
+        wrapMode: Text.Wrap
+        color: Theme.textTertiary
+        font.family: Theme.fontFamily
+        font.pixelSize: Theme.fontCaption
+        font.weight: Theme.fontWeight
     }
 }

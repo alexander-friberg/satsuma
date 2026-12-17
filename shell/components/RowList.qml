@@ -10,9 +10,12 @@ import qs.theme
 // list shows no cursor; which item is active is the chip or check's job. ↑/↓ move
 // the cursor (clamped); Enter or a click emits `activated(index)`.
 //
-// model: an array of { icon, label, status, trailingIcon, chip, active, checked }
-// (all optional). `trailingIcon` (e.g. "lock") is drawn in textTertiary; `chip` puts
-// the icon in an IconChip, `active` makes the chip green; `checked` adds a check.
+// model: an array of { icon, label, status, trailingIcon, chip, active, checked,
+// header, separatorBefore } (all optional). `trailingIcon` (e.g. "lock") is drawn
+// in textTertiary; `chip` puts the icon in an IconChip, `active` makes the chip
+// green; `checked` adds a check. `header` puts a section label above the row
+// (`cardSectionGap` above it unless it is the first, `cardLabelGap` below);
+// `separatorBefore` a separator between row groups (`rowGroupGap` either side).
 // Keys work while the list has focus (the owner gives it, e.g. `focus: true`); a
 // launcher whose search field keeps focus calls moveUp() / moveDown() / activate()
 // and sets `cursorVisible`.
@@ -31,6 +34,7 @@ Item {
     property Component expansion: null
 
     readonly property int count: rows.count
+    // Height of a plain row and its spacing (headers and separators add to it).
     readonly property int pitch: Theme.rowHeight + Theme.rowSpacing
     readonly property int bleed: inCard ? Theme.cardPadding - Theme.rowCardInset : 0
 
@@ -49,6 +53,18 @@ Item {
     function activate(): void {
         if (root.currentIndex >= 0 && root.currentIndex < root.count)
             root.activated(root.currentIndex);
+    }
+
+    // Bottom of row `index` (clamped to the rows there are), with what's above it:
+    // the owner's scroll height for "about N rows".
+    function bottomOf(index: int): real {
+        const slot = root.slotAt(index);
+        return slot ? slot.y + slot.rowY + Theme.rowHeight : 0;
+    }
+
+    // Row `index`'s slot (clamped), or null; `var`, so its rowY is readable.
+    function slotAt(index: int): var {
+        return rows.count > 0 && index >= 0 ? rows.itemAt(Math.min(index, rows.count - 1)) : null;
     }
 
     function select(index: int): void {
@@ -87,8 +103,36 @@ Item {
                 required property var modelData
                 required property int index
 
+                readonly property string header: slot.modelData.header ?? ""
+                readonly property bool separated: slot.modelData.separatorBefore ?? false
+                // The row's y inside the slot (for the cursor).
+                readonly property real rowY: row.y
+
                 width: column.width
                 spacing: Theme.rowSpacing
+
+                // Section label, `cardSectionGap` below the rows before it.
+                Item {
+                    visible: slot.header !== ""
+                    width: slot.width
+                    height: label.y + label.height + Theme.cardLabelGap - Theme.rowSpacing
+
+                    SectionLabel {
+                        id: label
+
+                        y: slot.index > 0 ? Theme.cardSectionGap - Theme.rowSpacing : 0
+                        text: slot.header
+                    }
+                }
+
+                // Separator between row groups, `rowGroupGap` either side (the
+                // column's `rowSpacing` is part of each gap).
+                Separator {
+                    visible: slot.separated
+                    width: slot.width
+                    gapAbove: Theme.rowGroupGap - Theme.rowSpacing
+                    gapBelow: Theme.rowGroupGap - Theme.rowSpacing
+                }
 
                 ListRow {
                     id: row
@@ -125,12 +169,12 @@ Item {
     Rectangle {
         id: highlight
 
-        // Where the current row is (an expansion above it pushes it down). Moves by
+        // Where the current row is (headers, separators and an expansion above it
+        // push it down). `rows.count` re-reads the slot once it exists. Moves by
         // `slide`, not by binding, so a jump in from "no selection" doesn't slide in
         // from the top.
-        readonly property real target: Math.max(0, root.currentIndex) * root.pitch
-            + (root.expandedIndex >= 0 && root.currentIndex > root.expandedIndex
-               ? (rows.itemAt(root.expandedIndex)?.height ?? Theme.rowHeight) - Theme.rowHeight : 0)
+        readonly property var slot: rows.count > 0 ? root.slotAt(root.currentIndex) : null
+        readonly property real target: highlight.slot ? highlight.slot.y + highlight.slot.rowY : 0
         readonly property bool shown: root.currentIndex >= 0 && root.count > 0
 
         z: -1

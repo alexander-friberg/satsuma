@@ -100,7 +100,7 @@ the icon, no fill. Shown while that card is open, hidden otherwise (#23).
 
 ## More components
 
-Slider, badge, search field, list row, notification item and profile tile are on the
+Slider, badge, search field, list row, notification item and segmented control are on the
 second sheet: [components-extended.md](components-extended.md). It also defines the
 **inner radius rule**: anything inside a card uses `radiusCard` (20) instead of
 `radiusPill`, except the launcher search field.

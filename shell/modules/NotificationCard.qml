@@ -6,9 +6,10 @@ import qs.components
 import qs.services
 import qs.theme
 
-// Body of the notification card (cards.md → Notifications): items newest first,
-// scrolling after `notificationVisible`, dismiss by hover x, "Clear all" bottom-right.
-// Nothing unread: the empty state, a mail glyph and "All caught up".
+// Body of the notification card (cards.md → Notifications; v2 spec §7, #96): tiles
+// newest first, scrolling after `notificationVisible`, dismiss by hover x. "Clear
+// all" is in the title row (CardHost). Nothing unread: the empty state, a bell and
+// "No notifications".
 // An item's line is the summary, then the body after ": " when both are set.
 Item {
     id: root
@@ -22,7 +23,7 @@ Item {
 
     implicitWidth: Theme.cardWidth - 2 * Theme.cardPadding
     width: implicitWidth
-    height: root.empty ? emptyState.height : list.height + Theme.notificationClearGap + clear.height
+    height: root.empty ? emptyState.height : list.height
 
     SystemClock {
         id: clock
@@ -65,18 +66,6 @@ Item {
         }
     }
 
-    Pill {
-        id: clear
-
-        visible: !root.empty
-        anchors.right: parent.right
-        y: list.height + Theme.notificationClearGap
-        size: "compact"
-        inCard: true
-        text: "Clear all"
-        onClicked: Notifications.clearAll()
-    }
-
     Column {
         id: emptyState
 
@@ -88,17 +77,17 @@ Item {
 
         Icon {
             anchors.horizontalCenter: parent.horizontalCenter
-            name: "mail"
+            name: "bell"
             size: Theme.iconEmpty
-            color: Theme.outline
+            color: Theme.textTertiary
         }
 
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: "All caught up"
-            color: Theme.textMuted
+            text: "No notifications"
+            color: Theme.textSecondary
             font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontLabel
+            font.pixelSize: Theme.fontBody
             font.weight: Theme.fontWeight
         }
     }

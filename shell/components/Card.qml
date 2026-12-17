@@ -192,9 +192,11 @@ Item {
             Item {
                 id: trailingSlot
 
+                // Takes no room (and no spacing) without a trailing item.
+                visible: root.trailingItem !== null
                 anchors.verticalCenter: parent.verticalCenter
-                width: childrenRect.width
-                height: childrenRect.height
+                width: root.trailingItem ? root.trailingItem.width : 0
+                height: root.trailingItem ? root.trailingItem.height : 0
             }
             Toggle {
                 anchors.verticalCenter: parent.verticalCenter
@@ -212,7 +214,12 @@ Item {
         }
     }
 
+    // One trailing item at a time: the one it replaces leaves the slot.
     onTrailingItemChanged: {
+        for (const c of Array.from(trailingSlot.children)) {
+            if (c !== trailingItem)
+                c.parent = null;
+        }
         if (trailingItem)
             trailingItem.parent = trailingSlot;
     }
@@ -234,12 +241,10 @@ Item {
         width: root.width
         height: Theme.cardDividerGap + Theme.strokeDivider + Theme.cardDividerGap + bodyBox.height
 
-        Rectangle {
+        Separator {
             x: Theme.cardPadding
-            y: Theme.cardDividerGap
             width: titleRow.width
-            height: Theme.strokeDivider
-            color: Theme.separator
+            gapAbove: Theme.cardDividerGap
         }
 
         Item {

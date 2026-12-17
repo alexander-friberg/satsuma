@@ -5,8 +5,8 @@ import qs.components
 import qs.services
 import qs.theme
 
-// Body of the brightness card (cards.md → Brightness): compact slider with the value,
-// "Night mode" row with a compact switch, and the warmth slider (moon) shown only
+// Body of the brightness card (cards.md → Brightness): slider with the value,
+// "Night mode" row with a toggle, and the warmth slider (moon) shown only
 // while night mode is on: it opens with durNormal, easeEnter and collapses with
 // easeExit (one Transition per direction, see Pill).
 Column {
@@ -20,7 +20,6 @@ Column {
 
         Slider {
             width: parent.width
-            compact: true
             icon: "sun"
             showValue: true
             value: Brightness.level
@@ -41,11 +40,10 @@ Column {
                 font.weight: Theme.fontWeight
             }
 
-            Switch {
+            Toggle {
                 id: night
 
                 anchors.right: parent.right
-                compact: true
                 checked: Brightness.nightMode
                 onToggled: Brightness.toggleNightMode()
             }
@@ -71,7 +69,6 @@ Column {
 
             y: Theme.cardItemGap
             width: parent.width
-            compact: true
             icon: "moon"
             showValue: true
             value: Brightness.warmth

@@ -5,9 +5,9 @@ import qs.components
 import qs.services
 import qs.theme
 
-// Body of the volume card (cards.md → Volume): compact slider with the value, "Mute"
-// row with a compact switch (on = muted; off shows red), then "Output" and the
-// hardware outputs as list rows, the active one selected; a click switches to it.
+// Body of the volume card (cards.md → Volume): slider with the value, "Mute"
+// row with a toggle (on = muted), then "Output" and the
+// hardware outputs as list rows, the active one marked "active"; a click switches to it.
 Column {
     id: root
 
@@ -21,7 +21,6 @@ Column {
 
     Slider {
         width: parent.width
-        compact: true
         icon: Audio.muted ? "volume-x" : "volume-2"
         showValue: true
         value: Audio.volume
@@ -42,11 +41,10 @@ Column {
             font.weight: Theme.fontWeight
         }
 
-        Switch {
+        Toggle {
             id: mute
 
             anchors.right: parent.right
-            compact: true
             checked: Audio.muted
             enabled: Audio.ready
             onToggled: Audio.toggleMute()

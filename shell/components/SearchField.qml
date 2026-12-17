@@ -3,8 +3,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.theme
 
-// The launcher's search input (components-extended.md → Search field): a full pill
-// at bar scale, the one exception to the inner radius rule. Focused as soon as it
+// The search input (v2 spec §6 → Search field; #95): a full pill `searchHeight`
+// high, fill `fillHover`, a 1 px `glassBorder` hairline; the glyph `iconSearch` in
+// `iconMuted`, input `fontInput`, placeholder `textTertiary`. Focused as soon as it
 // is shown; ↑/↓, Enter and Esc go to the owner (the result list).
 Rectangle {
     id: root
@@ -15,8 +16,8 @@ Rectangle {
     property string icon: "search"
     // Hide the typed text (dots), for passwords (#70).
     property bool password: false
-    // Inside a card body (the Wi-Fi password field): `radiusCard`, by the inner radius
-    // rule. Only the launcher's field, in the title slot, is the full pill (§1.1).
+    // Inside a card body (the Wi-Fi password field): `radiusRow`, like the rows
+    // around it. Only the launcher's field is the full pill (design doc §1.1).
     property bool inCard: false
 
     // ↑ = -1, ↓ = +1.
@@ -31,10 +32,10 @@ Rectangle {
     implicitWidth: Theme.launcherWidth - 2 * Theme.cardPadding
     implicitHeight: Theme.searchHeight
 
-    radius: root.inCard ? Theme.radiusCard : Theme.radiusPill(height)
-    color: "transparent" // no fill: the outline only
-    border.width: Theme.stroke
-    border.color: Theme.outline
+    radius: root.inCard ? Theme.radiusRow : Theme.radiusPill(height)
+    color: Theme.fillHover
+    border.width: Theme.strokeDivider
+    border.color: Theme.glassBorder
 
     onVisibleChanged: {
         if (visible)
@@ -48,10 +49,11 @@ Rectangle {
     Icon {
         id: glyph
 
-        x: Theme.stroke + Theme.searchPadding
+        x: Theme.searchPadding
         anchors.verticalCenter: parent.verticalCenter
         name: root.icon
-        size: Theme.iconCard
+        size: Theme.iconSearch
+        color: Theme.iconMuted
     }
 
     TextInput {
@@ -60,15 +62,15 @@ Rectangle {
         anchors.left: glyph.right
         anchors.leftMargin: Theme.searchGap
         anchors.right: parent.right
-        anchors.rightMargin: Theme.stroke + Theme.searchPadding
+        anchors.rightMargin: Theme.searchPadding
         anchors.verticalCenter: parent.verticalCenter
         clip: true
         echoMode: root.password ? TextInput.Password : TextInput.Normal
-        color: Theme.text
-        selectionColor: Theme.outline
-        selectedTextColor: Theme.text
+        color: Theme.textPrimary
+        selectionColor: Theme.fillSelected
+        selectedTextColor: Theme.textPrimary
         font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontSearch
+        font.pixelSize: Theme.fontInput
         font.weight: Theme.fontWeight
 
         Keys.onUpPressed: root.navigate(-1)
@@ -83,7 +85,7 @@ Rectangle {
         cursorDelegate: Rectangle {
             width: Theme.caretWidth
             height: Theme.caretHeight
-            color: Theme.text
+            color: Theme.textPrimary
             visible: input.activeFocus && blink.on
         }
 
@@ -91,7 +93,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
             text: root.placeholder
-            color: Theme.textMuted
+            color: Theme.textTertiary
             font: input.font
         }
     }

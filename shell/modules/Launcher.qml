@@ -105,6 +105,8 @@ Scope {
 
                             width: parent.width
                             inCard: true
+                            // The search field keeps the keyboard; the cursor still shows.
+                            cursorVisible: true
                             model: surface.results.map(a => ({ icon: a.glyph, label: a.name, status: a.category }))
                             onActivated: i => surface.launch(i)
                         }

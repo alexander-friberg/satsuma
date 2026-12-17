@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.components
+import qs.config
 import qs.services
 import qs.theme
 
@@ -14,7 +15,8 @@ import qs.theme
 // moves above this layer while active.
 //
 // Closes on Esc (this layer has the keyboard) or a click on empty space the bar
-// doesn't cover (the strip under the dots). Fades in with easeEnter and out with
+// doesn't cover (the strip under the dots). Keys 1–5 launch the arc's apps left →
+// right, like a click on them (#117). Fades in with easeEnter and out with
 // easeExit, durNormal (≤ durMax).
 //
 // Quickshell's type info marks PanelWindow uncreatable (it's created through a
@@ -59,6 +61,18 @@ Scope {
                     focus: true
                     // A card closes first (it normally has the keyboard itself).
                     Keys.onEscapePressed: ShellState.card !== "" ? ShellState.closeCard() : ShellState.close()
+                    // 1–5 (number row or keypad): the arc app at that place, then close,
+                    // as a click does (#117). Not while a card is open; an empty slot
+                    // does nothing.
+                    Keys.onPressed: event => {
+                        const i = event.key - Qt.Key_1;
+                        if (ShellState.card !== "" || i < 0 || i >= Config.launcherApps.length)
+                            return;
+                        event.accepted = true;
+                        const app = Config.launcherApps[i].app;
+                        if (app !== "" && Apps.launch(app))
+                            ShellState.close();
+                    }
 
                     state: ShellState.active ? "active" : ""
                     states: State {

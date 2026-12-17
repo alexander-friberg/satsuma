@@ -15,7 +15,8 @@ import qs.theme
 // centre first, then outward in pairs `stagger` apart, `durFast` each, easeEnter:
 // 80 + 2 × 30 + 150 = 290 ms ≤ durMax. Close: all together, `durClose`, easeExit.
 // Hover: a `arcIconHit` circle in `fillPressed` and a name tag `nameTagGap` above
-// it. Click: launch the app and close the overlay.
+// it. Click: launch the app and close the overlay. Keys 1–5 do the same (Overlay,
+// #117).
 Item {
     id: root
 

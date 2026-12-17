@@ -71,7 +71,7 @@ Top center: workspace dots (see bar-inactive.md, identical in both states).
 | Volume icon | Toggle mute (icon shows muted state) | Adjust ±5% | Open Volume card |
 | Brightness icon | Toggle night mode (icon swaps `sun` → `moon`) | Adjust ±5% | Open Brightness card |
 | Power | Open Power card (lock, log out, suspend, reboot, shut down; each acts immediately, no confirmation) | – | – |
-| Arc icon | Launch app, close overlay | – | – |
+| Arc icon | Launch app, close overlay. Keys **1–5** do the same for the icons left → right (Alex, #117) | – | – |
 | Empty area / `Esc` | Close overlay | – | – |
 
 Cards open above the element that opened them, using `Card.qml`. All cards:

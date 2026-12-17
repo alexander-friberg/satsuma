@@ -55,10 +55,11 @@ One component per file, file name = type name (PascalCase).
 
 ## 4. Shell surfaces
 
-- Every top-level surface (bar, overlay, cards, launcher) is a layer-shell window
-  with a fixed namespace: `satsuma-bar`, `satsuma-overlay`, `satsuma-card`,
-  `satsuma-launcher`. Hyprland layer rules target these names (blur etc.), so never
-  rename one without updating `hypr/` and the design doc.
+- Every top-level surface (bar, overlay, cards, launcher, popups) is a layer-shell
+  window with a fixed namespace: `satsuma-bar`, `satsuma-overlay`, `satsuma-card`,
+  `satsuma-launcher`, `satsuma-popup` (notification popups, #119). Hyprland layer
+  rules target these names (blur etc.), so never rename one without updating `hypr/`
+  and the design doc.
 - Per-monitor surfaces: full shell on the primary monitor, dots + compact status on
   others (design doc §3.6).
 - Workspace and monitor data come from Quickshell's Hyprland module, not from

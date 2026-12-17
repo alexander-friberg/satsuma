@@ -25,6 +25,11 @@ Singleton {
 
     // Most notifications kept in the notification center; older ones are dropped.
     property int notificationLimit: 50
+    // Popups (#119): how long one stays (ms; hover pauses it, critical ones stay until
+    // dismissed), and how many stack at once (newest on top; older ones only drop off
+    // the stack, they stay in the center).
+    property int notificationPopupTimeout: 5000
+    property int notificationPopupMax: 3
 
     // Power card actions (cards.md → Power), each a command run detached, at once,
     // with no confirmation. Lock: Satsuma's own lock screen (#76).

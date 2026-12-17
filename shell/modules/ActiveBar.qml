@@ -19,11 +19,16 @@ Item {
     required property Item screenSpace
 
     // Where a card for `kind` opens (top centre of its opener, in this item), for
-    // cards asked for by key (#32): power on the power pill, the rest on their
-    // quick-settings segment.
+    // cards asked for by key (#32) or by a notification popup (#119): power,
+    // notifications and battery on their pills, the rest on their quick-settings
+    // segment.
     function anchorOf(kind: string): point {
         if (kind === "power")
             return power.mapToItem(root, power.width / 2, 0);
+        if (kind === "notifications")
+            return mail.mapToItem(root, mail.width / 2, 0);
+        if (kind === "battery")
+            return battery.mapToItem(root, battery.width / 2, 0);
         return quick.mapToItem(root, quick.centreOf(kind), 0);
     }
 

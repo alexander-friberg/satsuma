@@ -45,7 +45,7 @@ Same rule as QML: a value not in `tokens.md` gets added there first, with Alex's
 ## 3. Shell layers
 
 Shell surfaces have fixed namespaces: `satsuma-bar`, `satsuma-overlay`,
-`satsuma-card`, `satsuma-launcher`. Layer rules (`hl.layer_rule`) target these, e.g.
+`satsuma-card`, `satsuma-launcher`, `satsuma-popup`. Layer rules (`hl.layer_rule`) target these, e.g.
 blur on `satsuma-overlay`. Check the current layer-rule effect names in the wiki;
 `hyprctl layers` shows the live namespaces.
 

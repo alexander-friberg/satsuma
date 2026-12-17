@@ -8,6 +8,9 @@ import qs.theme
 // 2 lines, then ellipsis), and a dismiss x revealed on hover. Tiles are
 // `notificationTileGap` apart; the last has no gap below.
 //
+// `glass` (the popups, #119): the tile is a surface of its own, `glassFill` with a
+// `glassBorder` hairline and `radiusCard`, like a card without its title.
+//
 // Motion: enter() grows the item in (the items below shift down) while the content
 // slides from notificationSlide above and fades in; dismiss() collapses it, then
 // emits dismissed() so the owner removes it.
@@ -22,6 +25,8 @@ Item {
     property bool last: false
     // In the card the x is reached by hover; on the sheet it's always shown.
     property bool dismissOnHover: true
+    // A free-standing glass tile (popups) instead of a plate inside a card.
+    property bool glass: false
 
     readonly property bool hovered: hover.hovered
     // 0 = collapsed, 1 = shown.
@@ -30,6 +35,8 @@ Item {
     property real reach: dismissOnHover ? 0 : 1
 
     signal clicked
+    // The x was clicked (before the collapse); `dismissed` follows when it's done.
+    signal closeClicked
     signal dismissed
 
     function enter(): void {
@@ -115,8 +122,10 @@ Item {
         height: content.height + 2 * Theme.tilePaddingV
         y: -Theme.notificationSlide * (1 - root.reveal)
         opacity: Math.max(0, Math.min(1, root.reveal))
-        radius: Theme.radiusTile
-        color: Theme.fillTile
+        radius: root.glass ? Theme.radiusCard : Theme.radiusTile
+        color: root.glass ? Theme.glassFill : Theme.fillTile
+        border.width: root.glass ? Theme.strokeDivider : 0
+        border.color: Theme.glassBorder
     }
 
     Item {
@@ -168,7 +177,10 @@ Item {
             glyph: "x"
             opacity: Math.max(0, Math.min(1, root.reach))
             visible: root.reach > 0
-            onClicked: root.dismiss()
+            onClicked: {
+                root.closeClicked();
+                root.dismiss();
+            }
         }
 
         Text {

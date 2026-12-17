@@ -8,6 +8,16 @@ Newest entry first.
 
 ---
 
+## 2026-12-17 — Alex confirms
+
+**What happened:** Alex confirmed every agent decision of this issue in chat ("I confirm
+all"), after the merge, and asked for an issue for password entry: #70 (needs-alex,
+Q1/Q2 on the field's look and the wrong-password case).
+
+**Why / decision:** The decisions below stand as made.
+
+**Follow-up:** #70
+
 ## 2026-12-17 — visual check
 
 Compared: live screenshots (not committed: they show neighbours' network names) vs
@@ -32,8 +42,7 @@ shows an empty state ("Wi-Fi is off") rather than hiding the list; the lock is s
 only on secured networks that aren't saved (as in the mockup); a network that needs a
 password can't be joined from the card yet.
 
-**Follow-up:** password entry for new secured networks: not in any issue yet; raise
-with Alex.
+**Follow-up:** password entry for new secured networks: #70.
 
 <!-- visual-check entries use:
 ## YYYY-MM-DD — visual check

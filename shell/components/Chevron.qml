@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Shapes
 import qs.theme
 
-// Pull up / pull down (components.md): two 5 px strokes with round caps.
+// Pull up / pull down (components.md): two `stroke` strokes with round caps.
 // Up = open / expand, down = close / collapse. Flips by rotating, not by swapping.
 Item {
     id: root

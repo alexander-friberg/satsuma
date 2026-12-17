@@ -14,11 +14,11 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
 
 "Button with text" on the sheet.
 
-- Outline `outline`, `stroke` 5, fill transparent (shows whatever is behind it).
+- Outline `outline`, `stroke` 3, fill transparent (shows whatever is behind it).
 - Radius `radiusPill` (height / 2). It is always fully round, whatever the size.
-- Sizes: bar `pillHeight` 76 × `pillWideWidth` 263 or `pillNarrowWidth` 147;
+- Sizes: bar `pillHeight` 56 × `pillWideWidth` 192 or `pillNarrowWidth` 104 (minimal, #87);
   in cards `pillCompactHeight` 38 × `pillCompactWidth` 132.
-- Content: text (`fontLabel`, `text`), one icon (`iconBar` in the bar, `iconRow` in
+- Content: text (`fontLabel`, `text`), one icon (`iconPill` in the bar, `iconRow` in
   compact pills), or a row of icons
   (the quick-settings group is one Pill holding four icons).
 - States:
@@ -30,9 +30,9 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
 
 "On / Off switches, can be white if just general switch".
 
-- A circular pill: outer ring `outline`, `stroke` 5, diameter `switchSize` 76
+- A circular pill: outer ring `outline`, `stroke` 3, diameter `switchSize` 76
   (bar) or `switchCompactSize` 44 (cards).
-- Inside: a gap (`switchGap` 8 at bar size, `switchCompactGap` 5 compact), then a
+- Inside: a gap (`switchGap` 10 at bar size, `switchCompactGap` 7 compact), then a
   filled disc. Disc diameter = size − 2 × (`stroke` + gap): 50 at bar size, with a
   light ring `switchRing` 5 (fill 40); 24 at compact size, **no light ring** (as in
   the mockup's example card):
@@ -45,21 +45,21 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
 
 ## Chevron (pull up / pull down) — `Chevron.qml`
 
-- Two strokes, `outline`, `stroke` 5, rounded caps. About 70 × 38 on the sheet,
+- Two strokes, `outline`, `stroke` 3, rounded caps. About 70 × 38 on the sheet,
   about 34 × 16 in the inactive bar.
 - Up = "open / expand", down = "close / collapse". Flip with a 180° rotation,
   `durNormal`, `easeEnter`, rather than swapping glyphs.
 
 ## Hamburger menu — `IconButton.qml` (glyph `menu`)
 
-- Three bars, `outline`, `stroke` 5, rounded caps, about 62 × 52 on the sheet.
-  Built from Lucide `menu` at `iconCard`, rendered at a 5 px stroke (see `iconStroke`).
+- Three bars, `outline`, `stroke` 3, rounded caps, about 62 × 52 on the sheet.
+  Built from Lucide `menu` at `iconCard`, rendered at `stroke` 3 (see `iconStroke`).
 - Used **only inside shell cards** to open card-level options.
 
 ## Expand / minimize / exit — `IconButton.qml` (glyphs `square`, `minus`, `x`)
 
-- `outline`, `stroke` 5, about 60 × 60 each on the sheet. Built from Lucide `square`,
-  `minus`, `x` at `iconCard`, rendered at a 5 px stroke (see `iconStroke`).
+- `outline`, `stroke` 3, about 60 × 60 each on the sheet. Built from Lucide `square`,
+  `minus`, `x` at `iconCard`, rendered at `stroke` 3 (see `iconStroke`).
 - Used **only in shell cards** (top-right of a card's title row), never on app
   windows. Expand = grow card (a request; the card's module decides, see Card),
   minimize = collapse to its title row, exit = close.
@@ -69,7 +69,7 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
 
 "Example widget" on the sheet.
 
-- Outline `outline`, `stroke` 5, radius `radiusCard` 20, fill `surface`.
+- Outline `outline`, `stroke` 3, radius `radiusCard` 20, fill `surface`.
 - Reference size `cardWidth` 404 × 468; height follows content.
 - Layout from top:
   1. Title: `fontTitle` 32, `text`, padding `cardPadding` 32. Toggle cards put their
@@ -78,7 +78,7 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
   2. Divider: `strokeDivider` 1, `divider` color, inset by `cardPadding`
   3. Body: compact Pills, compact Switches, lists, sliders, spaced on the 8px grid
 - Title row height follows its content, at least `switchCompactSize` 44 (the
-  launcher's 76 search field makes it taller). Divider gap `cardDividerGap` 16 above
+  launcher's `searchHeight` 76 search field makes it taller). Divider gap `cardDividerGap` 16 above
   and below; spacing between body items belongs to each card's body. List rows draw
   past `cardPadding` to 20 from the outer edge.
 - Optional title-row controls on the right: hamburger, then window controls
@@ -105,7 +105,7 @@ in and out (#20).
 ## Pressed ring — `PressedRing.qml`
 
 Marks the bar icon whose card is open (context-volume-card.md): a circle
-`pressedRing` 52 across, stroke `pressedRingStroke` 3 in `outlineInBar`, centred on
+`pressedRing` 40 across (#87), stroke `pressedRingStroke` 3 in `outlineInBar`, centred on
 the icon, no fill. Shown while that card is open, hidden otherwise (#23).
 
 ## More components

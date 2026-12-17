@@ -2,7 +2,7 @@ import QtQuick
 import qs.theme
 
 // Glyph button for shell cards only (components.md): hamburger `menu` and the
-// window controls `square`, `minus`, `x`. Drawn in `outline` at a 5 px stroke.
+// window controls `square`, `minus`, `x`. Drawn in `outline` at `stroke`.
 Item {
     id: root
 

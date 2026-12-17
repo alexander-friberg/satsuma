@@ -77,7 +77,7 @@ In numbers:
 ### 1.4 Typography and icons
 
 - One font family: **JetBrains Mono Nerd Font**, regular weight (the badge digits are
-  the only bold text). Sizes: clock 64 / 36, card titles 32, search 22, labels 18,
+  the only bold text). Sizes: clock 48 / 36 (lock screen 64; #87), card titles 32, search 22, labels 18,
   secondary 15, small 14.
 - Secondary text (timestamps, statuses, notification bodies, hints) uses `textMuted`.
 - Icons: **Lucide** SVGs bundled in the repo, stroke 2 (Lucide units), colored `text`.
@@ -469,7 +469,8 @@ Not decided yet. Agents must ask before relying on any of these.
    **Checked (#32), proposal: keep every size.** Card titles (32) match cards.png
    (drawn in mono). The large clock (64) has the mockup's digit height (≈ 44 vs 42 px)
    but is ≈ 15 % wider, because bar-active.png draws it in a proportional face.
-   Alex to confirm.
+   Alex to confirm. Since #87 the active clock is 48 (minimal bar) and 64 is the
+   lock screen's clock (`fontClockLock`).
 7. **Layer rule 4.3.3** (one-way layers) is proposed, not yet confirmed.
 8. ~~**Exact `gaps_out`**~~ **Decided (#9):** `gapsOut` 16 on all sides; the bar's
    surfaces reserve their space with an exclusive zone (Alex, after trying 88 / 24).

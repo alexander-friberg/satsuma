@@ -5,6 +5,10 @@
 The shell's open state. The user has pulled the bar up: the desktop behind is
 blurred and dimmed, and the full bar with the arc launcher is shown.
 
+**Minimal (Alex, #87):** the active bar is smaller and lighter than the mockup: pills
+56 high, icons 28 in pills and 40 on the arc, the clock 48, and one line weight,
+`stroke` 3, everywhere. Sizes below are the current tokens, not the mockup's.
+
 **One bar (Alex, #86):** the active state is not a second bar on top of the inactive
 one. The bar's own elements change in place: the compact clock grows into the large
 clock, the battery moves to the row's left end, the arc rises from its peek and the
@@ -32,11 +36,11 @@ centered on the same line.
 | Element | Position | Size | Content |
 |---|---|---|---|
 | Battery | x = `marginX` 56 | `batterySmall` 68 × 28 | The inactive state's battery: `batterySegments` 6 in a `text` outline plus the nub, as in bar-inactive.png (Alex, #84; replaces the mockup's large four-segment battery). Hidden when the machine has no battery. Click opens the Battery card. |
-| Mail (notification center) | about 72 right of battery | Pill `pillNarrowWidth` 147 × 76 | Lucide `mail`, `iconBar`. Unread-count badge (see components). |
-| Arc launcher | centered at x = 960 | chord `arcWidth` 600, rise `arcHeight` 80, `stroke` 5, `outlineInBar` | 5 icons above the arc, see below. |
-| Clock | centered under the arc apex | `fontClockLarge` 64 | `HH:mm`, 24-hour. |
-| Quick settings | right group | Pill 263 × 76 | `bluetooth`, `wifi`, `volume-2`, `sun` at `iconBar`, evenly spaced. |
-| Power | x = 1920 − `marginX` − 147 | Pill 147 × 76 | Lucide `power`. |
+| Mail (notification center) | `gapBatteryMail` 72 right of battery | Pill `pillNarrowWidth` 104 × `pillHeight` 56 | Lucide `mail`, `iconPill`. Unread-count badge (see components). |
+| Arc launcher | centered at x = 960 | chord `arcWidth` 600, rise `arcHeight` 80, `stroke` 3, `outlineInBar` | 5 icons above the arc, see below. |
+| Clock | centered under the arc apex | `fontClockLarge` 48 | `HH:mm`, 24-hour. |
+| Quick settings | right group, `gapPills` 40 left of power | Pill 192 × 56 | `bluetooth`, `wifi`, `volume-2`, `sun` at `iconPill`, evenly spaced. |
+| Power | x = 1920 − `marginX` − 104 | Pill 104 × 56 | Lucide `power`. |
 
 Top center: workspace dots (see bar-inactive.md, identical in both states).
 
@@ -45,7 +49,7 @@ Top center: workspace dots (see bar-inactive.md, identical in both states).
 - Five slots placed along a curve parallel to the arc, about 40 px above it, at equal
   angle steps. The center slot is highest, the outer two sit near the chord ends.
 - Slots, left → right: browser (`globe`), terminal (`terminal`), files (`folder`),
-  music (`music`), settings (`settings`). Icons at `iconLauncher` 52, color `text`.
+  music (`music`), settings (`settings`). Icons at `iconLauncher` 40, color `text`.
 - The apps are set in a config list (`shell/config/launcher.json` or similar). Changing
   an app does not touch the component.
 - Hover: icon lifts 8 px along the arc's normal and scales to 1.1, `durFast`,

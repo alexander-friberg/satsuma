@@ -85,7 +85,7 @@ Pill {
     onScrolled: delta => root.wheelBy(root.kindAt(root.pointerX), delta)
 
     Row {
-        spacing: root.width / root.kinds.length - Theme.iconBar
+        spacing: root.width / root.kinds.length - Theme.iconPill
 
         Repeater {
             model: root.kinds
@@ -95,8 +95,8 @@ Pill {
 
                 required property string modelData
 
-                width: Theme.iconBar
-                height: Theme.iconBar
+                width: Theme.iconPill
+                height: Theme.iconPill
 
                 PressedRing {
                     anchors.centerIn: parent
@@ -106,7 +106,7 @@ Pill {
                 Icon {
                     anchors.fill: parent
                     name: root.glyph(slot.modelData, root.isOn(slot.modelData))
-                    size: Theme.iconBar
+                    size: Theme.iconPill
                 }
             }
         }

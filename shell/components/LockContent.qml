@@ -65,7 +65,7 @@ Item {
         text: Qt.formatTime(clock.date, "hh:mm")
         color: Theme.text
         font.family: Theme.fontFamily
-        font.pixelSize: Theme.fontClockLarge
+        font.pixelSize: Theme.fontClockLock
         font.weight: Theme.fontWeight
     }
 

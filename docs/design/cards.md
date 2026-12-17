@@ -2,8 +2,8 @@
 
 ![cards](cards.png)
 
-All cards use `Card.qml` ([components.md](components.md)): `surface` fill, `outline`
-5 px, `radiusCard` 20, width `cardWidth` 404, title (`fontTitle` 32), 1 px white
+All cards use `Card.qml` ([components.md](components.md)): `surface` fill, `outline`,
+`stroke` 3 (#87), `radiusCard` 20, width `cardWidth` 404, title (`fontTitle` 32), 1 px white
 divider, body. Elements inside follow the **inner radius rule**
 ([components-extended.md](components-extended.md)). Values: [tokens.md](tokens.md).
 

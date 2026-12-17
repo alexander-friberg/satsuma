@@ -51,7 +51,7 @@ Baseline about 30 px above the screen bottom, items spaced 24 apart.
 ## Pull-up hint (bottom center)
 
 - **Arc peek**: the top of the launcher arc showing above the screen edge, visible
-  width `arcPeekWidth` 416, `stroke` 5, `outlineInBar`. It is the same arc as in
+  width `arcPeekWidth` 416, `stroke` 3, `outlineInBar`. It is the same arc as in
   the active state, lowered.
 - **Chevron**: `Chevron.qml` pointing up, about 34 × 16, centered about 12 px above
   the arc apex.

@@ -96,7 +96,7 @@ Rectangle {
             anchors.centerIn: parent
             visible: root.text === "" && root.icon !== ""
             name: root.icon
-            size: root.compact ? Theme.iconRow : Theme.iconBar
+            size: root.compact ? Theme.iconRow : Theme.iconPill
         }
 
         Item {

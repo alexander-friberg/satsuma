@@ -110,6 +110,10 @@ Singleton {
     readonly property int cardOffset: 24
     readonly property int cardRowsVisible: 6
     readonly property int cardItemGap: 20
+    readonly property int cardLineGap: 8
+    readonly property int batteryCardWidth: 112
+    readonly property int batteryCardHeight: 52
+    readonly property int batteryCardGap: 24
     readonly property int cardSectionGap: 24
     readonly property int cardLabelGap: 12
     readonly property int cardWidth: 404

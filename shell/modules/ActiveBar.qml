@@ -8,9 +8,8 @@ import qs.theme
 // Active state, bottom row (bar-active.md → Layout): left the large battery and the
 // mail pill, right the quick-settings pill and the power pill, all centred on one
 // line `marginBottom` above the screen bottom. The clock and arc in the middle belong
-// to the overlay (they move between states). Clicks are wired by later issues
-// (#30 battery); quick settings is its own module (#22). Mail opens the
-// notification card and carries the unread badge (#24).
+// to the overlay (they move between states). Quick settings is its own module (#22).
+// Clicks open cards: battery (#30), mail with the unread badge (#24), power (#29).
 Item {
     id: root
 
@@ -22,8 +21,11 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         spacing: Theme.gapBatteryMail
 
-        // Keeps the mail pill in place when there is no battery.
+        // Keeps the mail pill in place when there is no battery. Click: the battery
+        // card above it (again: closes it); not clickable without a battery.
         Item {
+            id: battery
+
             width: Theme.batteryLargeWidth
             height: Theme.batteryLargeHeight
             anchors.verticalCenter: parent.verticalCenter
@@ -34,6 +36,21 @@ Item {
                 segments: Theme.batteryLargeSegments
                 level: Battery.level
                 low: Battery.low
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                enabled: Battery.present
+                cursorShape: Qt.PointingHandCursor
+                onClicked: {
+                    if (ShellState.card === "battery") {
+                        ShellState.closeCard();
+                        return;
+                    }
+                    // Window coordinates are screen coordinates (full-screen overlay).
+                    const p = battery.mapToItem(null, battery.width / 2, 0);
+                    ShellState.openCard("battery", p.x, p.y);
+                }
             }
         }
 

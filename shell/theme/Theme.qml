@@ -21,14 +21,14 @@ Singleton {
     // Surfaces
     readonly property color surface: "#2d2d2d"
     readonly property color scrim: "#0f0f12"
-    readonly property int scrimHeight: 240
-    readonly property color wallpaperDim: "#66000000" // design doc §6 Q5: tune by eye
+    readonly property int scrimHeight: 280
+    readonly property color scrimBar: "#8c000000" // v2 backdrop scrim: black .55 (#98)
+    readonly property color wallpaperDim: "#61000000" // black .38 (v2, #98)
 
     // Content
     readonly property color text: "#ffffff"
     readonly property color textMuted: "#a6a6a6"
     readonly property color switchOff: "#986363"
-    readonly property color switchNeutral: "#d9d9d9"
     readonly property color dotActive: "#ebffffff" // white .92 (v2, #97)
     readonly property color dotInactive: "#66ffffff" // white .40 (v2, #97)
     readonly property color batteryLow: root.switchOff // alias, not a new color
@@ -82,20 +82,27 @@ Singleton {
     // ── Spacing and layout ───────────────────────────────────────────────────
     readonly property int grid: 8
     readonly property int gridCard: 4 // v2: grid inside cards (#94)
-    readonly property int marginX: 56
-    readonly property int marginBottom: 40
+    readonly property int marginX: 32
     readonly property int marginTop: 20
     readonly property int gapBar: 56
     // Hyprland gaps_out (hypr/satsuma.lua); mirrored here so Theme stays one-to-one.
     readonly property int gapsOut: 16
 
     // ── Component sizes ──────────────────────────────────────────────────────
-    readonly property int pillHeight: 56
-    readonly property int pillWideWidth: 192
-    readonly property int pillNarrowWidth: 104
+    // v2 bar pills (#98)
+    readonly property int pillHeight: 36
+    readonly property int pillBatteryWidth: 80
+    readonly property int pillMailWidth: 56
+    readonly property int pillQuickWidth: 152
+    readonly property int pillPowerWidth: 44
+    readonly property int radiusBarPill: 10
+    readonly property real pillIconStroke: 1.75
+    readonly property int pillContentGap: 6
+    readonly property int quickSegmentWidth: 36
+    readonly property int quickSegmentHeight: 28
+    readonly property int quickPadding: 4
+    readonly property int radiusQuickSegment: 7
     readonly property int searchHeight: 44
-    readonly property int pillCompactHeight: 38
-    readonly property int pillCompactWidth: 132
     readonly property int sliderValueWidth: 34
     readonly property int sliderGap: 8
     readonly property int rowHeight: 32
@@ -103,11 +110,6 @@ Singleton {
     readonly property int rowGap: 10
     readonly property int rowSpacing: 2
     readonly property int rowCardInset: 8
-    readonly property int badgeSize: 24
-    readonly property int badgePadding: 8
-    readonly property int badgeRing: 3
-    readonly property int badgeOffsetTop: 8
-    readonly property int badgeOffsetRight: 4
     readonly property int searchPadding: 16
     readonly property int searchGap: 10
     readonly property int caretWidth: 2
@@ -123,8 +125,6 @@ Singleton {
     readonly property real lockClockY: 0.35
     readonly property int lockGap: 48
     readonly property int launcherHintGap: 32
-    readonly property int pressedRing: 40
-    readonly property int pressedRingStroke: 3
     readonly property int cardOffset: 12
     readonly property int cardRowsVisible: 6
     readonly property int cardItemGap: 8
@@ -194,14 +194,25 @@ Singleton {
     readonly property int dotSize: 8
     readonly property int dotPitch: 16 // dot 8 + gap 8
     readonly property int dotActiveWidth: 24
-    readonly property int arcWidth: 600
-    readonly property int arcHeight: 80
-    readonly property int arcBottom: 120
-    readonly property int gapBatteryMail: 72
-    readonly property int gapPills: 40
-    readonly property int arcIconOffset: 56
-    readonly property int arcIconStep: 12 // degrees
-    readonly property int arcIconLift: 8
+    readonly property int arcWidth: 560
+    readonly property int arcHeight: 70
+    readonly property int arcBottom: 80
+    readonly property color arcColor: "#73ffffff" // white .45 (v2, #98)
+    readonly property int gapPills: 8
+    // v2 arc icons (#98): equal x steps, each `arcIconOffset` above the arc at its x
+    readonly property int arcIconOffset: 38
+    readonly property int arcIconSpacing: 120
+    readonly property int arcIconRise: 12
+    readonly property int arcIconHit: 48
+    readonly property real launcherIconStroke: 1.5
+    readonly property int nameTagHeight: 22
+    readonly property int nameTagPadding: 8
+    readonly property int nameTagGap: 8
+    readonly property int radiusNameTag: 4
+    // Clock and date in the active bar, by their baselines above the screen bottom
+    // (measured on v2/bar-active.png: y 992.5 and 1016)
+    readonly property int clockBaselineBottom: 88
+    readonly property int dateBaselineBottom: 64
     // v2 arc peek (#97): a small arc floating above the screen edge
     readonly property real arcStroke: 2
     readonly property int arcPeekChord: 160
@@ -213,10 +224,6 @@ Singleton {
     readonly property color arcPeekHoverColor: "#ccffffff" // white .80
     readonly property int arcPeekHitWidth: 240
     readonly property int arcPeekHitHeight: 56
-    // batterySmall 68 × 28: the battery's place in the v1 active bar (#84); the v2
-    // status glyph scales up to it there until #98
-    readonly property int batterySmallWidth: 68
-    readonly property int batterySmallHeight: 28
     // v2 status battery glyph (#97; BatteryIcon.qml)
     readonly property int batteryBarWidth: 22
     readonly property int batteryBarHeight: 11
@@ -244,15 +251,13 @@ Singleton {
 
     // ── Typography ───────────────────────────────────────────────────────────
     readonly property string fontFamily: "JetBrains Mono Nerd Font"
-    readonly property int fontClockLarge: 48
+    readonly property int fontClockLarge: 44
     readonly property int fontClockLock: 64
     readonly property int fontClockSmall: 15
     readonly property int fontTitle: 32
     readonly property int fontLabel: 18
     readonly property int fontSmall: 15
     readonly property int fontTiny: 14
-    readonly property int fontBadge: 14
-    readonly property int fontBadgeWeight: Font.Bold // the only bold text
     readonly property int fontWeight: Font.Normal // Regular
     // v2 type (#94)
     readonly property int fontCaption: 11
@@ -268,9 +273,9 @@ Singleton {
     // iconSet: Lucide SVGs bundled in shell/assets/icons/.
     readonly property string iconDir: Quickshell.shellPath("assets/icons")
     readonly property int iconStroke: 2
-    readonly property int iconLauncher: 40
+    readonly property int iconLauncher: 24
     readonly property int iconBar: 44
-    readonly property int iconPill: 28
+    readonly property int iconPill: 16
     readonly property int iconRow: 14
 
     // Path of a bundled Lucide icon, e.g. icon("wifi").
@@ -291,7 +296,7 @@ Singleton {
     readonly property int durNormal: Config.reducedMotion ? 0 : 250
     readonly property int durMax: Config.reducedMotion ? 0 : 350
     readonly property int stagger: Config.reducedMotion ? 0 : 30
-    readonly property int arcIconDelay: Config.reducedMotion ? 0 : 60
+    readonly property int arcIconDelay: Config.reducedMotion ? 0 : 80
     // v2: closing the active state (#94).
     readonly property int durClose: Config.reducedMotion ? 0 : 200
     // Caret on/off step, not an animation; 0 = steady caret.
@@ -304,14 +309,12 @@ Singleton {
     readonly property int easeExit: Easing.OutCubic
 
     // ── States ───────────────────────────────────────────────────────────────
-    readonly property real scaleHover: 1.06
     readonly property real scalePress: 0.96
     readonly property real scaleHoverGlyph: 1.1
     readonly property real scaleCardOpen: 0.92
-    readonly property real scaleBadgePop: 1.15
     readonly property real opacityDisabled: 0.4
     readonly property real opacityHover: 0.5
-    readonly property int barSlide: 16
+    readonly property int barSlide: 8
     readonly property int notificationSlide: 16
 
     // ── Input ────────────────────────────────────────────────────────────────

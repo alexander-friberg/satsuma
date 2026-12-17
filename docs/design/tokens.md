@@ -32,9 +32,10 @@ retired: the window frame uses `outline` like everything else.
 | Token | Value | Notes |
 |---|---|---|
 | `surface` | `#2d2d2d` | Fill for cards, popups and the launcher card. |
-| `scrim` | `#0f0f12` | Bottom stop of the bar gradient. Gradient runs from fully transparent to `scrim`, bottom-anchored. |
-| `scrimHeight` | `240` | Height of the active-state bottom scrim gradient (covers arc and pills). Agent decision #20, Alex to confirm. |
-| `wallpaperDim` | `#66000000` | Black at 40% laid over the blurred wallpaper in the active state. Tune by eye, not by mockup (the mockup blur is baked in). |
+| `scrim` | `#0f0f12` | v1 bar gradient's bottom stop; still the lock screen's (until #101). The v2 active backdrop uses `scrimBar`. |
+| `scrimHeight` | `280` | Height of the active-state bottom gradient (v2 spec §4, #98; was 240). |
+| `scrimBar` | black `.55` | Bottom stop of the active-state gradient (transparent → `scrimBar`) (v2, #98). |
+| `wallpaperDim` | black `.38` | Laid over the blurred wallpaper in the active state: "dimmed to 62 %" (v2 spec §4, agent decision there; #98; was .40). |
 
 ### Content (color lives only *inside* components)
 
@@ -43,7 +44,6 @@ retired: the window frame uses `outline` like everything else.
 | `text` | `#ffffff` | All text and icons. |
 | `textMuted` | `#a6a6a6` | Secondary text: timestamps, notification bodies, status ("connected"), placeholders, hints. 5.7:1 on `surface`. Not an outline color. |
 | `switchOff` | `#986363` | The battery-low colour (v1 OFF fill; `batteryLow` aliases it). |
-| `switchNeutral` | `#d9d9d9` | The badge fill until #98 retires it. |
 | `dotActive` | white `.92` | Current workspace: the capsule (v2, #97; was `#d9d9d9`). |
 | `dotInactive` | white `.40` | Other occupied workspace dots (v2, #97; was `#575757`). |
 | `batteryLow` | → `switchOff` | Battery below 15%. Alias, not a new color. |
@@ -99,8 +99,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 |---|---|---|
 | `grid` | `8` | Every *new* gap, padding and offset is a multiple of 8. Component dimensions below are the measured mockup values and are kept as-is. |
 | `gridCard` | `4` | v2: the grid inside cards (v2/README.md §1). #94. |
-| `marginX` | `56` | Left/right distance from screen edge to the outermost bar element. |
-| `marginBottom` | `40` | Screen bottom to the bottom of the bar pills. |
+| `marginX` | `32` | Screen edge → the outermost active pills; cards clamp to it too (v2, #98; was 56). |
 | `marginTop` | `20` | Screen top to the top of the workspace dots (v2, #97; was 24). |
 | `gapBar` | `56` | Default horizontal gap between bar groups. |
 | `gapsOut` | `16` | Hyprland `general.gaps_out`, all sides. The bar's surfaces reserve their own strip (layer-shell exclusive zone), so windows clear the dots and status only while the bar runs. Alex, #9 (88 / 24 took a quarter of the height at scale 1.6). |
@@ -109,12 +108,15 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 
 | Token | Value | Notes |
 |---|---|---|
-| `pillHeight` | `56` | Bar pills (mail, quick settings, power). Minimal active bar, agent decision #87 (was 76 from the mockup). |
-| `pillWideWidth` | `192` | Quick-settings pill; "button with text". #87 (was 263). |
-| `pillNarrowWidth` | `104` | Mail, power. #87 (was 147). |
+| `pillHeight` | `36` | v2 bar pills; their row is the status row (top y 1016, bottom `statusBottom` 28 above the edge) (#98; was 56). |
+| `pillBatteryWidth` / `pillMailWidth` / `pillQuickWidth` / `pillPowerWidth` | `80` / `56` / `152` / `44` | The four v2 pills (#98). |
+| `radiusBarPill` | `10` | v2 bar pills. |
+| `pillIconStroke` | `1.75` | Icons in the bar pills (`iconPill` 16). |
+| `pillContentGap` | `6` | Icon → text in a pill (battery glyph → %, mail → count; measured 6–8). |
+| `quickSegmentWidth` × `quickSegmentHeight` | `36 × 28` | Quick-settings segments, side by side. |
+| `quickPadding` | `4` | Quick-settings pill edge → segments (v2 spec: agent decision). |
+| `radiusQuickSegment` | `7` | A lit segment's `fillPressed` plate (hovered, pressed, or its card open; replaces the v1 pressed ring). |
 | `searchHeight` | `44` | Search field: the launcher's and the Wi-Fi password field (v2, #95; was 76). |
-| `pillCompactHeight` | `38` | Buttons inside cards. |
-| `pillCompactWidth` | `132` | Buttons inside cards. |
 | `sliderValueWidth` | `34` | Value column (`NN%`) right of a capsule slider (v2, #95; was 48). |
 | `sliderGap` | `8` | Capsule slider track → value column (v2, #95; was 16). |
 | `rowHeight` | `32` | List rows: networks, devices, outputs, power actions (v2, #95; was 64). The launcher's rows become 40 in #99 (32 until then). |
@@ -122,11 +124,6 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `rowGap` | `10` | Icon → label → status → trailing element → check in a row; notification chip → text (v2, #95; was 16). |
 | `rowSpacing` | `2` | Between rows in a list (v2, #95; was 4). |
 | `rowCardInset` | `8` | Card's outer edge → a row's outer edge: rows draw 8 past `cardPadding`, so their text lines up with the title (v2, #95; was 20). |
-| `badgeSize` | `24` | Unread badge height / min-width. #87 (was 32, with the smaller pills). |
-| `badgePadding` | `8` | Badge digits ↔ edge, horizontally (components-extended.md). |
-| `badgeRing` | `3` | (#87, was 5, with `stroke`) Ring in the colour behind the badge that cuts it out of its host's outline. |
-| `badgeOffsetTop` | `8` | Badge top above its host pill's top (#87, was 10 measured). |
-| `badgeOffsetRight` | `4` | Badge right edge past its host pill's right edge (#87, was 6 measured). |
 | `searchPadding` | `16` | Search field: edge → icon, and input → edge (v2, #95; was 28). |
 | `searchGap` | `10` | Search icon → input text (v2, #95; was 16). |
 | `caretWidth` | `2` | Search field caret (v2, #95; was 3). |
@@ -142,8 +139,6 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `lockGap` | `48` | Lock screen: clock → password field. Agent decision #76. |
 | `launcherTop` | `0.24` | Launcher card top, as a fraction of the screen height (context-launcher.md: 260 at 1080p). #31. |
 | `launcherHintGap` | `32` | Between the launcher footer's key hints (measured ≈ 33). Agent decision #31. |
-| `pressedRing` | `40` | Ring around the icon whose card is open (context-volume-card.md), in `outlineInBar`. #23; #87 (was 52, fits the 56 pill). |
-| `pressedRingStroke` | `3` | Its stroke (context-volume-card.md). #23. |
 | `cardOffset` | `12` | Gap between a card's bottom and the bar pills it opened from (v2 spec §7, #96; was 24). |
 | `cardWidth` | `320` | Card width (v2, #95; was 404). Cards may grow; radius and border don't change. |
 | `cardPadding` | `16` | Inner padding (v2, #95; was 32). List rows draw past it to `rowCardInset` from the card's edge. |
@@ -157,14 +152,18 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `dotSize` | `8` | Workspace dot diameter, and the capsule's height (v2, #97; was 38). |
 | `dotPitch` | `16` | Dot to dot: 8 + gap 8 (v2, #97; was 94). |
 | `dotActiveWidth` | `24` | The current workspace's capsule; its width animates (durNormal). |
-| `arcWidth` | `600` | Active arc chord, centered on screen. |
-| `arcHeight` | `80` | Rise from chord ends to apex. |
-| `arcBottom` | `120` | Active state: screen bottom → the arc's chord ends (stroke centre). Measured ≈ 118, grid. Agent decision #20. |
-| `gapBatteryMail` | `72` | Active bar: battery's right edge → mail pill (bar-active.md "about 72"). Agent decision #20. |
-| `gapPills` | `40` | Active bar: quick-settings pill → power pill. Agent decision #20; more air #87 (was 32). |
-| `arcIconOffset` | `56` | Arc stroke centre → launcher icon centre, along the arc's normal (bar-active.md "about 40 px above"; measured 42–66, grid). Alex confirmed, #21. |
-| `arcIconStep` | `12` (degrees) | Angle between neighbouring launcher slots; the outer two sit at ±24° (measured). Alex confirmed, #21. |
-| `arcIconLift` | `8` | Launcher icon hover lift along the arc's normal (bar-active.md). #21. |
+| `arcWidth` | `560` | Active arc chord, centred (x 680–1240) (v2, #98; was 600). |
+| `arcHeight` | `70` | Active arc rise (v2, #98; was 80). |
+| `arcBottom` | `80` | Active state: screen bottom → the arc's chord ends (stroke centre), y 1000 (v2, #98; was 120). |
+| `arcColor` | white `.45` | The active arc (v2, #98; was `outlineInBar`). |
+| `gapPills` | `8` | Between neighbouring active pills (v2, #98; was 40). |
+| `arcIconOffset` | `38` | Launcher icon centre above the arc, measured vertically at the icon's x (v2, #98; was 56 along the normal). |
+| `arcIconSpacing` | `120` | Launcher icons' centres in x (equal steps: 720…1200) (v2, #98; replaces the v1 angle step). |
+| `arcIconRise` | `12` | Launcher icons rise this far along the arc as they fade in. |
+| `arcIconHit` | `48` | Launcher icon hit area and hover circle (`fillPressed`). |
+| `launcherIconStroke` | `1.5` | Launcher icons' stroke (`iconLauncher` 24). |
+| `nameTagHeight` / `nameTagPadding` / `nameTagGap` / `radiusNameTag` | `22` / `8` / `8` / `4` | The hovered app's name tag: `glassFill` chip with a `glassBorder` hairline, `fontCaption` text, `nameTagGap` above the hover circle. |
+| `clockBaselineBottom` / `dateBaselineBottom` | `88` / `64` | Active clock and date baselines above the screen bottom (measured y 992.5 and 1016 on v2/bar-active.png; the spec's "top at y 950" is the text box). |
 | `arcStroke` | `2` | The arc's stroke, peek and active (v2, #97; was `stroke`). |
 | `arcPeekChord` / `arcPeekRise` | `160` / `12` | Inactive arc peek (v2 spec §3). |
 | `arcPeekBaseline` | `16` | Screen bottom → the peek's chord ends (y 1064): it floats above the edge. |
@@ -180,7 +179,6 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `batteryCardNub` | `2 × 6`, gap `2` | Card glyph nub (`batteryCardNubWidth`, `batteryCardNubHeight`, `batteryCardNubGap`), fully round. |
 | `cardControlRowHeight` | `28` | A label + control row in a card body ("Mute", "Night mode"). |
 | `rowGroupGap` | `6` | Above and below a separator between row groups in one list (power: Log out / Suspend). |
-| `batterySmall` | `68 × 28` | The battery's place in the v1 active bar (#84); the v2 status glyph scales up to it there until #98. |
 | `chevronWidth` | `14` | Chevron above the arc peek (v2, #97; was 34). |
 | `chevronHeight` | `6` | (v2, #97; was 16). |
 | `chevronStroke` | `1.75` | Chevron stroke (v2). |
@@ -204,15 +202,14 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | Token | Value | Notes |
 |---|---|---|
 | `fontFamily` | `JetBrains Mono Nerd Font` | Single family for everything. |
-| `fontClockLarge` | `48` | Active-state clock (centered under the arc). #87 (was 64). |
+| `fontClockLarge` | `44` | Active clock, `fontWeightLight` (v2, #98; was 48). |
 | `fontClockLock` | `64` | Lock screen clock (the large clock's size until #87; kept for the lock screen). |
 | `fontClockSmall` | `15` | Inactive status clock, `fontWeightMedium` (v2, #97; was 36). |
 | `fontTitle` | `32` | Card titles. |
 | `fontLabel` | `18` | Labels, list rows, notification app name. |
 | `fontSmall` | `15` | `textMuted` lines: notification body, status, sub-labels. |
 | `fontTiny` | `14` | Ages, tile labels, key hints. |
-| `fontBadge` | `14`, bold | Badge digits; the only bold text. #87 (was 16). |
-| `fontWeight` | `Regular` | Everything except badge digits. |
+| `fontWeight` | `Regular` | The default weight (v2 adds Light, Medium, SemiBold). |
 
 ### v2 type (#94)
 
@@ -281,9 +278,9 @@ Sizes and fills of the v2 card components ([v2/README.md](v2/README.md) §6).
 |---|---|---|
 | `iconSet` | Lucide (SVG, bundled in `shell/assets/icons/`) | |
 | `iconStroke` | `2` | Lucide units (24-unit viewbox). Exception: component glyphs (hamburger, window controls) render at `stroke` (3 px), i.e. Lucide stroke `stroke × 24 / size` (Alex, #3). |
-| `iconLauncher` | `40` | Icons on the arc. #87 (was 52). |
+| `iconLauncher` | `24` | Icons on the arc (v2, #98; was 40). |
 | `iconBar` | `44` | Compact status (Wi-Fi). |
-| `iconPill` | `28` | Icons in the active bar's pills: quick settings, mail, power. #87 (was `iconBar` 44). |
+| `iconPill` | `16` | Icons in the active pills and quick-settings segments (v2, #98; was 28). |
 | `iconRow` | `14` | Plain icons in list rows, the check, trailing icons (lock), compact pills (v2, #95; was 28). |
 
 Icons are colored `text`. The chevron, hamburger and window-control glyphs in
@@ -307,7 +304,7 @@ device kinds).
 | `durFast` | `150` ms | Hovers, presses, switch toggles. |
 | `durNormal` | `250` ms | Opening/closing cards, state changes. |
 | `durMax` | `350` ms | Hard ceiling. Nothing takes longer, ever. |
-| `arcIconDelay` | `60` ms | Open: delay before the first launcher icon rises (bar-active.md step 3). #21. |
+| `arcIconDelay` | `80` ms | Open: delay before the centre launcher icon comes in (v2 spec §5, #98; was 60). |
 | `stagger` | `30` ms | Delay between items in a sequence (arc icons, list items). |
 | `durClose` | `200` ms | v2: closing the active state, all steps together (v2/README.md §5). #94. |
 | `caretBlink` | `500` ms | Caret on/off step (a blink, not an animation). `reducedMotion`: 0, a steady caret. |
@@ -321,14 +318,12 @@ device kinds).
 
 | Token | Value | Notes |
 |---|---|---|
-| `scaleHover` | `1.06` | Pill content on hover (`durFast`, `easeEnter`). |
-| `scalePress` | `0.96` | Whole Pill on press (`durFast`, `easeExit`, back with `easeEnter`). |
 | `scaleHoverGlyph` | `1.1` | IconButton glyph on hover (`durFast`, `easeEnter`). |
+| `scalePress` | `0.96` | Whole Pill on press (`durFast`, `easeExit`, back with `easeEnter`). |
 | `scaleCardOpen` | `0.92` | Card open: scale from this to 1 (`durNormal`, `easeEnter`); close reverses with `easeExit`. |
-| `scaleBadgePop` | `1.15` | Badge count change: 1 → this (`easeEnter`) → 1 (`easeExit`), `durFast` in total. |
 | `opacityDisabled` | `0.4` | Content of a disabled component; the outline is unchanged. |
 | `opacityHover` | `0.5` | v1: outline of a hovered, non-selected list row (v2 rows use `fillHover`). |
-| `barSlide` | `16` | Active bar elements fade in and slide up from this far below (bar-active.md step 4). #20. |
+| `barSlide` | `8` | The pills fade in and rise from this far below (v2, #98; was 16). |
 | `notificationSlide` | `16` | A new notification slides in from this far above (`durNormal`, `easeEnter`). |
 
 ### Input

@@ -90,7 +90,7 @@ In numbers:
 - One font family: **JetBrains Mono Nerd Font**, in four weights: 300 (the active
   clock), 400 (default), 500 (inactive clock, buttons, segments, a selected launcher
   result) and 600 (card titles, section labels, notification app names). v1's bold
-  badge digits go with the badge (#98).
+  badge digits went with the badge (#98).
 - v2 sizes: 11 (section labels, ages, hints), 12 (status, body, values), 13 (row
   labels, pill text), 14 (card titles), 18 (launcher input); clock 44 active, 15
   inactive. Exact uses: v2 spec §2 and tokens.md.
@@ -306,9 +306,9 @@ runs. The frame therefore only appears when a window is open.
 | Workspace dots | Dots for occupied workspaces plus the active one. Click to switch, scroll to cycle. On every monitor. |
 | Clock | `HH:mm`, 24-hour. Moves between compact and large position on state change. |
 | Battery | Hidden without a battery. Shows charging state. `batteryLow` color under 15%. Click opens the Battery card (charge, health, power profile). |
-| Notifications (mail) | Replaces Mako. Unread-count badge. Click opens the notification card. |
-| Arc launcher | Five apps from a config list (browser, terminal, files, music, settings). Hover lifts the icon; click launches and closes the overlay. |
-| Quick settings | **Click:** Bluetooth / Wi-Fi toggle on/off, volume toggles mute, brightness toggles night mode. **Scroll:** volume / brightness ±5%. **Right-click:** opens that icon's card. |
+| Notifications (mail) | Replaces Mako. The unread count as text in the mail pill (v2, no badge). Click opens the notification card. |
+| Arc launcher | Five apps from a config list (browser, terminal, files, music, settings). Hover shows a circle and the app's name; click launches and closes the overlay. |
+| Quick settings | **Click:** Bluetooth / Wi-Fi toggle on/off, volume toggles mute, brightness toggles night mode. **Scroll:** volume / brightness ±5%. **Right-click:** opens that segment's card, centred on the segment. |
 | Power | Opens a card: lock (Satsuma's lock screen, `docs/design/lock-screen.md`), log out, suspend, reboot, shut down. **Every action runs immediately on click, with no confirmation.** |
 
 ### 3.4 Cards
@@ -460,7 +460,7 @@ the per-image files.
 | `components.png` / `.md` | Base components: pill, toggle, chevron, close `x`, card (v2 parts per the v2 spec). |
 | `bar-active.png` / `.md` | Active state: overlay, arc launcher, quick settings, transition. |
 | `bar-inactive.png` / `.md` | Inactive state: window frame, workspace dots, compact status, pull-up hint. |
-| `components-extended.png` / `.md` | Slider, meter, badge, search field, list row, notification tile, segmented control; the v1 inner radius rule. |
+| `components-extended.png` / `.md` | Slider, meter, search field, list row, notification tile, segmented control; the v1 inner radius rule. |
 | `cards.png` / `.md` | Every card: notifications (+ empty), volume, brightness, power, Wi-Fi, Bluetooth, battery. |
 | `context-volume-card.png` / `.md` | How a card sits over the active bar. |
 | `context-launcher.png` / `.md` | The app launcher card. |

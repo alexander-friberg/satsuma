@@ -29,8 +29,9 @@ Row {
         return !enabled || !connected ? "wifi-off" : Wifi.strengthGlyph(strength);
     }
 
-    // Active state: the bolt and Wi-Fi fade out (durFast, easeExit) and back in
-    // (easeEnter); Wi-Fi lives in quick settings there.
+    // Active state: the bolt and Wi-Fi fade out (durNormal, easeExit) and back in
+    // (durClose, easeEnter) with the pills (v2 spec §5); Wi-Fi lives in quick
+    // settings there.
     states: State {
         name: "away"
         when: root.active
@@ -42,11 +43,11 @@ Row {
     transitions: [
         Transition {
             to: "away"
-            NumberAnimation { property: "opacity"; duration: Theme.durFast; easing.type: Theme.easeExit }
+            NumberAnimation { property: "opacity"; duration: Theme.durNormal; easing.type: Theme.easeExit }
         },
         Transition {
             from: "away"
-            NumberAnimation { property: "opacity"; duration: Theme.durFast; easing.type: Theme.easeEnter; easing.overshoot: Theme.overshoot }
+            NumberAnimation { property: "opacity"; duration: Theme.durClose; easing.type: Theme.easeEnter; easing.overshoot: Theme.overshoot }
         }
     ]
 

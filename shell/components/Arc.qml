@@ -12,7 +12,7 @@ Shape {
 
     property real chord: Theme.arcWidth
     property real rise: Theme.arcHeight
-    property color color: Theme.outlineInBar
+    property color color: Theme.arcColor
     property real strokeWidth: Theme.arcStroke
 
     // Circle through the chord ends and the apex.

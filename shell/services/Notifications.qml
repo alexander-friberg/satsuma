@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Services.Notifications
 import qs.config
 
-// Desktop notification server (design doc §3.3: mail pill with the unread badge,
+// Desktop notification server (design doc §3.3: mail pill with the unread count,
 // click opens the notification card; §3.7: replaces Mako). Data only: no visuals.
 //
 // Only one notification server can own the bus: while another one (Mako, or the

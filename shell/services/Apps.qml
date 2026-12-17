@@ -109,6 +109,13 @@ Singleton {
             .map(r => r.app);
     }
 
+    // An app's display name by desktop entry id ("" when unknown): the arc icons'
+    // name tags (#98).
+    function nameOf(id: string): string {
+        const e = DesktopEntries.byId(id);
+        return e ? e.name : "";
+    }
+
     // Start an app, detached from the shell (it keeps running if the shell
     // restarts).
     function launch(id: string): bool {

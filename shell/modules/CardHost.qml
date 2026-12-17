@@ -13,8 +13,8 @@ import qs.theme
 // The card's bottom sits at ShellState.cardBottom, centred on ShellState.cardCentreX,
 // clamped to `marginX`. One card at a time: switching plays the exit, then the enter,
 // both at durFast (150 + 150 ≤ durMax).
-// Bodies: notifications (#24), volume (#25), brightness (#26), Wi-Fi (#27); the
-// others come with their issues (#28–#30), until then a card has its title.
+// Bodies: notifications (#24), volume (#25), brightness (#26), Wi-Fi (#27),
+// Bluetooth (#28); power and battery come with #29 / #30.
 Scope {
     Variants {
         model: Quickshell.screens
@@ -101,6 +101,12 @@ Scope {
                     WifiCard {}
                 }
 
+                Component {
+                    id: bluetoothBody
+
+                    BluetoothCard {}
+                }
+
                 Connections {
                     target: ShellState
                     function onCardChanged(): void {
@@ -120,14 +126,15 @@ Scope {
                         y: host.bottom - height
                         origin: Qt.point(host.centreX - x, height)
                         title: ({ notifications: "Notifications", bluetooth: "Bluetooth", wifi: "Wi-Fi", volume: "Volume", brightness: "Brightness" })[host.shown] ?? host.shown
-                        // Toggle cards: the master switch replaces the x (cards.md). Bluetooth's
-                        // comes with its card (#28).
-                        titleControl: host.shown === "wifi" ? "switch" : "close"
-                        switchChecked: host.shown === "wifi" && Wifi.enabled
-                        switchEnabled: host.shown !== "wifi" || Wifi.available
+                        // Toggle cards: the master switch replaces the x (cards.md).
+                        titleControl: host.shown === "wifi" || host.shown === "bluetooth" ? "switch" : "close"
+                        switchChecked: host.shown === "wifi" ? Wifi.enabled : host.shown === "bluetooth" && BluetoothState.enabled
+                        switchEnabled: host.shown === "wifi" ? Wifi.available : host.shown !== "bluetooth" || BluetoothState.available
                         onToggled: {
                             if (host.shown === "wifi")
                                 Wifi.setEnabled(!Wifi.enabled);
+                            else if (host.shown === "bluetooth")
+                                BluetoothState.setEnabled(!BluetoothState.enabled);
                         }
                         onCloseRequested: ShellState.closeCard()
                         onClosed: {
@@ -136,7 +143,7 @@ Scope {
                         }
 
                         Loader {
-                            sourceComponent: ({ notifications: notificationsBody, volume: volumeBody, brightness: brightnessBody, wifi: wifiBody })[host.shown] ?? null
+                            sourceComponent: ({ notifications: notificationsBody, volume: volumeBody, brightness: brightnessBody, wifi: wifiBody, bluetooth: bluetoothBody })[host.shown] ?? null
                         }
                     }
                 }

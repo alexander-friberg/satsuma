@@ -27,6 +27,15 @@ Singleton {
     readonly property var deviceModel: root.available ? root.adapter.devices : null
     readonly property var devices: root.deviceModel ? root.listOf(root.deviceModel.values) : []
 
+    // Lucide glyph for a device kind (cards.md → Bluetooth: "a fitting glyph").
+    // Pure, for tests.
+    function glyphOf(kind: string): string {
+        return kind === "phone" ? "smartphone"
+             : kind === "computer" ? "laptop"
+             : kind === "other" ? "bluetooth"
+             : kind; // headphones, speaker, keyboard, mouse
+    }
+
     // Freedesktop icon name (BlueZ's device class) → kind. Pure, for tests.
     function kindOf(icon: string): string {
         return icon.startsWith("audio-head") ? "headphones"

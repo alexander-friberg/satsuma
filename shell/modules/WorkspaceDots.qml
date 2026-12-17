@@ -5,8 +5,10 @@ import qs.components
 import qs.services
 import qs.theme
 
-// Workspace dots for one monitor (bar-inactive.md → Workspace dots): one dot per
-// occupied workspace plus the active one, sorted by number, `dotPitch` apart. Click
+// Workspace dots for one monitor (bar-inactive.md → Workspace dots; v2, #97): one
+// dot per occupied workspace plus the active one, sorted by number, `dotPitch`
+// apart; the active one is a capsule `dotActiveWidth` wide, which pushes the dots
+// after it right (they slide with its width, durNormal). Click
 // a dot to switch to it; scroll over the row for the previous / next one. A dot
 // scales 0 ↔ 1 as it appears / disappears (`durFast`), then the row re-centers
 // (`durNormal`) at the same time: a leaving dot no longer counts for the layout,
@@ -18,9 +20,14 @@ Item {
     // The dots to show; the live workspaces by default (tests set fakes).
     property var entries: Workspaces.on(root.monitorName)
 
-    // Dots that stay (leaving ones don't count for the layout).
+    // Dots that stay (leaving ones don't count for the layout), and the active
+    // one's slot (-1: none).
     property int staying: 0
-    readonly property real rowWidth: root.staying > 0 ? (root.staying - 1) * Theme.dotPitch + Theme.dotSize : 0
+    property int activeSlot: -1
+    // The active capsule's extra width over a dot.
+    readonly property int capsuleExtra: Theme.dotActiveWidth - Theme.dotSize
+    readonly property real rowWidth: root.staying > 0
+        ? (root.staying - 1) * Theme.dotPitch + Theme.dotSize + (root.activeSlot >= 0 ? root.capsuleExtra : 0) : 0
 
     // The dot row itself, for the surface's input mask.
     readonly property Item hitArea: row
@@ -62,11 +69,16 @@ Item {
                 dots.insert(at, { wsId: e.id, active: e.active, leaving: false, slot: 0 });
         }
         let slot = 0;
+        let active = -1;
         for (let i = 0; i < dots.count; i++) {
-            if (!dots.get(i).leaving)
+            if (!dots.get(i).leaving) {
+                if (dots.get(i).active)
+                    active = slot;
                 dots.setProperty(i, "slot", slot++);
+            }
         }
         root.staying = slot;
+        root.activeSlot = active;
     }
 
     // A leaving dot finished shrinking.
@@ -134,7 +146,8 @@ Item {
                 required property bool leaving
                 required property int slot
 
-                x: dot.slot * Theme.dotPitch
+                // After the active capsule: pushed right by its extra width.
+                x: dot.slot * Theme.dotPitch + (root.activeSlot >= 0 && dot.slot > root.activeSlot ? root.capsuleExtra : 0)
                 scale: 0
 
                 Behavior on x {
@@ -164,8 +177,10 @@ Item {
                     }
                 ]
 
+                // A little larger than the dot: half the gap on every side.
                 MouseArea {
                     anchors.fill: parent
+                    anchors.margins: -(Theme.dotPitch - Theme.dotSize) / 2
                     enabled: !dot.leaving
                     onClicked: Workspaces.switchTo(dot.wsId)
                 }

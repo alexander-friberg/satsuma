@@ -18,7 +18,7 @@ import qs.theme
 //   input.
 // Both reserve their space (exclusive zone, design doc §3.2, #59), so windows keep
 // `gapsOut` from the dots and the compact status: the dots their own height, the
-// bottom the compact status (`statusBottom` + battery), not the taller bar.
+// bottom the status row (`statusBottom` + `statusHeight`), not the taller bar.
 //
 // Quickshell's type info marks PanelWindow uncreatable (it's created through a
 // proxy), so qmllint warns although it works: silenced on those lines only.

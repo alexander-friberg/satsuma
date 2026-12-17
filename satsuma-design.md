@@ -457,7 +457,7 @@ the per-image files.
 | File | Content |
 |---|---|
 | `overview.png` / `.md` | All mockups on one sheet. For orientation only, don't measure from it. |
-| `components.png` / `.md` | Base components: pill, switch, chevron, hamburger, window controls, card. |
+| `components.png` / `.md` | Base components: pill, toggle, chevron, close `x`, card (v2 parts per the v2 spec). |
 | `bar-active.png` / `.md` | Active state: overlay, arc launcher, quick settings, transition. |
 | `bar-inactive.png` / `.md` | Inactive state: window frame, workspace dots, compact status, pull-up hint. |
 | `components-extended.png` / `.md` | Slider, meter, badge, search field, list row, notification tile, segmented control; the v1 inner radius rule. |

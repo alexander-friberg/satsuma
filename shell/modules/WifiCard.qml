@@ -61,7 +61,7 @@ Item {
         const i = list.expandedIndex;
         if (i < 0)
             return;
-        const bottom = (i + 1) * list.pitch + Theme.pillHeight;
+        const bottom = (i + 1) * list.pitch + Theme.searchHeight;
         if (bottom > scroller.contentY + scroller.height)
             scroller.contentY = bottom - scroller.height;
     }

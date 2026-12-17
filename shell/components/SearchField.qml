@@ -29,7 +29,7 @@ Rectangle {
     }
 
     implicitWidth: Theme.launcherWidth - 2 * Theme.cardPadding
-    implicitHeight: Theme.pillHeight
+    implicitHeight: Theme.searchHeight
 
     radius: root.inCard ? Theme.radiusCard : Theme.radiusPill(height)
     color: "transparent" // no fill: the outline only

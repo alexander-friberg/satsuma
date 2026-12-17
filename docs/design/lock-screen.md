@@ -29,7 +29,7 @@ No mockup: designed from the tokens (Alex approved, #76). Built in
 | Element | Spec |
 |---|---|
 | Background | `Config.wallpaper` (cropped to fill), or `scrim` when unset; the active state's Backdrop over it (`wallpaperDim` + bottom `scrim` gradient) |
-| Clock | `HH:mm`, `fontClockLarge` 64, `text`, centred, its centre at `lockClockY` 0.35 of the screen height |
+| Clock | `HH:mm`, `fontClockLock` 64 (#87), `text`, centred, its centre at `lockClockY` 0.35 of the screen height |
 | Password field | The search field (components-extended.md) with the `lock` glyph, dots, placeholder "Password"; centred, `lockGap` 48 below the clock. Not in a card, so the pill shape applies. |
 
 ## Testing

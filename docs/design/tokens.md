@@ -56,7 +56,7 @@ retired: the window frame uses `outline` like everything else.
 
 | Token | Value | Used by |
 |---|---|---|
-| `stroke` | `5` | All component outlines, the arc. |
+| `stroke` | `3` | All component outlines, the arc: one line weight everywhere, the regular bar's (Alex, #87; was 5 from the mockups). |
 | `strokeFrame` | `6` | Hyprland window border (`general.border_size`). |
 | `strokeDivider` | `1` | Card title rule. |
 | `radiusPill` | `height / 2` | Elements **in the bar**: mail, quick-settings group, power, bar-scale slider. Also the launcher search field. Always fully round, never a fixed number. |
@@ -82,15 +82,16 @@ retired: the window frame uses `outline` like everything else.
 
 | Token | Value | Notes |
 |---|---|---|
-| `pillHeight` | `76` | Bar pills (mail, quick settings, power). |
-| `pillWideWidth` | `263` | Quick-settings pill; "button with text". |
-| `pillNarrowWidth` | `147` | Mail, power. |
+| `pillHeight` | `56` | Bar pills (mail, quick settings, power). Minimal active bar, agent decision #87 (was 76 from the mockup). |
+| `pillWideWidth` | `192` | Quick-settings pill; "button with text". #87 (was 263). |
+| `pillNarrowWidth` | `104` | Mail, power. #87 (was 147). |
+| `searchHeight` | `76` | Launcher search field and the Wi-Fi password field (the bar pills' height until #87; kept for them). |
 | `pillCompactHeight` | `38` | Buttons inside cards. |
 | `pillCompactWidth` | `132` | Buttons inside cards. |
 | `switchSize` | `76` | Outer ring diameter (bar scale). Inside: `switchGap`, then the disc (50 incl. `switchRing`, fill 40). |
 | `switchCompactSize` | `44` | Switch inside cards. Inside: `switchCompactGap`, then a plain disc (24), no light ring. |
-| `switchGap` | `8` | Gap between the outline and the disc, bar size. |
-| `switchCompactGap` | `5` | Same, compact size (measured, off-grid like other component sizes). |
+| `switchGap` | `10` | Gap between the outline and the disc, bar size. #87: was 8 with `stroke` 5; widened so the disc keeps its mockup size (50) with the thinner outline. |
+| `switchCompactGap` | `7` | Same, compact size (measured 5 with `stroke` 5; #87 widened it so the disc stays 24). |
 | `switchRing` | `5` | Light ring around the disc, bar size only (compact has none, per the mockup). |
 | `sliderCompactHeight` | `38` | Slider inside cards (fill inset `sliderCompactInset`). |
 | `sliderInset` | `8` | Bar-size slider: gap between the outline's inner edge and the fill. |
@@ -104,11 +105,11 @@ retired: the window frame uses `outline` like everything else.
 | `rowCardInset` | `20` | Card's outer edge → a row's or tile's outer edge: rows and tiles draw past `cardPadding` (Alex, #5 / #7). |
 | `tileHeight` | `88` | Profile tiles (power profile). |
 | `tileGap` | `8` | Between profile tiles, and icon → label inside a tile (cards.png). |
-| `badgeSize` | `32` | Unread badge height / min-width. |
+| `badgeSize` | `24` | Unread badge height / min-width. #87 (was 32, with the smaller pills). |
 | `badgePadding` | `8` | Badge digits ↔ edge, horizontally (components-extended.md). |
-| `badgeRing` | `5` | Ring in the colour behind the badge that cuts it out of its host's outline. |
-| `badgeOffsetTop` | `10` | Badge top above its host pill's top (measured). |
-| `badgeOffsetRight` | `6` | Badge right edge past its host pill's right edge (measured). |
+| `badgeRing` | `3` | (#87, was 5, with `stroke`) Ring in the colour behind the badge that cuts it out of its host's outline. |
+| `badgeOffsetTop` | `8` | Badge top above its host pill's top (#87, was 10 measured). |
+| `badgeOffsetRight` | `4` | Badge right edge past its host pill's right edge (#87, was 6 measured). |
 | `searchPadding` | `28` | Search field: stroke's inner edge → search icon (measured 27.5). |
 | `searchGap` | `16` | Search icon → input text. |
 | `caretWidth` | `3` | Search field caret. |
@@ -126,7 +127,7 @@ retired: the window frame uses `outline` like everything else.
 | `lockGap` | `48` | Lock screen: clock → password field. Agent decision #76. |
 | `launcherTop` | `0.24` | Launcher card top, as a fraction of the screen height (context-launcher.md: 260 at 1080p). #31. |
 | `launcherHintGap` | `32` | Between the launcher footer's key hints (measured ≈ 33). Agent decision #31. |
-| `pressedRing` | `52` | Ring around the icon whose card is open (context-volume-card.md), in `outlineInBar`. #23. |
+| `pressedRing` | `40` | Ring around the icon whose card is open (context-volume-card.md), in `outlineInBar`. #23; #87 (was 52, fits the 56 pill). |
 | `pressedRingStroke` | `3` | Its stroke (context-volume-card.md). #23. |
 | `cardOffset` | `24` | Gap between a card's bottom and the bar pills it opened from. |
 | `cardWidth` | `404` | Reference card from `components.png`; cards may grow, radius and stroke do not change. |
@@ -143,8 +144,8 @@ retired: the window frame uses `outline` like everything else.
 | `arcWidth` | `600` | Active arc chord, centered on screen. |
 | `arcHeight` | `80` | Rise from chord ends to apex. |
 | `arcBottom` | `120` | Active state: screen bottom → the arc's chord ends (stroke centre). Measured ≈ 118, grid. Agent decision #20. |
-| `gapBatteryMail` | `72` | Active bar: large battery's right edge → mail pill (bar-active.md "about 72"). Agent decision #20. |
-| `gapPills` | `32` | Active bar: quick-settings pill → power pill (measured 34, grid). Agent decision #20. |
+| `gapBatteryMail` | `72` | Active bar: battery's right edge → mail pill (bar-active.md "about 72"). Agent decision #20. |
+| `gapPills` | `40` | Active bar: quick-settings pill → power pill. Agent decision #20; more air #87 (was 32). |
 | `batteryLargeSegments` | `4` | Charge segments in the battery card's glyph (was also the active bar's large battery until #84). #20. |
 | `arcIconOffset` | `56` | Arc stroke centre → launcher icon centre, along the arc's normal (bar-active.md "about 40 px above"; measured 42–66, grid). Alex confirmed, #21. |
 | `arcIconStep` | `12` (degrees) | Angle between neighbouring launcher slots; the outer two sit at ±24° (measured). Alex confirmed, #21. |
@@ -176,14 +177,15 @@ retired: the window frame uses `outline` like everything else.
 | Token | Value | Notes |
 |---|---|---|
 | `fontFamily` | `JetBrains Mono Nerd Font` | Single family for everything. |
-| `fontClockLarge` | `64` | Active-state clock (centered under the arc). |
+| `fontClockLarge` | `48` | Active-state clock (centered under the arc). #87 (was 64). |
+| `fontClockLock` | `64` | Lock screen clock (the large clock's size until #87; kept for the lock screen). |
 | `fontClockSmall` | `36` | Inactive compact status clock. |
 | `fontTitle` | `32` | Card titles. |
 | `fontLabel` | `18` | Labels, list rows, notification app name. |
 | `fontSearch` | `22` | Launcher search input. |
 | `fontSmall` | `15` | `textMuted` lines: notification body, status, sub-labels. |
 | `fontTiny` | `14` | Ages, tile labels, key hints. |
-| `fontBadge` | `16`, bold | Badge digits; the only bold text. |
+| `fontBadge` | `14`, bold | Badge digits; the only bold text. #87 (was 16). |
 | `fontWeight` | `Regular` | Everything except badge digits. |
 
 > The mockups were drawn in a proportional font. Mono glyphs are wider, so check the
@@ -197,9 +199,10 @@ retired: the window frame uses `outline` like everything else.
 | Token | Value | Notes |
 |---|---|---|
 | `iconSet` | Lucide (SVG, bundled in `shell/assets/icons/`) | |
-| `iconStroke` | `2` | Lucide units (24-unit viewbox). Exception: component glyphs (hamburger, window controls) render at `stroke` 5 px, i.e. Lucide stroke `5 × 24 / size` (Alex, #3). |
-| `iconLauncher` | `52` | Icons on the arc. |
-| `iconBar` | `44` | Quick settings, mail, power, compact status. |
+| `iconStroke` | `2` | Lucide units (24-unit viewbox). Exception: component glyphs (hamburger, window controls) render at `stroke` (3 px), i.e. Lucide stroke `stroke × 24 / size` (Alex, #3). |
+| `iconLauncher` | `40` | Icons on the arc. #87 (was 52). |
+| `iconBar` | `44` | Compact status (Wi-Fi). |
+| `iconPill` | `28` | Icons in the active bar's pills: quick settings, mail, power. #87 (was `iconBar` 44). |
 | `iconCard` | `32` | Window controls, hamburger, slider icons, search icon. |
 | `iconRow` | `28` | Icons in list rows, notification items, profile tiles, compact pills. |
 

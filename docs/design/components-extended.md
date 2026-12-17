@@ -16,9 +16,9 @@ value comes from [tokens.md](tokens.md).
 
 ## Slider — `Slider.qml`
 
-- Outline `outline`, `stroke` 5, fill `switchNeutral` inset inside the outline. The
+- Outline `outline`, `stroke` 3, fill `switchNeutral` inset inside the outline. The
   fill is always fully round (radius = half its height).
-- **Bar scale:** height `pillHeight` 76, radius `radiusPill`, fill inset
+- **Bar scale:** height `pillHeight` 56, radius `radiusPill`, fill inset
   `sliderInset` 8. No icon or value at bar size until a bar module needs one (Alex,
   #6; components-extended.png draws one).
 - **In cards:** height `sliderCompactHeight` 38, radius `radiusCard`, fill inset
@@ -33,11 +33,11 @@ value comes from [tokens.md](tokens.md).
 
 ## Badge — `Badge.qml`
 
-- Height `badgeSize` 32, min-width 32, horizontal padding `badgePadding` 8, fully
-  round (radius 16).
-- Fill `switchNeutral`, digits `surface` color, `fontBadge` 16 bold.
-- Placed on the top-right of its host pill, `badgeOffsetTop` 10 above and
-  `badgeOffsetRight` 6 outside the corner. A `badgeRing` 5 px ring in the color
+- Height `badgeSize` 24, min-width 24, horizontal padding `badgePadding` 8, fully
+  round (radius 12). Smaller since #87 (was 32).
+- Fill `switchNeutral`, digits `surface` color, `fontBadge` 14 bold.
+- Placed on the top-right of its host pill, `badgeOffsetTop` 8 above and
+  `badgeOffsetRight` 4 outside the corner. A `badgeRing` 3 px ring in the color
   behind it (set by the owner) cuts it out of the outline.
 - Shows 1–9, then `9+`. Hidden at 0.
 - Appears: scale 0 → 1, `durFast`, `easeEnter`. Count change: 1 → `scaleBadgePop` 1.15
@@ -45,8 +45,8 @@ value comes from [tokens.md](tokens.md).
 
 ## Search field — `SearchField.qml`
 
-- A Pill at bar scale: `pillHeight` 76, radius `radiusPill` (the one exception to the
-  inner radius rule), `stroke` 5.
+- A Pill at `searchHeight` 76 (the bar pills' height until #87), radius `radiusPill` (the one exception to the
+  inner radius rule), `stroke` 3.
 - Lucide `search` at `iconCard` left, `searchPadding` 28 inside the stroke, then
   `searchGap` 16 to the input text (`fontSearch` 22, `text` color).
 - Placeholder "Search apps" in `textMuted`. Caret `caretWidth` × `caretHeight`
@@ -65,8 +65,8 @@ value comes from [tokens.md](tokens.md).
 - Height `rowHeight` 64, padding `rowPadding` 20 inside the stroke, gaps `rowGap` 16.
 - Content: icon (`iconRow` 28) · label (`fontLabel`) · optional status text
   (`textMuted`, 15) · optional trailing element (compact switch, lock icon).
-- **Normal:** no outline (a transparent 5 px border keeps the size stable).
-- **Selected / keyboard focus / active item:** `outline`, `stroke` 5,
+- **Normal:** no outline (a transparent `stroke` 3 border keeps the size stable).
+- **Selected / keyboard focus / active item:** `outline`, `stroke` 3,
   radius `radiusCard`. No fill.
 - Used for: Wi-Fi networks, Bluetooth devices, audio outputs, power actions, launcher
   results.
@@ -103,6 +103,6 @@ value comes from [tokens.md](tokens.md).
   grid runs to `rowCardInset` 20 from the card's outer edge, like list rows.
 - Tile height `tileHeight` 88, radius `radiusCard`. Icon (`iconRow` 28) above a label
   (14), `tileGap` 8 apart, centred in the tile.
-- Selected tile: `outline`, `stroke` 5. Others: no outline; hover shows it at
+- Selected tile: `outline`, `stroke` 3. Others: no outline; hover shows it at
   `opacityHover` 50%, `durFast`, as on list rows (Alex, #7).
 - Used for the power profile (Saver / Balanced / Performance).

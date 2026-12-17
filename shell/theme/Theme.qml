@@ -39,7 +39,7 @@ Singleton {
     readonly property color batteryFill: root.dotActive // alias, not a new color
 
     // ── Stroke and radius ────────────────────────────────────────────────────
-    readonly property int stroke: 5
+    readonly property int stroke: 3
     readonly property int strokeFrame: 6
     readonly property int strokeDivider: 1
     readonly property int radiusCard: 20
@@ -67,15 +67,16 @@ Singleton {
     readonly property int gapsOut: 16
 
     // ── Component sizes ──────────────────────────────────────────────────────
-    readonly property int pillHeight: 76
-    readonly property int pillWideWidth: 263
-    readonly property int pillNarrowWidth: 147
+    readonly property int pillHeight: 56
+    readonly property int pillWideWidth: 192
+    readonly property int pillNarrowWidth: 104
+    readonly property int searchHeight: 76
     readonly property int pillCompactHeight: 38
     readonly property int pillCompactWidth: 132
     readonly property int switchSize: 76
     readonly property int switchCompactSize: 44
-    readonly property int switchGap: 8
-    readonly property int switchCompactGap: 5
+    readonly property int switchGap: 10
+    readonly property int switchCompactGap: 7
     readonly property int switchRing: 5
     readonly property int sliderCompactHeight: 38
     readonly property int sliderInset: 8
@@ -89,11 +90,11 @@ Singleton {
     readonly property int rowCardInset: 20
     readonly property int tileHeight: 88
     readonly property int tileGap: 8
-    readonly property int badgeSize: 32
+    readonly property int badgeSize: 24
     readonly property int badgePadding: 8
-    readonly property int badgeRing: 5
-    readonly property int badgeOffsetTop: 10
-    readonly property int badgeOffsetRight: 6
+    readonly property int badgeRing: 3
+    readonly property int badgeOffsetTop: 8
+    readonly property int badgeOffsetRight: 4
     readonly property int searchPadding: 28
     readonly property int searchGap: 16
     readonly property int caretWidth: 3
@@ -111,7 +112,7 @@ Singleton {
     readonly property real lockClockY: 0.35
     readonly property int lockGap: 48
     readonly property int launcherHintGap: 32
-    readonly property int pressedRing: 52
+    readonly property int pressedRing: 40
     readonly property int pressedRingStroke: 3
     readonly property int cardOffset: 24
     readonly property int cardRowsVisible: 6
@@ -132,7 +133,7 @@ Singleton {
     readonly property int arcHeight: 80
     readonly property int arcBottom: 120
     readonly property int gapBatteryMail: 72
-    readonly property int gapPills: 32
+    readonly property int gapPills: 40
     readonly property int batteryLargeSegments: 4
     readonly property int arcIconOffset: 56
     readonly property int arcIconStep: 12 // degrees
@@ -162,14 +163,15 @@ Singleton {
 
     // ── Typography ───────────────────────────────────────────────────────────
     readonly property string fontFamily: "JetBrains Mono Nerd Font"
-    readonly property int fontClockLarge: 64
+    readonly property int fontClockLarge: 48
+    readonly property int fontClockLock: 64
     readonly property int fontClockSmall: 36
     readonly property int fontTitle: 32
     readonly property int fontLabel: 18
     readonly property int fontSearch: 22
     readonly property int fontSmall: 15
     readonly property int fontTiny: 14
-    readonly property int fontBadge: 16
+    readonly property int fontBadge: 14
     readonly property int fontBadgeWeight: Font.Bold // the only bold text
     readonly property int fontWeight: Font.Normal // Regular
 
@@ -177,8 +179,9 @@ Singleton {
     // iconSet: Lucide SVGs bundled in shell/assets/icons/.
     readonly property string iconDir: Quickshell.shellPath("assets/icons")
     readonly property int iconStroke: 2
-    readonly property int iconLauncher: 52
+    readonly property int iconLauncher: 40
     readonly property int iconBar: 44
+    readonly property int iconPill: 28
     readonly property int iconCard: 32
     readonly property int iconRow: 28
 

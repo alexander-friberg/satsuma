@@ -45,6 +45,10 @@ Scope {
                 }
                 color: "transparent"
                 exclusionMode: ExclusionMode.Ignore
+                // Full screen in screen coordinates, over the bar's reserved strips (#83;
+                // tokens.md → reservedTop). The lint types lack the `margins` group.
+                margins.top: -Theme.reservedTop // qmllint disable missing-property
+                margins.bottom: -Theme.reservedBottom // qmllint disable missing-property
                 WlrLayershell.namespace: "satsuma-launcher"
                 WlrLayershell.layer: WlrLayer.Overlay
                 WlrLayershell.keyboardFocus: surface.here ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None

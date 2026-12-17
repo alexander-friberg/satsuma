@@ -157,6 +157,7 @@ retired: the window frame uses `outline` like everything else.
 | `chevronHeight` | `16` | |
 | `chevronHoverLift` | `4` | Chevron moves up this much on hover (bar-inactive.md). |
 | `chevronArcGap` | `10` | Inactive: chevron bottom → arc peek apex (outer edge); measured 10 (bar-inactive.md says "about 12"). (#18) |
+| `reservedTop`, `reservedBottom` | derived | `marginTop` + `dotSize`, `statusBottom` + `batterySmallHeight`: the strips the bar surfaces reserve; full-screen shell windows (overlay, cards, launcher, lock preview) take them back with negative margins, because Quickshell 0.3.2 sends exclusive zone 0, not -1, for `ExclusionMode.Ignore`. (#83) |
 | `statusBottom` | `34` | Inactive compact status: screen bottom → bottom of the battery; clock and Wi-Fi are centered on the battery. Measured. (#18) |
 | `statusGap` | `24` | Between compact status items (clock, battery, Wi-Fi). (#18) |
 | `batteryStroke` | `3` | Battery glyph outline, in `text`. Measured (small battery). (#18) |

@@ -39,7 +39,12 @@ Scope {
                     right: true
                 }
                 color: "transparent"
+                // Full screen, over the strips the bar and the dots reserve, so the dim
+                // and the blur cover everything (#83; tokens.md → reservedTop).
                 exclusionMode: ExclusionMode.Ignore
+                // The lint types lack PanelWindow's `margins` group (works at runtime).
+                margins.top: -Theme.reservedTop // qmllint disable missing-property
+                margins.bottom: -Theme.reservedBottom // qmllint disable missing-property
                 WlrLayershell.namespace: "satsuma-overlay"
                 // Top, like the bar; the dots sit on Overlay, above it (both states).
                 WlrLayershell.layer: WlrLayer.Top

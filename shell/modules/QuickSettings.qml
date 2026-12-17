@@ -76,7 +76,7 @@ Pill {
             return;
         }
         // Cards centre on the pill (context-volume-card.md). Window coordinates are
-        // screen coordinates: the overlay is full-screen with ExclusionMode.Ignore.
+        // screen coordinates: the overlay is full screen (negative margins, #83).
         const p = root.mapToItem(null, root.width / 2, 0);
         ShellState.openCard(kind, p.x, p.y);
     }

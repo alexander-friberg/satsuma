@@ -141,6 +141,10 @@ Singleton {
     readonly property int batteryLargeHeight: 58
     readonly property int batterySmallWidth: 68
     readonly property int batterySmallHeight: 28
+    // Derived (#83): the strips the bar surfaces reserve (Bar.qml), and the negative
+    // margins full-screen shell windows use to cover them.
+    readonly property int reservedTop: marginTop + dotSize
+    readonly property int reservedBottom: statusBottom + batterySmallHeight
     readonly property int chevronWidth: 34
     readonly property int chevronHeight: 16
     readonly property int chevronHoverLift: 4

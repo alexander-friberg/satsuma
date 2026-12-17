@@ -43,15 +43,8 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             level: Battery.level
             low: Battery.low
-        }
-
-        // Charging: the bolt, as in the compact status (battery-charging).
-        Icon {
-            anchors.verticalCenter: parent.verticalCenter
-            visible: Battery.charging
-            name: "zap"
-            size: Theme.iconRow
-            color: Theme.textSecondary
+            // The bolt sits in the glyph, as in the bar (#114).
+            charging: Battery.charging
         }
 
         Text {

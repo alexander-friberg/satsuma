@@ -149,6 +149,7 @@ Singleton {
     readonly property int batteryCardNubWidth: 2
     readonly property int batteryCardNubHeight: 6
     readonly property int batteryCardNubGap: 2
+    readonly property int batteryCardBolt: 13
     // v2 card bodies (#96)
     readonly property int cardControlRowHeight: 28
     readonly property int rowGroupGap: 6
@@ -243,6 +244,9 @@ Singleton {
     readonly property real batteryBarNubWidth: 1.5
     readonly property int batteryBarNubHeight: 4
     readonly property int batteryBarNubGap: 1
+    readonly property int batteryBarBolt: 10
+    // Lucide units: thin, so the solid bolt keeps its zig-zag at this size (#114).
+    readonly property real batteryBoltStroke: 1
     // Derived (#83): the strips the bar surfaces reserve (Bar.qml), and the negative
     // margins full-screen shell windows use to cover them.
     readonly property int reservedTop: marginTop + dotSize

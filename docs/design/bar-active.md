@@ -85,7 +85,7 @@ Cards open above the element that opened them, using `Card.qml`. All cards:
    dim fade in (`durNormal`).
 3. **0 ms**: the status becomes the pills. The clock moves to the centre and grows
    from 15 to 44 (and goes from 500 to 300); the date fades in under it. The status
-   battery, bolt and Wi-Fi fade out where they are while the four pills fade in and
+   battery (with its bolt, #114) and Wi-Fi fade out where they are while the four pills fade in and
    rise `barSlide` 8 (`durNormal`). The battery doesn't travel (v2; #86 moved it).
 4. **80 ms** (`arcIconDelay`): the arc icons fade in and rise `arcIconRise` 12 along
    the arc, centre first, then outward in pairs `stagger` 30 ms apart, `durFast`

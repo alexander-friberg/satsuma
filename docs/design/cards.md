@@ -45,7 +45,8 @@ Title row: the percentage (`fontRow`, `textPrimary`) before the `x`.
 
 1. **Charge:** the v2 battery glyph (`BatteryIcon.qml`: `batteryCard` 32 × 16
    outline, **one fill bar** proportional to the charge, nub; `batteryLow` under
-   15%), a bolt while charging, then "3 h 40 min remaining" / "1 h 5 min to full" /
+   15%; while charging the bolt sits in it, `batteryCardBolt` 13, #114), then
+   "3 h 40 min remaining" / "1 h 5 min to full" /
    "Fully charged" (`fontBody`, `textSecondary`).
 2. Separator, **`HEALTH`:** "Maximum capacity" and its percentage (full capacity ÷
    design capacity), a `Meter` under it, then "Capacity current / design Wh" and

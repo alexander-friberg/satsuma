@@ -71,7 +71,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `textSecondary` | white `.55` | Status, body, values, the date. |
 | `textTertiary` | white `.45` | Section labels, ages, hints, footer, placeholder. |
 | `accent` | `#6d9863` | Toggle on, active icon chip. The one colour. |
-| `onFill` | `#1c1c20` | Icon on a capsule slider's white fill. |
+| `onFill` | `#1c1c20` | Icon on a capsule slider's white fill; the charging bolt over the battery's fill bar (#114). |
 | `shadowCard` | `0 12 32`, black `.40` | Cards (y offset, blur, colour). |
 | `shadowLauncher` | `0 24 60`, black `.45` | Launcher card. |
 | `shadowText` | `0 1 2`, black `.35` | Inactive status text and glyphs, on the bare wallpaper. |
@@ -184,6 +184,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `batteryCardInset` | `2` | Outline's inner edge → the one fill bar (the bar's radius is `batteryCardRadius − batteryCardInset`). |
 | `batteryCardRadius` | `4` | Card glyph body. |
 | `batteryCardNub` | `2 × 6`, gap `2` | Card glyph nub (`batteryCardNubWidth`, `batteryCardNubHeight`, `batteryCardNubGap`), fully round. |
+| `batteryCardBolt` | `13` | Card glyph: the charging bolt's icon size, centred on the body (#114; agent decision: the drawn bolt, 20/24 of it, fits inside the outline). |
 | `cardControlRowHeight` | `28` | A label + control row in a card body ("Mute", "Night mode"). |
 | `rowGroupGap` | `6` | Above and below a separator between row groups in one list (power: Log out / Suspend). |
 | `chevronWidth` | `14` | Chevron above the arc peek (v2, #97; was 34). |
@@ -196,11 +197,13 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `statusX` | `32` | Screen left → the inactive status row (v2, #97). |
 | `statusBottom` | `28` | Screen bottom → bottom of the inactive status row, the active pills' row (v2, #97; was 34). |
 | `statusHeight` | `36` | Inactive status row; items centred in it. |
-| `statusGap` | `14` | Between status items (clock, battery, bolt, Wi-Fi) (v2, #97; was 24). |
-| `iconStatus` | `15` | Bolt and Wi-Fi glyphs in the inactive status. |
+| `statusGap` | `14` | Between status items (clock, battery, Wi-Fi) (v2, #97; was 24; the bolt is inside the battery since #114). |
+| `iconStatus` | `15` | The Wi-Fi glyph in the inactive status (the bolt moved into the battery, #114). |
 | `batteryBar` | `22 × 11` | Status battery glyph body, without the nub (`BatteryIcon.qml`, one fill bar; v2, #97). |
 | `batteryBarStroke` / `batteryBarInset` / `batteryBarRadius` | `1.5` / `1.5` / `3` | Status battery outline, outline → fill bar, corners. |
 | `batteryBarNub` | `1.5 × 4`, gap `1` | Status battery nub (`batteryBarNubWidth`, `batteryBarNubHeight`, `batteryBarNubGap`). |
+| `batteryBarBolt` | `10` | Status battery (and the active battery pill): the charging bolt's icon size, centred on the body (#114; agent decision, by eye: 13 cut the outline). |
+| `batteryBoltStroke` | `1` | Lucide stroke of the solid charging bolt (`zap`, filled), both glyph sizes (#114; agent decision: the default 2 blurs the zig-zag at 10). Over the fill bar the bolt is `onFill`, over the empty part `textPrimary`. |
 
 ---
 

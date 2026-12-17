@@ -5,9 +5,11 @@ import qs.components
 import qs.services
 import qs.theme
 
-// Body of the Wi-Fi card (cards.md → Wi-Fi); the master switch is in the title row
-// (CardHost). Networks as list rows: glyph by strength, "connected" (selected) or
-// "saved", a lock on secured networks that aren't saved. A click connects to a saved
+// Body of the Wi-Fi card (cards.md → Wi-Fi; v2 spec §7, #96); the master toggle is
+// in the title row (CardHost). Networks as chip rows, the glyph by strength:
+// `KNOWN NETWORK` over the connected one (green chip), `OTHER NETWORKS` over the
+// rest (just `NETWORKS` when none is connected; agent decision #96). Status
+// "connecting…" or "saved"; a lock on every secured network. A click connects to a saved
 // or open network; on one that needs a password the row opens a password field under
 // it (#70): Enter joins ("connecting…"), a failure clears the field and says why in
 // its placeholder, Esc or a second click closes it. Scans while the card is open. More than `cardRowsVisible` networks:
@@ -21,11 +23,18 @@ Item {
 
     // Row model for the list (pure, for tests).
     function rowsOf(nets: var, joining: string): var {
-        return nets.map(n => ({
+        // Connected first (Wifi.networks is sorted so): the first unconnected row
+        // starts the second group.
+        const anyConnected = nets.length > 0 && nets[0].connected;
+        return nets.map((n, i) => ({
             icon: Wifi.strengthGlyph(n.strength),
+            chip: true,
+            active: n.connected,
             label: n.name,
-            status: n.connected ? "connected" : n.name === joining ? "connecting…" : n.known ? "saved" : "",
-            trailingIcon: n.secured && !n.known ? "lock" : ""
+            status: n.connected ? "" : n.name === joining ? "connecting…" : n.known ? "saved" : "",
+            trailingIcon: n.secured ? "lock" : "",
+            header: n.connected ? (i === 0 ? "Known network" : "")
+                : i === (anyConnected ? 1 : 0) ? (anyConnected ? "Other networks" : "Networks") : ""
         }));
     }
 
@@ -61,7 +70,7 @@ Item {
         const i = list.expandedIndex;
         if (i < 0)
             return;
-        const bottom = (i + 1) * list.pitch + Theme.searchHeight;
+        const bottom = list.bottomOf(i) + Theme.rowSpacing + Theme.searchHeight;
         if (bottom > scroller.contentY + scroller.height)
             scroller.contentY = bottom - scroller.height;
     }
@@ -69,12 +78,13 @@ Item {
     Flickable {
         id: scroller
 
-        // The rows' outlines draw `bleed` past the body on each side (to rowCardInset),
+        // The rows' fills draw `bleed` past the body on each side (to rowCardInset),
         // so the clip area is that much wider.
         x: -list.bleed
         visible: root.listed
         width: parent.width + 2 * list.bleed
-        height: Math.min(list.height, Theme.cardRowsVisible * list.pitch - Theme.rowSpacing)
+        // About `cardRowsVisible` rows (with their labels), then scroll.
+        height: Math.min(list.height, list.bottomOf(Theme.cardRowsVisible - 1))
         contentHeight: list.height
         clip: true
         boundsBehavior: Flickable.StopAtBounds
@@ -93,8 +103,8 @@ Item {
         }
     }
 
-    // The password field under the asking row (a SearchField with `inCard`: the card-radius outline,
-    // `lock` glyph, dots). Focused when it opens.
+    // The password field under the asking row (a SearchField with `inCard`: radius
+    // `radiusRow`, `lock` glyph, dots). Focused when it opens.
     Component {
         id: passwordField
 
@@ -132,15 +142,15 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             name: Wifi.enabled ? "wifi-zero" : "wifi-off"
             size: Theme.iconEmpty
-            color: Theme.outline
+            color: Theme.textTertiary
         }
 
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             text: !Wifi.available ? "No Wi-Fi device" : Wifi.enabled ? "No networks found" : "Wi-Fi is off"
-            color: Theme.textMuted
+            color: Theme.textSecondary
             font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontLabel
+            font.pixelSize: Theme.fontBody
             font.weight: Theme.fontWeight
         }
     }

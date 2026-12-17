@@ -5,18 +5,21 @@ import qs.components
 import qs.services
 import qs.theme
 
-// Body of the battery card (cards.md → Battery card):
-// 1. Charge: the battery glyph (bar style, 4 segments, `batteryLow` under 15%, a bolt
-//    while charging), the percentage (`fontTitle`) and time left / to full.
-// 2. Health: "Health" and its percentage, a read-only meter, then capacity and charge
-//    cycles; health lines hide when the hardware doesn't report them.
-// 3. Power profile: Saver / Balanced / Performance tiles (power-profiles-daemon).
-// The card only opens with a battery (ActiveBar).
+// Body of the battery card (cards.md → Battery; v2 spec §7, #96). The percentage is
+// in the title row (CardHost).
+// 1. Charge: the v2 glyph (one fill bar, `batteryLow` under 15%), a bolt while
+//    charging, then the time ("3 h 40 min remaining", "… to full").
+// 2. `HEALTH`: "Maximum capacity" and its percentage, a meter, then capacity and
+//    cycles; hidden when the hardware doesn't report health, cycles only when
+//    counted.
+// 3. `POWER MODE`: a segmented control, Saver / Balanced / Perform
+//    (power-profiles-daemon).
+// Sections are split by separators. The card only opens with a battery (ActiveBar).
 Column {
     id: root
 
-    // "3 h 40 min left", "1 h 5 min to full", "Fully charged", or "" when unknown
-    // (pure, for tests).
+    // "3 h 40 min remaining", "1 h 5 min to full", "Fully charged", or "" when
+    // unknown (pure, for tests).
     function timeText(charging: bool, full: bool, toEmpty: real, toFull: real): string {
         if (full)
             return "Fully charged";
@@ -25,11 +28,10 @@ Column {
             return "";
         const h = Math.floor(s / 3600);
         const m = Math.round((s % 3600) / 60);
-        return (h > 0 ? h + " h " : "") + m + " min " + (charging ? "to full" : "left");
+        return (h > 0 ? h + " h " : "") + m + " min " + (charging ? "to full" : "remaining");
     }
 
-    readonly property var tileLabels: ({ "power-saver": "Saver", balanced: "Balanced", performance: "Performance" })
-    readonly property var tileIcons: ({ "power-saver": "leaf", balanced: "scale", performance: "zap" })
+    readonly property var profileLabels: ({ "power-saver": "Saver", balanced: "Balanced", performance: "Perform" })
 
     width: Theme.cardWidth - 2 * Theme.cardPadding
 
@@ -37,49 +39,29 @@ Column {
     Row {
         spacing: Theme.batteryCardGap
 
-        Item {
-            width: Theme.batteryCardWidth
-            height: Theme.batteryCardHeight
-
-            BatteryGlyph {
-                anchors.fill: parent
-                segments: Theme.batteryLargeSegments
-                level: Battery.level
-                low: Battery.low
-            }
+        BatteryIcon {
+            anchors.verticalCenter: parent.verticalCenter
+            level: Battery.level
+            low: Battery.low
         }
 
-        Column {
+        // Charging: the bolt, as in the compact status (battery-charging).
+        Icon {
             anchors.verticalCenter: parent.verticalCenter
+            visible: Battery.charging
+            name: "zap"
+            size: Theme.iconRow
+            color: Theme.textSecondary
+        }
 
-            Row {
-                spacing: Theme.cardLineGap
-
-                Text {
-                    text: Math.round(Battery.level * 100) + "%"
-                    color: Theme.text
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontTitle
-                    font.weight: Theme.fontWeight
-                }
-
-                // Charging: the bolt, as in the compact status (battery-charging).
-                Icon {
-                    anchors.verticalCenter: parent.verticalCenter
-                    visible: Battery.charging
-                    name: "zap"
-                    size: Theme.iconRow
-                }
-            }
-
-            Text {
-                visible: text !== ""
-                text: root.timeText(Battery.charging, Battery.full, Battery.timeToEmpty, Battery.timeToFull)
-                color: Theme.textMuted
-                font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSmall
-                font.weight: Theme.fontWeight
-            }
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: text !== ""
+            text: root.timeText(Battery.charging, Battery.full, Battery.timeToEmpty, Battery.timeToFull)
+            color: Theme.textSecondary
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.fontBody
+            font.weight: Theme.fontWeight
         }
     }
 
@@ -87,37 +69,17 @@ Column {
     Column {
         visible: Battery.health >= 0
         width: parent.width
-        topPadding: Theme.cardSectionGap
-        spacing: Theme.cardLabelGap
 
-        Item {
+        // Separator, `cardSectionGap` either side.
+        Separator {
             width: parent.width
-            height: healthLabel.height
-
-            Text {
-                id: healthLabel
-
-                text: "Health"
-                color: Theme.text
-                font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontLabel
-                font.weight: Theme.fontWeight
-            }
-
-            Text {
-                anchors.right: parent.right
-                text: Math.round(Battery.health * 100) + "%"
-                color: Theme.text
-                font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontLabel
-                font.weight: Theme.fontWeight
-            }
+            gapAbove: Theme.cardSectionGap
+            gapBelow: Theme.cardSectionGap
         }
 
-        Slider {
-            width: parent.width
-            readOnly: true
-            value: Battery.health
+        SectionLabel {
+            bottomPadding: Theme.cardLabelGap
+            text: "Health"
         }
 
         Column {
@@ -125,77 +87,77 @@ Column {
             spacing: Theme.cardLineGap
 
             Repeater {
-                // [label, value]; cycles only when the hardware counts them.
-                model: [["Capacity", Battery.capacity.toFixed(1) + " / " + Battery.designCapacity.toFixed(1) + " Wh"]]
-                       .concat(Battery.cycles >= 0 ? [["Charge cycles", Battery.cycles.toString()]] : [])
+                // [label, value, meter under it]; cycles only when the hardware counts them.
+                model: [["Maximum capacity", Math.round(Battery.health * 100) + "%", true],
+                        ["Capacity", Battery.capacity.toFixed(1) + " / " + Battery.designCapacity.toFixed(1) + " Wh", false]]
+                       .concat(Battery.cycles >= 0 ? [["Cycles", Battery.cycles.toString(), false]] : [])
 
-                Item {
+                // A "label … value" line in `fontBody` (label `textSecondary`, value
+                // `textPrimary`, right), the health meter under the first.
+                Column {
                     id: line
 
                     required property var modelData
 
                     width: parent.width
-                    height: lineLabel.height
+                    spacing: Theme.cardLineGap
 
-                    Text {
-                        id: lineLabel
+                    Item {
+                        width: parent.width
+                        height: lineLabel.height
 
-                        text: line.modelData[0]
-                        color: Theme.textMuted
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.fontSmall
-                        font.weight: Theme.fontWeight
+                        Text {
+                            id: lineLabel
+
+                            text: line.modelData[0]
+                            color: Theme.textSecondary
+                            font.family: Theme.fontFamily
+                            font.pixelSize: Theme.fontBody
+                            font.weight: Theme.fontWeight
+                        }
+
+                        Text {
+                            anchors.right: parent.right
+                            text: line.modelData[1]
+                            color: Theme.textPrimary
+                            font.family: Theme.fontFamily
+                            font.pixelSize: Theme.fontBody
+                            font.weight: Theme.fontWeight
+                        }
                     }
 
-                    Text {
-                        anchors.right: parent.right
-                        text: line.modelData[1]
-                        color: Theme.textMuted
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.fontSmall
-                        font.weight: Theme.fontWeight
+                    Meter {
+                        visible: line.modelData[2]
+                        width: parent.width
+                        value: Battery.health
                     }
                 }
             }
         }
     }
 
-    // 3. Power profile
+    // 3. Power mode
     Column {
+        visible: Battery.profiles.length > 0
         width: parent.width
-        topPadding: Theme.cardSectionGap
-        spacing: Theme.cardLabelGap
 
-        Text {
-            text: "Power profile"
-            color: Theme.textMuted
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSmall
-            font.weight: Theme.fontWeight
+        // Separator, `cardSectionGap` either side.
+        Separator {
+            width: parent.width
+            gapAbove: Theme.cardSectionGap
+            gapBelow: Theme.cardSectionGap
         }
 
-        // The grid runs to `rowCardInset` from the card's edge, like list rows.
-        Row {
-            id: tiles
+        SectionLabel {
+            bottomPadding: Theme.cardLabelGap
+            text: "Power mode"
+        }
 
-            readonly property real bleed: Theme.cardPadding - Theme.rowCardInset
-
-            x: -tiles.bleed
-            spacing: Theme.tileGap
-
-            Repeater {
-                model: Battery.profiles
-
-                ProfileTile {
-                    required property string modelData
-
-                    width: (root.width + 2 * tiles.bleed - (Battery.profiles.length - 1) * Theme.tileGap) / Battery.profiles.length
-                    icon: root.tileIcons[modelData]
-                    label: root.tileLabels[modelData]
-                    selected: Battery.profile === modelData
-                    onClicked: Battery.setProfile(modelData)
-                }
-            }
+        SegmentedControl {
+            width: parent.width
+            labels: Battery.profiles.map(p => root.profileLabels[p] ?? p)
+            currentIndex: Battery.profiles.indexOf(Battery.profile)
+            onSelected: i => Battery.setProfile(Battery.profiles[i])
         }
     }
 }

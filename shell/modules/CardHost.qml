@@ -14,7 +14,9 @@ import qs.theme
 // clamped to `marginX`. One card at a time: switching plays the exit, then the enter,
 // both at durFast (150 + 150 ≤ durMax).
 // Bodies: notifications (#24), volume (#25), brightness (#26), Wi-Fi (#27),
-// Bluetooth (#28), power (#29), battery (#30).
+// Bluetooth (#28), power (#29), battery (#30); v2 (#96). Title rows (v2 spec §7):
+// the toggle cards' master toggle, "Clear all" on notifications, the percentage on
+// battery, then the close x.
 Scope {
     Variants {
         model: Quickshell.screens
@@ -81,6 +83,29 @@ Scope {
                     onTriggered: card.switching = false
                 }
 
+                // Title-row trailing items (Card.trailingItem), kept in a hidden holder
+                // until the card takes one into its title row.
+                Item {
+                    visible: false
+
+                    TextButton {
+                        id: clearAll
+
+                        text: "Clear all"
+                        onClicked: Notifications.clearAll()
+                    }
+
+                    Text {
+                        id: batteryPercent
+
+                        text: Math.round(Battery.level * 100) + "%"
+                        color: Theme.textPrimary
+                        font.family: Theme.fontFamily
+                        font.pixelSize: Theme.fontRow
+                        font.weight: Theme.fontWeight
+                    }
+                }
+
                 Component {
                     id: notificationsBody
 
@@ -143,8 +168,9 @@ Scope {
                         x: Math.max(Theme.marginX, Math.min(parent.width - Theme.marginX - width, host.centreX - width / 2))
                         y: host.bottom - height
                         origin: Qt.point(host.centreX - x, height)
-                        title: ({ notifications: "Notifications", power: "Power", battery: "Battery", bluetooth: "Bluetooth", wifi: "Wi-Fi", volume: "Volume", brightness: "Brightness" })[host.shown] ?? host.shown
-                        // Toggle cards: the master switch replaces the x (cards.md).
+                        title: ({ notifications: "Notifications", power: "Power", battery: "Battery", bluetooth: "Bluetooth", wifi: "Wi-Fi", volume: "Sound", brightness: "Display" })[host.shown] ?? host.shown
+                        trailingItem: host.shown === "notifications" && Notifications.unread > 0 ? clearAll : host.shown === "battery" ? batteryPercent : null
+                        // Toggle cards: the master toggle, then the x (cards.md).
                         titleControl: host.shown === "wifi" || host.shown === "bluetooth" ? "switch" : "close"
                         switchChecked: host.shown === "wifi" ? Wifi.enabled : host.shown === "bluetooth" && BluetoothState.enabled
                         switchEnabled: host.shown === "wifi" ? Wifi.available : host.shown !== "bluetooth" || BluetoothState.available

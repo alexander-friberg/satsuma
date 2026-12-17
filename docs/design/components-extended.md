@@ -12,8 +12,8 @@ value comes from [tokens.md](tokens.md).
 > Search field, List row (with `IconChip.qml` and a check) and Notification item
 > (a tile) follow v2; new are `TextButton.qml`, `SegmentedControl.qml`,
 > `SectionLabel.qml`. The **inner radius rule** below is v1: v2 gives each part its
-> own radius. Badge stays v1 until #98; Profile tile until #96 replaces it with the
-> segmented control.
+> own radius. Badge stays v1 until #98. The v1 profile tile is gone: the battery card
+> uses the segmented control (#96).
 
 > **Inner radius rule (v1).** Shapes *inside a card* (rows, sliders, buttons, tiles) use
 > `radiusCard` (20), not `radiusPill`. On a 38-tall element this still looks fully
@@ -113,13 +113,3 @@ rows brighten on hover / press with `easeEnter` and dim back with `easeExit`.
 - New tile: slides in from `notificationSlide` 16 above and fades in, `durNormal`,
   `easeEnter`; its height grows from 0 at the same time, so the others shift down.
   Dismissed: height collapses, `durFast`, `easeExit`.
-
-## Profile tile — `ProfileTile.qml` (seen in cards.png)
-
-- A three-way choice shown as equal tiles in a grid, gap `tileGap` 8. In a card the
-  grid runs to `rowCardInset` 20 from the card's outer edge, like list rows.
-- Tile height `tileHeight` 88, radius `radiusCard`. Icon (`iconRow` 28) above a label
-  (14), `tileGap` 8 apart, centred in the tile.
-- Selected tile: `outline`, `stroke` 3. Others: no outline; hover shows it at
-  `opacityHover` 50%, `durFast`, as on list rows (Alex, #7).
-- Used for the power profile (Saver / Balanced / Performance).

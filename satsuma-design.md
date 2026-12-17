@@ -460,7 +460,7 @@ the per-image files.
 | `components.png` / `.md` | Base components: pill, switch, chevron, hamburger, window controls, card. |
 | `bar-active.png` / `.md` | Active state: overlay, arc launcher, quick settings, transition. |
 | `bar-inactive.png` / `.md` | Inactive state: window frame, workspace dots, compact status, pull-up hint. |
-| `components-extended.png` / `.md` | Slider, badge, search field, list row, notification item, profile tile; the inner radius rule. |
+| `components-extended.png` / `.md` | Slider, meter, badge, search field, list row, notification tile, segmented control; the v1 inner radius rule. |
 | `cards.png` / `.md` | Every card: notifications (+ empty), volume, brightness, power, Wi-Fi, Bluetooth, battery. |
 | `context-volume-card.png` / `.md` | How a card sits over the active bar. |
 | `context-launcher.png` / `.md` | The app launcher card. |

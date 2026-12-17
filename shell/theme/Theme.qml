@@ -104,8 +104,6 @@ Singleton {
     readonly property int rowGap: 10
     readonly property int rowSpacing: 2
     readonly property int rowCardInset: 8
-    readonly property int tileHeight: 88
-    readonly property int tileGap: 8
     readonly property int badgeSize: 24
     readonly property int badgePadding: 8
     readonly property int badgeRing: 3
@@ -118,10 +116,9 @@ Singleton {
     readonly property int notificationLineGap: 4
     readonly property int notificationBodyLines: 2
     readonly property int notificationVisible: 5
-    readonly property int notificationClearGap: 24
-    readonly property int iconEmpty: 52
-    readonly property int emptyStatePadding: 32
-    readonly property int emptyStateGap: 16
+    readonly property int iconEmpty: 24
+    readonly property int emptyStatePadding: 28
+    readonly property int emptyStateGap: 10
     readonly property int launcherWidth: 640
     readonly property real launcherTop: 0.24
     readonly property real lockClockY: 0.35
@@ -129,15 +126,25 @@ Singleton {
     readonly property int launcherHintGap: 32
     readonly property int pressedRing: 40
     readonly property int pressedRingStroke: 3
-    readonly property int cardOffset: 24
+    readonly property int cardOffset: 12
     readonly property int cardRowsVisible: 6
-    readonly property int cardItemGap: 20
-    readonly property int cardLineGap: 8
-    readonly property int batteryCardWidth: 112
-    readonly property int batteryCardHeight: 52
-    readonly property int batteryCardGap: 24
-    readonly property int cardSectionGap: 24
-    readonly property int cardLabelGap: 12
+    readonly property int cardItemGap: 8
+    readonly property int cardLineGap: 6
+    readonly property int batteryCardWidth: 32
+    readonly property int batteryCardHeight: 16
+    readonly property int batteryCardGap: 12
+    // v2 card glyph (#96): one proportional fill bar (BatteryIcon.qml)
+    readonly property int batteryCardStroke: 1
+    readonly property int batteryCardInset: 2
+    readonly property int batteryCardRadius: 4
+    readonly property int batteryCardNubWidth: 2
+    readonly property int batteryCardNubHeight: 6
+    readonly property int batteryCardNubGap: 2
+    // v2 card bodies (#96)
+    readonly property int cardControlRowHeight: 28
+    readonly property int rowGroupGap: 6
+    readonly property int cardSectionGap: 12
+    readonly property int cardLabelGap: 4
     readonly property int cardWidth: 320
     readonly property int cardPadding: 16
     readonly property int cardDividerGap: 10
@@ -192,7 +199,6 @@ Singleton {
     readonly property int arcBottom: 120
     readonly property int gapBatteryMail: 72
     readonly property int gapPills: 40
-    readonly property int batteryLargeSegments: 4
     readonly property int arcIconOffset: 56
     readonly property int arcIconStep: 12 // degrees
     readonly property int arcIconLift: 8

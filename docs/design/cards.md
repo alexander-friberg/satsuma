@@ -2,50 +2,64 @@
 
 ![cards](cards.png)
 
-All cards use `Card.qml` ([components.md](components.md)): `surface` fill, `outline`,
-`stroke` 3 (#87), `radiusCard` 20, width `cardWidth` 404, title (`fontTitle` 32), 1 px white
-divider, body. Elements inside follow the **inner radius rule**
-([components-extended.md](components-extended.md)). Values: [tokens.md](tokens.md).
+All cards use `Card.qml` ([components.md](components.md)), in v2 since #95/#96:
+frosted glass, hairline, `radiusCard` 16, width `cardWidth` 320, title 14 / 600,
+separator, body. The v2 layouts are in the [v2 spec §7](v2/README.md) and
+[v2/cards.png](v2/cards.png); this page is the reference for behaviour. Values:
+[tokens.md](tokens.md).
 
 The values in the mockup (62%, 312 cycles, network names…) are sample data.
 
 ## Title row
 
-- Default: title left, close `x` right (`iconClose`, `textSecondary`).
-- **Toggle cards** (Wi-Fi, Bluetooth): the master on/off **toggle** sits before the
-  `x` (v2, Alex #96 Q1). Every card also closes by clicking outside or `Esc`.
+- Title left; then an optional trailing item ("Clear all" on notifications, the
+  percentage on battery); then, on toggle cards, the master **toggle**; then the
+  close `x` (`iconClose`, `textSecondary`) (v2, Alex #96 Q1). Every card also closes
+  by clicking outside or `Esc`.
 - **App launcher card:** the search field takes the title's place (see
   context-launcher.md).
 
 ## Cards
 
+Body spacing (v2 cards.png, #96): controls `cardItemGap` 8 apart; a label + control
+row (`Mute`) is `cardControlRowHeight` 28; a section separator has `cardSectionGap`
+12 either side; a section label sits `cardLabelGap` 4 above its rows.
+
 | Card | Opened by | Body |
 |---|---|---|
-| **Notifications** | Click on mail pill | Notification items (newest first, scrolls after ~5), "Clear all" compact button bottom-right. |
-| **Notifications, empty** | Same, with nothing unread | Centered mail glyph (outline color, 52) and "All caught up" in `textMuted`. |
-| **Volume** | Right-click on volume icon | Slider with value; "Mute" row with a toggle; "Output" label then audio outputs as list rows, the active one selected. Click a row to switch output. |
-| **Brightness** | Right-click on brightness icon | Slider; "Night mode" row with a toggle; **warmth slider** (moon icon) shown only while night mode is on: it appears with `durNormal`, `easeEnter`, and collapses with `easeExit`. |
-| **Power** | Click on power pill | Five list rows: Lock, Log out, Suspend, Reboot, Shut down. **Each acts immediately on click, with no confirmation.** Keyboard focus starts on Lock. |
-| **Wi-Fi** | Right-click on Wi-Fi icon | Master switch in title row. Networks as list rows: connected one selected with "connected", known ones "saved", secured ones show a lock. Signal strength is shown by the wifi glyph's arcs. Click a row to connect. |
-| **Bluetooth** | Right-click on Bluetooth icon | Master switch in title row. Devices as list rows with a fitting glyph and "connected" / "paired". Click a row to connect/disconnect. |
+| **Notifications** | Click on mail pill | "Clear all" text button in the title row (only while there are notifications). Notification tiles, newest first, scrolling after ~5. |
+| **Notifications, empty** | Same, with nothing unread | Centred Lucide `bell` (`iconEmpty` 24, `textTertiary`) and "No notifications" (`fontBody`, `textSecondary`); `emptyStatePadding` 28 above and below. |
+| **Sound** (v1 Volume) | Right-click on volume icon | Capsule slider with value; "Mute" row with a toggle; separator; `OUTPUT` label, then the outputs as plain-icon rows, the active one with a check. Click a row to switch output. |
+| **Display** (v1 Brightness) | Right-click on brightness icon | Capsule slider (`sun`) with value; "Night mode" row with a toggle; the **warmth slider** (`moon`) with value, always shown, greyed out (`opacityDisabled`, fading `durFast`) while night mode is off (Alex, #96 Q2); the hint "Warmth shows only while night mode is on." (`fontCaption`, `textTertiary`). |
+| **Power** | Click on power pill | Plain-icon rows Lock, Log out; a separator (`rowGroupGap` 6 either side); Suspend, Reboot, Shut down. **Each acts immediately on click, with no confirmation.** Keyboard focus starts on Lock and shows as the row's fill. |
+| **Wi-Fi** | Right-click on Wi-Fi icon | Master toggle in the title row. `KNOWN NETWORK` over the connected network (green chip); `OTHER NETWORKS` over the rest (grey chips); just `NETWORKS` when none is connected (agent decision #96). Statuses "connecting…" / "saved"; a lock on every secured network. Signal strength in the chip's wifi glyph. Click a row to connect; a secured unknown network opens the password field under its row (#70). |
+| **Bluetooth** | Right-click on Bluetooth icon | Master toggle in the title row. `DEVICES`, then devices as chip rows with a fitting glyph; connected = green chip and "connected". Click a row to connect/disconnect. |
 | **Battery** | Click on the battery (active bar) | See below. |
+
+Wi-Fi and Bluetooth with the radio off or nothing listed show the same empty state as
+notifications, with their own glyph and text.
 
 ## Battery card
 
-1. **Charge:** large battery glyph in the bar style (white outline, 4 segments, nub).
-   Segments fill in quarters, rounded to the nearest, at least one above 0% (#75). Next to it, percentage (`fontTitle`) and time left or
-   time to full (`textMuted`). Charging shows `battery-charging` style; under 15%,
-   segments use `batteryLow`.
-2. **Health:** "Health" and percentage (full capacity ÷ design capacity), a read-only
-   meter, then "Capacity: current / design Wh" and "Charge cycles". **Hide the cycles
-   row when the hardware doesn't report it.**
-3. **Power profile:** three profile tiles, Saver / Balanced / Performance. Click to
-   switch. Backed by `power-profiles-daemon`.
+Title row: the percentage (`fontRow`, `textPrimary`) before the `x`.
+
+1. **Charge:** the v2 battery glyph (`BatteryIcon.qml`: `batteryCard` 32 × 16
+   outline, **one fill bar** proportional to the charge, nub; `batteryLow` under
+   15%), a bolt while charging, then "3 h 40 min remaining" / "1 h 5 min to full" /
+   "Fully charged" (`fontBody`, `textSecondary`).
+2. Separator, **`HEALTH`:** "Maximum capacity" and its percentage (full capacity ÷
+   design capacity), a `Meter` under it, then "Capacity current / design Wh" and
+   "Cycles" (label `textSecondary`, value `textPrimary` right). **Hide the cycles
+   line when the hardware doesn't report it**, and the whole section without health
+   data.
+3. Separator, **`POWER MODE`:** a segmented control, Saver / Balanced / Perform.
+   Click to switch. Backed by `power-profiles-daemon`.
 
 The whole card is hidden (and the battery not clickable) on machines without a battery.
 
 ## Placement
 
-A card opens above the element that opened it, 24 px above the bar pills,
-horizontally centered on that element but kept at least `marginX` from the screen
-edges. See [context-volume-card.md](context-volume-card.md).
+A card opens above the element that opened it, `cardOffset` 12 above the bar pills
+(v2; 24 in v1), horizontally centred on that element but kept at least `marginX`
+from the screen edges, the pills' own margin, so a clamped card lines up with the
+power pill (v2 spec §7; `marginX` becomes v2's 32 with the active bar, #98). See [context-volume-card.md](context-volume-card.md).

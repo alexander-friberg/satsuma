@@ -5,9 +5,10 @@ import qs.components
 import qs.services
 import qs.theme
 
-// Body of the Bluetooth card (cards.md → Bluetooth); the master switch is in the
-// title row (CardHost). Paired and connected devices as list rows: a glyph for the
-// kind, "connected" (the first one selected) or "paired". A click connects or
+// Body of the Bluetooth card (cards.md → Bluetooth; v2 spec §7, #96); the master
+// toggle is in the title row (CardHost). `DEVICES`, then paired and connected
+// devices as chip rows, a glyph for the kind; connected = green chip and
+// "connected". A click connects or
 // disconnects. More than `cardRowsVisible`: the list scrolls. Bluetooth off, no
 // adapter, or nothing paired: the empty state, as in the Wi-Fi card.
 Item {
@@ -15,10 +16,13 @@ Item {
 
     // Row model for the list (pure, for tests).
     function rowsOf(devs: var): var {
-        return devs.map(d => ({
+        return devs.map((d, i) => ({
             icon: BluetoothState.glyphOf(d.kind),
+            chip: true,
+            active: d.connected,
             label: d.name,
-            status: d.connected ? "connected" : "paired"
+            status: d.connected ? "connected" : "",
+            header: i === 0 ? "Devices" : ""
         }));
     }
 
@@ -30,12 +34,13 @@ Item {
     Flickable {
         id: scroller
 
-        // The rows' outlines draw `bleed` past the body on each side (to rowCardInset),
+        // The rows' fills draw `bleed` past the body on each side (to rowCardInset),
         // so the clip area is that much wider.
         x: -list.bleed
         visible: root.listed
         width: parent.width + 2 * list.bleed
-        height: Math.min(list.height, Theme.cardRowsVisible * list.pitch - Theme.rowSpacing)
+        // About `cardRowsVisible` rows (with the label), then scroll.
+        height: Math.min(list.height, list.bottomOf(Theme.cardRowsVisible - 1))
         contentHeight: list.height
         clip: true
         boundsBehavior: Flickable.StopAtBounds
@@ -65,15 +70,15 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             name: BluetoothState.enabled ? "bluetooth" : "bluetooth-off"
             size: Theme.iconEmpty
-            color: Theme.outline
+            color: Theme.textTertiary
         }
 
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             text: !BluetoothState.available ? "No Bluetooth adapter" : BluetoothState.enabled ? "No paired devices" : "Bluetooth is off"
-            color: Theme.textMuted
+            color: Theme.textSecondary
             font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontLabel
+            font.pixelSize: Theme.fontBody
             font.weight: Theme.fontWeight
         }
     }

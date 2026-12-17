@@ -5,15 +5,21 @@ import qs.components
 import qs.services
 import qs.theme
 
-// Body of the volume card (cards.md → Volume): slider with the value, "Mute"
-// row with a toggle (on = muted), then "Output" and the
-// hardware outputs as list rows, the active one marked "active"; a click switches to it.
+// Body of the sound card (cards.md → Sound; v2 spec §7, #96): the capsule slider
+// (volume glyph) with its value, a "Mute" row with a toggle (on = muted), a
+// separator, then `OUTPUT` and the hardware outputs as plain-icon rows, the active
+// one with a check; a click switches to it.
 Column {
     id: root
 
     // Lucide glyph for an output, from its name (pure, for tests).
     function glyphOf(label: string): string {
         return /head(phone|set)|earbud|airpod|buds/i.test(label) ? "headphones" : "speaker";
+    }
+
+    // Row model for the outputs (pure, for tests).
+    function rowsOf(outputs: var): var {
+        return outputs.map(o => ({ icon: root.glyphOf(o.label), label: o.label, checked: o.active }));
     }
 
     width: Theme.cardWidth - 2 * Theme.cardPadding
@@ -30,46 +36,47 @@ Column {
 
     Item {
         width: parent.width
-        height: mute.height
+        height: Theme.cardControlRowHeight
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
             text: "Mute"
-            color: Theme.text
+            color: Theme.textPrimary
             font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontLabel
+            font.pixelSize: Theme.fontRow
             font.weight: Theme.fontWeight
         }
 
         Toggle {
-            id: mute
-
             anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
             checked: Audio.muted
             enabled: Audio.ready
             onToggled: Audio.toggleMute()
         }
     }
 
-    // "Output" and its rows; the section gap replaces the item gap above it.
+    // Separator, `OUTPUT` and its rows; `cardSectionGap` either side of the
+    // separator (the column's item gap is part of the one above).
     Column {
         visible: Audio.outputs.length > 0
         width: parent.width
         topPadding: Theme.cardSectionGap - Theme.cardItemGap
-        spacing: Theme.cardLabelGap
 
-        Text {
+        Separator {
+            width: parent.width
+        }
+
+        SectionLabel {
+            topPadding: Theme.cardSectionGap
+            bottomPadding: Theme.cardLabelGap
             text: "Output"
-            color: Theme.textMuted
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSmall
-            font.weight: Theme.fontWeight
         }
 
         RowList {
             width: parent.width
             inCard: true
-            model: Audio.outputs.map(o => ({ icon: root.glyphOf(o.label), label: o.label, status: o.active ? "active" : "" }))
+            model: root.rowsOf(Audio.outputs)
             currentIndex: Audio.outputs.findIndex(o => o.active)
             onActivated: i => Audio.setOutput(Audio.outputs[i].id)
         }

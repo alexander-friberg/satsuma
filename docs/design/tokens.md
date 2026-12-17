@@ -123,8 +123,6 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `rowGap` | `10` | Icon → label → status → trailing element → check in a row; notification chip → text (v2, #95; was 16). |
 | `rowSpacing` | `2` | Between rows in a list (v2, #95; was 4). |
 | `rowCardInset` | `8` | Card's outer edge → a row's outer edge: rows draw 8 past `cardPadding`, so their text lines up with the title (v2, #95; was 20). |
-| `tileHeight` | `88` | Profile tiles (power profile). |
-| `tileGap` | `8` | Between profile tiles, and icon → label inside a tile (cards.png). |
 | `badgeSize` | `24` | Unread badge height / min-width. #87 (was 32, with the smaller pills). |
 | `badgePadding` | `8` | Badge digits ↔ edge, horizontally (components-extended.md). |
 | `badgeRing` | `3` | (#87, was 5, with `stroke`) Ring in the colour behind the badge that cuts it out of its host's outline. |
@@ -137,10 +135,9 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `notificationLineGap` | `4` | App-name line → body (measured). |
 | `notificationBodyLines` | `2` | Body lines before the ellipsis. |
 | `notificationVisible` | `5` | Items shown in the notification card before it scrolls (cards.md "~5"). #24. |
-| `notificationClearGap` | `24` | Last notification item → "Clear all" button (measured ≈ 26 in cards.png; grid). #24. |
-| `iconEmpty` | `52` | Glyph of a card's empty state, in `outline` (cards.md: notifications, empty). #24. |
-| `emptyStatePadding` | `32` | Above the empty-state glyph and below its text (measured 32 / 23 in cards.png; one value, grid). #24. |
-| `emptyStateGap` | `16` | Empty-state glyph → text (measured). #24. |
+| `iconEmpty` | `24` | Glyph of a card's empty state (Lucide `bell` for notifications), `textTertiary` (v2, #96; was 52). |
+| `emptyStatePadding` | `28` | Above the empty-state glyph and below its text (v2 cards.png, #96; was 32). |
+| `emptyStateGap` | `10` | Empty-state glyph → text (v2, #96; was 16). |
 | `launcherWidth` | `640` | App launcher card. |
 | `lockClockY` | `0.35` | Lock screen: clock centre, as a fraction of the screen height. Agent decision #76 (no mockup; Alex approved designing from the tokens). |
 | `lockGap` | `48` | Lock screen: clock → password field. Agent decision #76. |
@@ -148,15 +145,15 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `launcherHintGap` | `32` | Between the launcher footer's key hints (measured ≈ 33). Agent decision #31. |
 | `pressedRing` | `40` | Ring around the icon whose card is open (context-volume-card.md), in `outlineInBar`. #23; #87 (was 52, fits the 56 pill). |
 | `pressedRingStroke` | `3` | Its stroke (context-volume-card.md). #23. |
-| `cardOffset` | `24` | Gap between a card's bottom and the bar pills it opened from. |
+| `cardOffset` | `12` | Gap between a card's bottom and the bar pills it opened from (v2 spec §7, #96; was 24). |
 | `cardWidth` | `320` | Card width (v2, #95; was 404). Cards may grow; radius and border don't change. |
 | `cardPadding` | `16` | Inner padding (v2, #95; was 32). List rows draw past it to `rowCardInset` from the card's edge. |
 | `cardDividerGap` | `10` | Title row → separator and separator → body (v2, #95; was 16). |
 | `cardRowsVisible` | `6` | List rows shown in a card before the list scrolls (Wi-Fi networks, Bluetooth devices; cards.md gives no limit, agent decision #27). |
-| `cardLineGap` | `8` | Between stacked `fontSmall` lines in a card body (battery: capacity, cycles; measured pitch 27). #30. |
-| `cardItemGap` | `20` | Between controls stacked in a card body: slider ↔ switch row ↔ slider (measured 20–21 in cards.png, volume and brightness). #25. |
-| `cardSectionGap` | `24` | Above a section label in a card body ("Output"; measured ≈ 23). #25. |
-| `cardLabelGap` | `12` | Section label → its rows (measured ≈ 11–12). #25. |
+| `cardLineGap` | `6` | Between stacked `fontBody` lines in a card body (battery: maximum capacity → meter → capacity → cycles; v2, #96; was 8). |
+| `cardItemGap` | `8` | Between controls stacked in a card body: slider ↔ toggle row ↔ slider ↔ hint (v2 cards.png, #96; was 20). |
+| `cardSectionGap` | `12` | Above and below a section separator in a card body, and above a section label that follows rows (Wi-Fi "OTHER NETWORKS") (v2, #96; was 24). |
+| `cardLabelGap` | `4` | Section label → its rows or lines (v2, #96; was 12). |
 | `cardControlGap` | `8` | Between title-row items (trailing item, toggle, close `x`), and between the title and the first of them (v2, #95; was 16). |
 | `dotSize` | `38` | Workspace dot diameter. |
 | `dotPitch` | `94` | Center-to-center (gap 56). |
@@ -165,13 +162,18 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `arcBottom` | `120` | Active state: screen bottom → the arc's chord ends (stroke centre). Measured ≈ 118, grid. Agent decision #20. |
 | `gapBatteryMail` | `72` | Active bar: battery's right edge → mail pill (bar-active.md "about 72"). Agent decision #20. |
 | `gapPills` | `40` | Active bar: quick-settings pill → power pill. Agent decision #20; more air #87 (was 32). |
-| `batteryLargeSegments` | `4` | Charge segments in the battery card's glyph (was also the active bar's large battery until #84). #20. |
 | `arcIconOffset` | `56` | Arc stroke centre → launcher icon centre, along the arc's normal (bar-active.md "about 40 px above"; measured 42–66, grid). Alex confirmed, #21. |
 | `arcIconStep` | `12` (degrees) | Angle between neighbouring launcher slots; the outer two sit at ±24° (measured). Alex confirmed, #21. |
 | `arcIconLift` | `8` | Launcher icon hover lift along the arc's normal (bar-active.md). #21. |
 | `arcPeekWidth` | `416` | Inactive state: visible width of the arc peeking up from the screen edge. |
-| `batteryCard` | `112 × 52` | Battery card glyph (measured in cards.png). Agent decision #30. |
-| `batteryCardGap` | `24` | Battery card: glyph → percentage and time (measured ≈ 22; grid). #30. |
+| `batteryCard` | `32 × 16` | Battery card glyph body, without the nub (v2 cards.png, #96; was 112 × 52). |
+| `batteryCardGap` | `12` | Battery card: glyph (nub) → time text (v2, #96; was 24). |
+| `batteryCardStroke` | `1` | Card glyph outline, `textPrimary`. |
+| `batteryCardInset` | `2` | Outline's inner edge → the one fill bar (the bar's radius is `batteryCardRadius − batteryCardInset`). |
+| `batteryCardRadius` | `4` | Card glyph body. |
+| `batteryCardNub` | `2 × 6`, gap `2` | Card glyph nub (`batteryCardNubWidth`, `batteryCardNubHeight`, `batteryCardNubGap`), fully round. |
+| `cardControlRowHeight` | `28` | A label + control row in a card body ("Mute", "Night mode"). |
+| `rowGroupGap` | `6` | Above and below a separator between row groups in one list (power: Log out / Suspend). |
 | `batterySmall` | `68 × 28` | The bar battery in both states: inactive compact status and active bar (#84). |
 | `chevronWidth` | `34` | Chevron in the inactive bar (the sheet draws it larger). |
 | `chevronHeight` | `16` | |
@@ -319,7 +321,7 @@ device kinds).
 | `scaleCardOpen` | `0.92` | Card open: scale from this to 1 (`durNormal`, `easeEnter`); close reverses with `easeExit`. |
 | `scaleBadgePop` | `1.15` | Badge count change: 1 → this (`easeEnter`) → 1 (`easeExit`), `durFast` in total. |
 | `opacityDisabled` | `0.4` | Content of a disabled component; the outline is unchanged. |
-| `opacityHover` | `0.5` | Outline of a hovered, non-selected list row or profile tile (`durFast`). |
+| `opacityHover` | `0.5` | v1: outline of a hovered, non-selected list row (v2 rows use `fillHover`). |
 | `barSlide` | `16` | Active bar elements fade in and slide up from this far below (bar-active.md step 4). #20. |
 | `notificationSlide` | `16` | A new notification slides in from this far above (`durNormal`, `easeEnter`). |
 

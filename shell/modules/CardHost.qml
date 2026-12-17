@@ -65,6 +65,10 @@ Scope {
                 }
                 color: "transparent"
                 exclusionMode: ExclusionMode.Ignore
+                // Full screen in screen coordinates, over the bar's reserved strips (#83;
+                // tokens.md → reservedTop). The lint types lack the `margins` group.
+                margins.top: -Theme.reservedTop // qmllint disable missing-property
+                margins.bottom: -Theme.reservedBottom // qmllint disable missing-property
                 mask: Region { item: card }
                 WlrLayershell.namespace: "satsuma-card"
                 WlrLayershell.layer: WlrLayer.Overlay

@@ -42,7 +42,7 @@ Scope {
                 implicitHeight: Math.ceil(Math.max(status.reach, peek.visible ? peek.reach : 0))
                 color: "transparent"
                 exclusionMode: ExclusionMode.Normal
-                exclusiveZone: Theme.statusBottom + Theme.batterySmallHeight
+                exclusiveZone: Theme.reservedBottom
                 WlrLayershell.namespace: "satsuma-bar"
                 WlrLayershell.layer: WlrLayer.Top
                 // Input only where it acts: the arc peek and chevron (primary), and

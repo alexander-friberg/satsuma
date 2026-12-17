@@ -108,6 +108,9 @@ Singleton {
     readonly property int pressedRing: 52
     readonly property int pressedRingStroke: 3
     readonly property int cardOffset: 24
+    readonly property int cardItemGap: 20
+    readonly property int cardSectionGap: 24
+    readonly property int cardLabelGap: 12
     readonly property int cardWidth: 404
     readonly property int cardPadding: 32
     readonly property int cardDividerGap: 16

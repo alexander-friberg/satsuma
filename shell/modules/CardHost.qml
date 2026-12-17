@@ -13,8 +13,8 @@ import qs.theme
 // The card's bottom sits at ShellState.cardBottom, centred on ShellState.cardCentreX,
 // clamped to `marginX`. One card at a time: switching plays the exit, then the enter,
 // both at durFast (150 + 150 ≤ durMax).
-// Bodies: notifications (#24); the others come with their issues (#25–#30), until
-// then a card has its title.
+// Bodies: notifications (#24), volume (#25); the others come with their issues
+// (#26–#30), until then a card has its title.
 Scope {
     Variants {
         model: Quickshell.screens
@@ -83,6 +83,12 @@ Scope {
                     NotificationCard {}
                 }
 
+                Component {
+                    id: volumeBody
+
+                    VolumeCard {}
+                }
+
                 Connections {
                     target: ShellState
                     function onCardChanged(): void {
@@ -111,7 +117,7 @@ Scope {
                         }
 
                         Loader {
-                            sourceComponent: host.shown === "notifications" ? notificationsBody : null
+                            sourceComponent: ({ notifications: notificationsBody, volume: volumeBody })[host.shown] ?? null
                         }
                     }
                 }

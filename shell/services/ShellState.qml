@@ -38,6 +38,20 @@ Singleton {
         root.card = "";
     }
 
+    // A card asked for by kind, without an opener (keybinds, #32). The overlay opens
+    // and places it on its pill, then clears this.
+    property string requestedCard: ""
+
+    function toggleCard(kind: string): void {
+        if (root.active && root.card === kind) {
+            root.closeCard();
+            return;
+        }
+        root.open();
+        root.requestedCard = ""; // a request never placed can be repeated
+        root.requestedCard = kind;
+    }
+
     // The app launcher (design doc §3.5) is open, on the monitor named
     // `launcherScreen`: the caller passes the focused one (Workspaces.focusedName;
     // a service here can't read another singleton of its own folder, see #20).

@@ -13,7 +13,7 @@ import qs.theme
 // ShellState.locked. The password goes to PAM (`Config.lockPamService`); success
 // unlocks, a failure clears the field and says why. The lock only ends through PAM.
 //
-// `satsuma lockPreview` shows the same content in an ordinary window, nothing locked
+// `satsuma previewLock` shows the same content in an ordinary window, nothing locked
 // and no PAM, for checking the look.
 //
 // If the shell dies while locked, Hyprland keeps the session locked; with

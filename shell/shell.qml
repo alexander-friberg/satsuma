@@ -34,6 +34,11 @@ Scope {
             ShellState.toggleLauncher(Workspaces.focusedName);
         }
 
+        // Open / close a card from a key (power, bluetooth, wifi; #32).
+        function toggleCard(kind: string): void {
+            ShellState.toggleCard(kind);
+        }
+
         function toggleOverlay(): void {
             ShellState.toggle();
         }

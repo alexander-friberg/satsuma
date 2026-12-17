@@ -149,6 +149,30 @@ Scope {
                         y: scene.compactY - clockText.height / 2
                     }
 
+                    // A card asked for by key (#32): placed on its pill at the bar's
+                    // resting line, not where the sliding bar is right now. Waits for
+                    // the first layout when the overlay was hidden (size 0 until then).
+                    function placeRequested(): void {
+                        const kind = ShellState.requestedCard;
+                        if (kind === "" || scene.width <= 0 || scene.height <= 0 || !Workspaces.isPrimary(monitor.modelData))
+                            return;
+                        ShellState.requestedCard = "";
+                        const a = bar.anchorOf(kind);
+                        const p = scene.mapToItem(null, a.x, scene.lineY - bar.height / 2 + a.y);
+                        ShellState.openCard(kind, p.x, p.y);
+                    }
+
+                    onWidthChanged: scene.placeRequested()
+                    onHeightChanged: scene.placeRequested()
+
+                    Connections {
+                        target: ShellState
+
+                        function onRequestedCardChanged(): void {
+                            scene.placeRequested();
+                        }
+                    }
+
                     ActiveBar {
                         id: bar
 

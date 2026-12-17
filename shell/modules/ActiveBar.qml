@@ -13,6 +13,13 @@ import qs.theme
 Item {
     id: root
 
+    // Where a card for `kind` opens (top centre of its pill, in this item), for cards
+    // asked for by key (#32): power on the power pill, the rest on quick settings.
+    function anchorOf(kind: string): point {
+        const item = kind === "power" ? power : quick;
+        return item.mapToItem(root, item.width / 2, 0);
+    }
+
     implicitHeight: Theme.pillHeight
 
     Row {
@@ -92,7 +99,9 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         spacing: Theme.gapPills
 
-        QuickSettings {}
+        QuickSettings {
+            id: quick
+        }
 
         // Power: click opens the power card above it (again: closes it; #29).
         Pill {

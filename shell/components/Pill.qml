@@ -1,24 +1,19 @@
 import QtQuick
 import qs.theme
 
-// "Button with text" (components.md): an outlined, see-through pill holding text,
-// one icon, or any content (e.g. the quick-settings icon row).
+// A bar pill, v2 (spec §4, #98): thin glass, `pillHeight` 36, radius
+// `radiusBarPill` 10, fill `glassFillBar` (Hyprland blurs behind the bar layer), a
+// 1 px `glassBorderBar` hairline. Content: an `icon` (`iconPill` 16 at
+// `pillIconStroke` 1.75), a `text` (`fontRow` 13), both (icon, then text,
+// `pillContentGap` apart), or any items put inside. The width is the owner's.
+// Press: the pill shrinks (easeExit) and springs back (easeEnter).
 Rectangle {
     id: root
 
-    // "wide" | "narrow" (bar) or "compact" (inside cards).
-    property string size: "narrow"
-    // Set by the parent context. Inside a card: radiusCard (inner radius rule).
-    property bool inCard: false
-    // Over the bar's dark scrim: outlineInBar (design doc §1.2).
-    property bool onScrim: false
-
-    // Content: set `text`, or `icon`, or put items inside the Pill.
     property string text
     property string icon
     default property alias content: slot.data
 
-    readonly property bool compact: size === "compact"
     readonly property bool hovered: mouse.containsMouse
     readonly property bool pressed: mouse.pressed
     // Pointer x inside the pill, for content that splits it into parts (quick settings).
@@ -29,17 +24,12 @@ Rectangle {
     // Wheel steps in degrees, as WheelEvent.angleDelta.y (positive = up).
     signal scrolled(real delta)
 
-    implicitWidth: size === "wide" ? Theme.pillWideWidth
-                 : size === "narrow" ? Theme.pillNarrowWidth
-                 : Theme.pillCompactWidth
-    implicitHeight: compact ? Theme.pillCompactHeight : Theme.pillHeight
+    implicitHeight: Theme.pillHeight
+    radius: Theme.radiusBarPill
+    color: Theme.glassFillBar
+    border.width: Theme.strokeDivider
+    border.color: Theme.glassBorderBar
 
-    radius: inCard ? Theme.radiusCard : Theme.radiusPill(height)
-    color: "transparent" // components.md: fill transparent, shows what's behind
-    border.width: Theme.stroke
-    border.color: onScrim ? Theme.outlineInBar : Theme.outline
-
-    // Press: the whole pill shrinks (easeExit), then springs back (easeEnter).
     // One Transition per direction: a Behavior with a conditional easing would pick
     // the previous direction's curve (the easing binding updates too late).
     states: State {
@@ -58,53 +48,37 @@ Rectangle {
         }
     ]
 
-    Item {
-        id: contentBox
-
-        // Fills the pill so hover scales the content about the pill's center.
-        anchors.fill: parent
+    Row {
+        anchors.centerIn: parent
+        spacing: Theme.pillContentGap
         opacity: root.enabled ? 1 : Theme.opacityDisabled
-
-        // Hover: the content grows (easeEnter) and settles back (easeExit).
-        states: State {
-            name: "hovered"
-            when: root.hovered
-            PropertyChanges { contentBox.scale: Theme.scaleHover }
-        }
-        transitions: [
-            Transition {
-                to: "hovered"
-                NumberAnimation { property: "scale"; duration: Theme.durFast; easing.type: Theme.easeEnter; easing.overshoot: Theme.overshoot }
-            },
-            Transition {
-                from: "hovered"
-                NumberAnimation { property: "scale"; duration: Theme.durFast; easing.type: Theme.easeExit }
-            }
-        ]
-
-        Text {
-            anchors.centerIn: parent
-            visible: root.text !== ""
-            text: root.text
-            color: Theme.text
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontLabel
-            font.weight: Theme.fontWeight
-        }
-
-        Icon {
-            anchors.centerIn: parent
-            visible: root.text === "" && root.icon !== ""
-            name: root.icon
-            size: root.compact ? Theme.iconRow : Theme.iconPill
-        }
 
         Item {
             id: slot
 
-            anchors.centerIn: parent
+            anchors.verticalCenter: parent.verticalCenter
+            visible: children.length > 0
             width: childrenRect.width
             height: childrenRect.height
+        }
+
+        Icon {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: root.icon !== ""
+            name: root.icon
+            size: Theme.iconPill
+            strokeWidth: Theme.lucideStroke(Theme.pillIconStroke, Theme.iconPill)
+            color: Theme.textPrimary
+        }
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: root.text !== ""
+            text: root.text
+            color: Theme.textPrimary
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.fontRow
+            font.weight: Theme.fontWeight
         }
     }
 
@@ -113,6 +87,7 @@ Rectangle {
 
         anchors.fill: parent
         hoverEnabled: true
+        cursorShape: Qt.PointingHandCursor
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         onClicked: event => {
             if (event.button === Qt.RightButton)

@@ -79,7 +79,7 @@ Scope {
                             from: "active"
                             NumberAnimation {
                                 property: "opacity"
-                                duration: Theme.durNormal
+                                duration: Theme.durClose
                                 easing.type: Theme.easeExit
                             }
                         }

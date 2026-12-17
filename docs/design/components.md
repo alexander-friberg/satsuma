@@ -12,26 +12,22 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
 > [v2 spec §6](v2/README.md#6-card-components--card-componentspng) and tokens.md
 > → *v2 card components*. Here that supersedes **Switch** (now `Toggle.qml`),
 > **Hamburger** and **window controls** (removed; `IconButton.qml` is only the
-> close `x`), and **Card** (glass, 320, radius 16). Pill, Chevron, Backdrop and the
-> pressed ring stay v1 until the bar moves to v2 (#97, #98).
+> close `x`), and **Card** (glass, 320, radius 16). Since #97 / #98 the **Pill** is the
+> v2 bar pill, the **Chevron** the thin v2 one, and the **Backdrop** v2's; the
+> **pressed ring** is gone (a lit quick-settings segment replaces it).
 
 ---
 
-## Pill button — `Pill.qml`
+## Pill — `Pill.qml` (v2 bar pill, #98)
 
-"Button with text" on the sheet.
-
-- Outline `outline`, `stroke` 3, fill transparent (shows whatever is behind it).
-- Radius `radiusPill` (height / 2). It is always fully round, whatever the size.
-- Sizes: bar `pillHeight` 56 × `pillWideWidth` 192 or `pillNarrowWidth` 104 (minimal, #87);
-  in cards `pillCompactHeight` 38 × `pillCompactWidth` 132.
-- Content: text (`fontLabel`, `text`), one icon (`iconPill` in the bar, `iconRow` in
-  compact pills), or a row of icons
-  (the quick-settings group is one Pill holding four icons).
-- States:
-  - hover: content scales to 1.06, `durFast`, `easeEnter`
-  - press: whole pill scales to 0.96, `durFast`, `easeExit`, then back with `easeEnter`
-  - disabled: content at 40% opacity, outline unchanged
+- Thin glass: `pillHeight` 36, radius `radiusBarPill` 10, fill `glassFillBar`
+  (Hyprland blurs behind the bar layer), 1 px `glassBorderBar`.
+- Content: an `icon` (`iconPill` 16 at `pillIconStroke` 1.75, `textPrimary`), a
+  `text` (`fontRow` 13), both (icon then text, `pillContentGap` 6 apart), or items
+  put inside (the battery glyph, the quick-settings segments). The owner sets the
+  width (bar-active.md).
+- Press: the pill shrinks to `scalePress` (`durFast`, `easeExit`) and springs back
+  (`easeEnter`). Used only in the active bar.
 
 ## Toggle — `Toggle.qml` (v2, #95; replaces v1's Switch)
 
@@ -42,8 +38,7 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
   (OutBack).
 - Controlled: the owner sets `checked` and flips it on `toggled()`. Disabled at
   `opacityDisabled`.
-- `switchOff`, `switchNeutral`: still used outside toggles (battery low, badge),
-  see tokens.md.
+- `switchOff`: still used outside toggles (battery low), see tokens.md.
 
 ## Chevron (pull up / pull down) — `Chevron.qml`
 
@@ -87,20 +82,26 @@ v2 ([v2 spec §6](v2/README.md), card-components.png).
 
 ## Backdrop — `Backdrop.qml`
 
-The active state's background (bar-active.md → Background): `wallpaperDim` over the
-whole screen, which Hyprland blurs behind (#9), and the bottom `scrim` gradient,
-transparent → `scrim`, `scrimHeight` high. Fills only, no outline. The overlay fades it
-in and out (#20).
+The active state's background (bar-active.md → Background; v2, #98): `wallpaperDim`
+(black .38) over the whole screen, which Hyprland blurs behind (#9), and the bottom
+gradient, transparent → `scrimBar` (black .55), `scrimHeight` 280 high. Fills only,
+no outline. The overlay fades it in and out (#20).
 
-## Pressed ring — `PressedRing.qml`
+## Highlight plate — `HighlightPlate.qml` (v2, #98)
 
-Marks the bar icon whose card is open (context-volume-card.md): a circle
-`pressedRing` 40 across (#87), stroke `pressedRingStroke` 3 in `outlineInBar`, centred on
-the icon, no fill. Shown while that card is open, hidden otherwise (#23).
+A `fillPressed` plate that fades in while `lit` (`durFast`, `easeExit` both ways).
+The owner sizes it and sets the radius: the hovered launcher icon's `arcIconHit` 48
+circle, a lit quick-settings segment (`radiusQuickSegment` 7).
+
+## Name tag — `NameTag.qml` (v2, #98)
+
+`fontCaption` 11 text on a `glassFill` chip, `nameTagHeight` 22, padding
+`nameTagPadding` 8, radius `radiusNameTag` 4, 1 px `glassBorder`; fades in while
+shown (`durFast`). The hovered arc icon's app name, `nameTagGap` 8 above its circle.
 
 ## More components
 
-Slider, badge, search field, list row, notification item and segmented control are on the
+Slider, meter, search field, list row, notification tile and segmented control are on the
 second sheet: [components-extended.md](components-extended.md). It also defines the
 **inner radius rule**: anything inside a card uses `radiusCard` (20) instead of
 `radiusPill`, except the launcher search field.

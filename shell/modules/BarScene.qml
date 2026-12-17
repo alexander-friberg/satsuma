@@ -10,18 +10,18 @@ import qs.theme
 // The one bar (#86): everything along the bottom edge, in both states (design doc
 // §3.1, bar-inactive.md, bar-active.md). The bar's own elements change in place when
 // the active state opens; nothing is drawn twice:
-// - the clock grows from the compact clock into the large clock under the arc;
-// - the battery (the same glyph in both states, #84) moves from the compact status
-//   to the bottom row's left end, scaled up to the v1 active size (until #98);
-// - the arc grows from its peek (chord, rise and place animate), and the launcher
-//   icons rise out of it;
-// - the bolt and Wi-Fi fade out, the chevron fades out, and the mail, quick-settings
-//   and power pills fade and slide up into place.
+// - the clock moves to the centre and grows from 15 / 500 to 44 / 300, and the date
+//   fades in under it;
+// - the arc grows from its peek (chord, rise and place animate, OutBack), and from
+//   `arcIconDelay` the launcher icons come in along it;
+// - the status battery, bolt and Wi-Fi fade out where they are, the chevron fades
+//   out, and the four pills fade in and rise `barSlide` into place (v2 spec §5,
+//   #98).
 // Only the primary monitor has the peek and the active state (§3.6). The dim and the
 // blur are the overlay's (Overlay.qml), a separate layer behind this one.
 //
-// Opening uses easeEnter, closing easeExit; every step takes durNormal (≤ durMax),
-// the launcher icons durFast after their stagger (ArcLauncher).
+// Opening uses easeEnter over durNormal (≤ durMax), the launcher icons durFast after
+// their stagger (ArcLauncher); closing is the reverse with easeExit over `durClose`.
 Item {
     id: root
 
@@ -35,12 +35,11 @@ Item {
     // Height the inactive bar takes above the screen bottom.
     readonly property real inactiveReach: Math.max(status.reach, root.primary ? arcPeek.reach : 0)
 
-    // Bottom row centre line (bar-active.md: everything `marginBottom` above the
-    // screen bottom, centred on one line).
-    readonly property real lineY: root.height - Theme.marginBottom - Theme.pillHeight / 2
     // The compact status's centre line: the middle of the `statusHeight` row whose
-    // bottom is `statusBottom` above the screen bottom (v2, #97).
+    // bottom is `statusBottom` above the screen bottom (v2, #97). The active pills
+    // sit on the same line (v2 spec §4).
     readonly property real compactY: root.height - Theme.statusBottom - Theme.statusHeight / 2
+    readonly property real lineY: root.compactY
     readonly property real compactScale: Theme.fontClockSmall / Theme.fontClockLarge
 
     // The arc peek and the bottom edge strip, for the inactive input mask (Bar).
@@ -54,14 +53,13 @@ Item {
             PropertyChanges {
                 arc.chord: Theme.arcWidth
                 arc.rise: Theme.arcHeight
-                arc.color: Theme.outlineInBar
+                arc.color: Theme.arcColor
                 arc.y: root.height - Theme.arcBottom - Theme.arcHeight - Theme.arcStroke / 2
                 clockText.scale: 1
                 clockText.x: (root.width - clockText.width) / 2
-                clockText.y: root.lineY - clockText.height / 2
-                battery.scale: Theme.batterySmallWidth / battery.width
-                battery.x: Theme.marginX + (Theme.batterySmallWidth - battery.width) / 2
-                battery.y: root.lineY - battery.height / 2
+                clockText.y: root.height - Theme.clockBaselineBottom - clockText.baselineOffset
+                dateText.opacity: 1
+                battery.opacity: 0
                 bar.opacity: 1
                 bar.y: root.lineY - bar.height / 2
             }
@@ -94,10 +92,10 @@ Item {
             from: "active"
             NumberAnimation {
                 properties: "opacity,x,y,scale,chord,rise"
-                duration: Theme.durNormal
+                duration: Theme.durClose
                 easing.type: Theme.easeExit
             }
-            ColorAnimation { duration: Theme.durNormal; easing.type: Theme.easeExit }
+            ColorAnimation { duration: Theme.durClose; easing.type: Theme.easeExit }
         },
         // The peek's hover: durFast, growing with easeEnter (OutBack), back with
         // easeExit.
@@ -196,9 +194,10 @@ Item {
     }
 
     // Drawn at the large size and scaled down to the compact clock's size and place
-    // when inactive. Scaling is about the centre, so the centre is placed. The
-    // weight can't animate: medium while inactive, regular while active (v1 until
-    // #98). The inactive status casts `shadowText`.
+    // when inactive. Scaling is about the centre, so the centre is placed. Active:
+    // its baseline `clockBaselineBottom` above the screen bottom. The weight can't
+    // animate: medium while inactive, light while active (v2 spec §3–4). The
+    // inactive status casts `shadowText`.
     Text {
         id: clockText
 
@@ -206,7 +205,7 @@ Item {
         color: Theme.text
         font.family: Theme.fontFamily
         font.pixelSize: Theme.fontClockLarge
-        font.weight: root.active ? Theme.fontWeight : Theme.fontWeightMedium
+        font.weight: root.active ? Theme.fontWeightLight : Theme.fontWeightMedium
         layer.enabled: !root.active
         layer.effect: TextShadow {
             sourceScale: root.compactScale
@@ -216,6 +215,24 @@ Item {
         y: root.compactY - clockText.height / 2
     }
 
+    // Active: the date under the clock, `ddd d MMM`, its baseline
+    // `dateBaselineBottom` above the screen bottom (new in v2).
+    Text {
+        id: dateText
+
+        visible: root.primary
+        opacity: 0
+        text: Qt.formatDate(clock.date, "ddd d MMM")
+        color: Theme.textSecondary
+        font.family: Theme.fontFamily
+        font.pixelSize: Theme.fontBody
+        font.weight: Theme.fontWeight
+        x: (root.width - dateText.width) / 2
+        y: root.height - Theme.dateBaselineBottom - dateText.baselineOffset
+    }
+
+    // The status battery: fades out where it is when the active state opens (the
+    // battery pill shows the charge there).
     BatteryIcon {
         id: battery
 

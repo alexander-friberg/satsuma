@@ -12,7 +12,8 @@ value comes from [tokens.md](tokens.md).
 > Search field, List row (with `IconChip.qml` and a check) and Notification item
 > (a tile) follow v2; new are `TextButton.qml`, `SegmentedControl.qml`,
 > `SectionLabel.qml`. The **inner radius rule** below is v1: v2 gives each part its
-> own radius. Badge stays v1 until #98. The v1 profile tile is gone: the battery card
+> own radius. The badge is gone (#98: the mail pill shows the count as text). The v1
+> profile tile is gone too: the battery card
 > uses the segmented control (#96).
 
 > **Inner radius rule (v1).** Shapes *inside a card* (rows, sliders, buttons, tiles) use
@@ -47,18 +48,6 @@ Read-only level: `meterHeight` 4, fully round, track `fillControl`, fill `meterF
 [v2 spec §6](v2/README.md) and tokens.md → *v2 card components*. The segmented
 control's plate slides between segments, `durFast`, `easeEnter`; text buttons and
 rows brighten on hover / press with `easeEnter` and dim back with `easeExit`.
-
-## Badge — `Badge.qml`
-
-- Height `badgeSize` 24, min-width 24, horizontal padding `badgePadding` 8, fully
-  round (radius 12). Smaller since #87 (was 32).
-- Fill `switchNeutral`, digits `surface` color, `fontBadge` 14 bold.
-- Placed on the top-right of its host pill, `badgeOffsetTop` 8 above and
-  `badgeOffsetRight` 4 outside the corner. A `badgeRing` 3 px ring in the color
-  behind it (set by the owner) cuts it out of the outline.
-- Shows 1–9, then `9+`. Hidden at 0.
-- Appears: scale 0 → 1, `durFast`, `easeEnter`. Count change: 1 → `scaleBadgePop` 1.15
-  (`easeEnter`) → 1 (`easeExit`), `durFast` in total. Hiding: scale → 0, `easeExit`.
 
 ## Search field — `SearchField.qml` (v2, #95)
 

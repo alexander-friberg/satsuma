@@ -5,23 +5,36 @@ import qs.components
 import qs.services
 import qs.theme
 
-// Active state, bottom row (bar-active.md → Layout): left the battery's place and
-// the mail pill, right the quick-settings pill and the power pill, all centred on
-// one line `marginBottom` above the screen bottom. The battery glyph, the clock and
-// the arc belong to the bar (BarScene): they move between states (#86). Quick
-// settings is its own module (#22). Clicks open cards: battery (#30), mail with the
-// unread badge (#24), power (#29).
+// Active state, bottom row (bar-active.md → Layout; v2 spec §4, #98): left the
+// battery pill (glyph + percentage; hidden without a battery) and the mail pill
+// (icon + the unread count, no badge), right the quick-settings pill and the power
+// pill. `marginX` from the screen edges, `gapPills` apart, on the status row's line
+// (`statusBottom` + `statusHeight`). The clock and the arc belong to the bar
+// (BarScene). Clicks open cards: battery (#30), notifications (#24), power (#29);
+// quick settings is its own module (#22).
 Item {
     id: root
 
     // A screen-sized item: cards are placed in screen coordinates (CardHost).
     required property Item screenSpace
 
-    // Where a card for `kind` opens (top centre of its pill, in this item), for cards
-    // asked for by key (#32): power on the power pill, the rest on quick settings.
+    // Where a card for `kind` opens (top centre of its opener, in this item), for
+    // cards asked for by key (#32): power on the power pill, the rest on their
+    // quick-settings segment.
     function anchorOf(kind: string): point {
-        const item = kind === "power" ? power : quick;
-        return item.mapToItem(root, item.width / 2, 0);
+        if (kind === "power")
+            return power.mapToItem(root, power.width / 2, 0);
+        return quick.mapToItem(root, quick.centreOf(kind), 0);
+    }
+
+    // Open `kind`'s card above `item` (again: close it).
+    function toggleCard(kind: string, item: Item): void {
+        if (ShellState.card === kind) {
+            ShellState.closeCard();
+            return;
+        }
+        const p = item.mapToItem(root.screenSpace, item.width / 2, 0);
+        ShellState.openCard(kind, p.x, p.y);
     }
 
     implicitHeight: Theme.pillHeight
@@ -30,61 +43,38 @@ Item {
         anchors.left: parent.left
         anchors.leftMargin: Theme.marginX
         anchors.verticalCenter: parent.verticalCenter
-        spacing: Theme.gapBatteryMail
+        spacing: Theme.gapPills
 
-        // The battery's place (the bar draws the glyph, which moves here); keeps the
-        // mail pill in place when there is no battery. Click: the battery card above
-        // it (again: closes it); not clickable without a battery.
-        Item {
+        Pill {
             id: battery
 
-            width: Theme.batterySmallWidth
-            height: Theme.batterySmallHeight
-            anchors.verticalCenter: parent.verticalCenter
+            visible: Battery.present
+            width: Theme.pillBatteryWidth
+            text: Math.round(Battery.level * 100) + "%"
+            onClicked: root.toggleCard("battery", battery)
 
-            MouseArea {
-                anchors.fill: parent
-                enabled: Battery.present
-                cursorShape: Qt.PointingHandCursor
-                onClicked: {
-                    if (ShellState.card === "battery") {
-                        ShellState.closeCard();
-                        return;
-                    }
-                    const p = battery.mapToItem(root.screenSpace, battery.width / 2, 0);
-                    ShellState.openCard("battery", p.x, p.y);
-                }
+            BatteryIcon {
+                width: Theme.batteryBarWidth + Theme.batteryBarNubGap + Theme.batteryBarNubWidth
+                height: Theme.batteryBarHeight
+                stroke: Theme.batteryBarStroke
+                inset: Theme.batteryBarInset
+                radius: Theme.batteryBarRadius
+                nubWidth: Theme.batteryBarNubWidth
+                nubHeight: Theme.batteryBarNubHeight
+                nubGap: Theme.batteryBarNubGap
+                level: Battery.level
+                low: Battery.low
             }
         }
 
-        // Mail: click opens the notification card above it (again: closes it).
-        Item {
-            width: mail.width
-            height: mail.height
-            anchors.verticalCenter: parent.verticalCenter
+        // The count as text, hidden at 0 (v2 spec §4; agent decision).
+        Pill {
+            id: mail
 
-            Pill {
-                id: mail
-
-                size: "narrow"
-                onScrim: true
-                icon: "mail"
-                onClicked: {
-                    if (ShellState.card === "notifications") {
-                        ShellState.closeCard();
-                        return;
-                    }
-                    const p = mail.mapToItem(root.screenSpace, mail.width / 2, 0);
-                    ShellState.openCard("notifications", p.x, p.y);
-                }
-            }
-
-            // The ring cuts the badge out over the bar's dark scrim.
-            Badge {
-                host: mail
-                count: Notifications.unread
-                ringColor: Theme.scrim
-            }
+            width: Theme.pillMailWidth
+            icon: "mail"
+            text: Notifications.unread > 0 ? Notifications.unread.toString() : ""
+            onClicked: root.toggleCard("notifications", mail)
         }
     }
 
@@ -100,21 +90,12 @@ Item {
             screenSpace: root.screenSpace
         }
 
-        // Power: click opens the power card above it (again: closes it; #29).
         Pill {
             id: power
 
-            size: "narrow"
-            onScrim: true
+            width: Theme.pillPowerWidth
             icon: "power"
-            onClicked: {
-                if (ShellState.card === "power") {
-                    ShellState.closeCard();
-                    return;
-                }
-                const p = power.mapToItem(root.screenSpace, power.width / 2, 0);
-                ShellState.openCard("power", p.x, p.y);
-            }
+            onClicked: root.toggleCard("power", power)
         }
     }
 }

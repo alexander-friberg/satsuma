@@ -15,11 +15,7 @@ Row {
 
     // Lucide glyph for the Wi-Fi state (pure, for tests).
     function wifiGlyph(enabled: bool, connected: bool, strength: real): string {
-        return !enabled || !connected ? "wifi-off"
-             : strength >= 0.75 ? "wifi"
-             : strength >= 0.5 ? "wifi-high"
-             : strength >= 0.25 ? "wifi-low"
-             : "wifi-zero";
+        return !enabled || !connected ? "wifi-off" : Wifi.strengthGlyph(strength);
     }
 
     // Active state: the overlay takes over (#20). Battery and Wi-Fi fade out

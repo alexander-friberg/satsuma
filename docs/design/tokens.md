@@ -127,6 +127,7 @@ retired: the window frame uses `outline` like everything else.
 | `cardWidth` | `404` | Reference card from `components.png`; cards may grow, radius and stroke do not change. |
 | `cardPadding` | `32` | Inner padding (rounded to grid; measured ≈ 27–35). List rows draw past it to `rowCardInset` 20 from the card's outer edge (cards.png; Alex, #5). |
 | `cardDividerGap` | `16` | Title row → divider and divider → body (measured 20 / 16–24; Alex, #5). A body that needs more space adds it itself. |
+| `cardRowsVisible` | `6` | List rows shown in a card before the list scrolls (Wi-Fi networks, Bluetooth devices; cards.md gives no limit, agent decision #27). |
 | `cardItemGap` | `20` | Between controls stacked in a card body: slider ↔ switch row ↔ slider (measured 20–21 in cards.png, volume and brightness). #25. |
 | `cardSectionGap` | `24` | Above a section label in a card body ("Output"; measured ≈ 23). #25. |
 | `cardLabelGap` | `12` | Section label → its rows (measured ≈ 11–12). #25. |

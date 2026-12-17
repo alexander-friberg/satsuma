@@ -63,6 +63,7 @@ retired: the window frame uses `outline` like everything else.
 | `radiusCard` | `20` | Cards, popups, launcher card, **and every element inside a card** (rows, sliders, buttons, tiles); see the inner radius rule in components-extended.md. |
 | `radiusSwitch` | `size / 2` | Switches are always circles, in the bar or in cards. |
 | `radiusFrame` | `56` | Windows (`decoration.rounding`). |
+| `radiusFramePower` | `4` | Window corner shape (`decoration.rounding_power`): 2 is a circular arc, higher is a boxier squircle whose curve starts later along the edge (Alex, #85; value by eye). |
 
 ---
 

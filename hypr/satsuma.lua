@@ -15,6 +15,7 @@ local T = {
     strokeFrame   = 6,                  -- general.border_size
     outline       = "rgba(909090ff)",   -- #909090, Hyprland writes RRGGBBAA
     radiusFrame   = 56,                 -- decoration.rounding
+    radiusFramePower = 4,               -- decoration.rounding_power (squircle, #85)
     gapsOut       = 16,                 -- all sides; the bar reserves its own space
     -- easeEnter = OutBack (overshoot 1.2), easeExit = OutCubic
     easeEnter     = { { 0.34, 1.56 }, { 0.64, 1 } },
@@ -56,6 +57,9 @@ hl.config({
     },
     decoration = {
         rounding = px(T.radiusFrame),
+        -- Boxier corners (Alex, #85): 2 is a circular arc; higher keeps the edge
+        -- straight longer and turns later.
+        rounding_power = T.radiusFramePower,
     },
     -- Safety for the lock screen (#76): if the shell dies while locked, a restarted
     -- shell can take the lock over (`satsuma lock` again) instead of leaving the

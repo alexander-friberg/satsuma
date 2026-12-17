@@ -17,7 +17,8 @@ Values reference [tokens.md](tokens.md). Canvas 1920 × 1080.
 - The large rounded rectangle is **not** a shell surface. It is the Hyprland border of
   the window(s):
   - `general.border_size` = `strokeFrame` 6
-  - `decoration.rounding` = `radiusFrame` 56
+  - `decoration.rounding` = `radiusFrame` 56, shaped by `decoration.rounding_power` =
+    `radiusFramePower` 4 (a boxier squircle, #85)
   - active and inactive border color = `outline`
 - So the frame only exists when a window is open. An empty workspace shows the plain
   wallpaper.

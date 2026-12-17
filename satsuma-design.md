@@ -444,8 +444,10 @@ the per-image files.
 | `context-volume-card.png` / `.md` | How a card sits over the active bar. |
 | `context-launcher.png` / `.md` | The app launcher card. |
 | `tokens.md` | Every color, size, font, icon and motion value. |
+| `v2/` (`README.md` + 7 mockups) | **The v2 redesign** (Alex, #93): glass and hairlines, smaller type, the growing arc, v2 card components, every card, the launcher. Wins over the v1 files above for everything it shows; implemented by #94–#101. |
 
 New mockups follow the same pattern: `<name>.png` + `<name>.md`, referencing tokens.
+v2's mockups share one spec (`v2/README.md`) instead of one `.md` per image.
 
 ---
 

@@ -286,7 +286,8 @@ The shell has two states. Details and the transition steps are in
 
 - **Open:** click the chevron/arc peek. Optionally, hover the bottom screen edge
   (`revealOnEdgeHover`, default off).
-- **Close:** click empty space, press `Esc`, or launch an app from the arc.
+- **Close:** click empty space, press `Esc`, or launch an app from the arc (click, or
+  keys 1–5, #117).
 - **One bar** (Alex, #86): both states are the same bar, whose elements change in
   place (`satsuma-bar`); the active state's dim and blur are a separate layer behind
   it (`satsuma-overlay`).
@@ -307,7 +308,7 @@ runs. The frame therefore only appears when a window is open.
 | Clock | `HH:mm`, 24-hour. Moves between compact and large position on state change. |
 | Battery | Hidden without a battery. Shows charging state. `batteryLow` color under 15%. Click opens the Battery card (charge, health, power profile). |
 | Notifications (mail) | Replaces Mako. The unread count as text in the mail pill (v2, no badge). Click opens the notification card. |
-| Arc launcher | Five apps from a config list (browser, terminal, files, music, settings). Hover shows a circle and the app's name; click launches and closes the overlay. |
+| Arc launcher | Five apps from a config list (browser, terminal, files, music, settings). Hover shows a circle and the app's name; click launches and closes the overlay. Keys 1–5 launch them left → right the same way (#117). |
 | Quick settings | **Click:** Bluetooth / Wi-Fi toggle on/off, volume toggles mute, brightness toggles night mode. **Scroll:** volume / brightness ±5%. **Right-click:** opens that segment's card, centred on the segment. |
 | Power | Opens a card: lock (Satsuma's lock screen, `docs/design/lock-screen.md`), log out, suspend, reboot, shut down. **Every action runs immediately on click, with no confirmation.** |
 

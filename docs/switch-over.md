@@ -14,7 +14,8 @@ repo side is already in place. Each step can be undone the same way.
   | Key | Action |
   |---|---|
   | SUPER+Space | Launcher |
-  | SUPER+C | Overlay |
+  | SUPER+Tab | Overlay |
+  | SUPER+T | Terminal (`kitty herdr`) |
   | SUPER+Escape | Power card |
   | SUPER+B | Bluetooth card |
   | SUPER+I | Wi-Fi card |
@@ -58,7 +59,7 @@ repo side is already in place. Each step can be undone the same way.
    - The wallpaper is there.
    - The Satsuma bar shows, and the layout leaves room for it.
    - SUPER+Space opens the launcher.
-   - SUPER+C opens the overlay.
+   - SUPER+Tab opens the overlay.
    - The volume keys change the volume card's slider.
    - A notification (`notify-send hi`) arrives in the mail badge.
    - Lock once from the power card, with a TTY to fall back on (recovery:

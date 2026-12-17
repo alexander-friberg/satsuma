@@ -34,6 +34,7 @@ Status: **planned** (expected, not yet installed by an issue) · **in use** · *
 | brightnessctl | Brightness keys (`hypr/satsuma.lua`, #32) | in use |
 | hyprpaper | Draws the wallpaper (design doc §3.7, #32 Q3) | in use (installed by Alex with `sudo pacman -Syu hyprpaper`; a plain `-S` fails as a partial upgrade) |
 | hyprsunset | Night mode toggle + warmth slider (chosen in #13; v0.4.0, `hyprctl hyprsunset`) | in use |
+| herdr | SUPER+T opens `kitty herdr` (`hypr/satsuma.lua`, #109); Alex's own install in `~/.local/bin`, not a system package | in use |
 
 ## Replaced (to uninstall once the shell takes over)
 

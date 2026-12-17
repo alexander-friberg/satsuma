@@ -88,7 +88,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `radiusPill` | `height / 2` | Elements **in the bar**: mail, quick-settings group, power, bar-scale slider. Also the launcher search field. Always fully round, never a fixed number. |
 | `radiusCard` | `16` | Cards and popups (v2, #95; was 20). The launcher has its own `radiusLauncher` 20 (#99). Elements inside a card have their own v2 radii (rows `radiusRow`, tiles `radiusTile`…). |
 | `radiusSwitch` | `size / 2` | Toggles are always fully round. |
-| `radiusFrame` | `56` | Windows (`decoration.rounding`). |
+| `radiusFrame` | `10` | Windows (`decoration.rounding`; 56 until #109). |
 | `radiusFramePower` | `4` | Window corner shape (`decoration.rounding_power`): 2 is a circular arc, higher is a boxier squircle whose curve starts later along the edge (Alex, #85; value by eye). |
 
 ---
@@ -343,7 +343,7 @@ device kinds).
 
 Hyprland `speed` is in deciseconds (1 = 100 ms). Sizes (`strokeFrame`, `radiusFrame`,
 `gapsOut`) are divided by the monitor scale and rounded, so windows match the mockups
-1:1 like the shell (#62; on scale 1.6: border 4, rounding 35, gaps 10).
+1:1 like the shell (#62; on scale 1.6: border 4, rounding 6, gaps 10).
 
 | Token | Hyprland |
 |---|---|

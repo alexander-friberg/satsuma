@@ -14,7 +14,7 @@
 local T = {
     strokeFrame   = 6,                  -- general.border_size
     outline       = "rgba(909090ff)",   -- #909090, Hyprland writes RRGGBBAA
-    radiusFrame   = 56,                 -- decoration.rounding
+    radiusFrame   = 10,                 -- decoration.rounding
     radiusFramePower = 4,               -- decoration.rounding_power (squircle, #85)
     gapsOut       = 16,                 -- all sides; the bar reserves its own space
     -- easeEnter = OutBack (overshoot 1.2), easeExit = OutCubic
@@ -135,7 +135,8 @@ end
 
 if shellBinds then
     shellKey("SUPER + SPACE",  hl.dsp.exec_cmd(shell .. "toggleLauncher"))   -- §6 Q2
-    shellKey("SUPER + C",      hl.dsp.exec_cmd(shell .. "toggleOverlay"))
+    shellKey("SUPER + Tab",    hl.dsp.exec_cmd(shell .. "toggleOverlay"))   -- #109
+    shellKey("SUPER + T",      hl.dsp.exec_cmd("kitty herdr"))              -- #109
     shellKey("SUPER + ESCAPE", hl.dsp.exec_cmd(shell .. "toggleCard power"))
     shellKey("SUPER + B",      hl.dsp.exec_cmd(shell .. "toggleCard bluetooth"))
     shellKey("SUPER + I",      hl.dsp.exec_cmd(shell .. "toggleCard wifi"))

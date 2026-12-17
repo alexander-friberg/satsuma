@@ -289,7 +289,7 @@ runs. The frame therefore only appears when a window is open.
 | Notifications (mail) | Replaces Mako. Unread-count badge. Click opens the notification card. |
 | Arc launcher | Five apps from a config list (browser, terminal, files, music, settings). Hover lifts the icon; click launches and closes the overlay. |
 | Quick settings | **Click:** Bluetooth / Wi-Fi toggle on/off, volume toggles mute, brightness toggles night mode. **Scroll:** volume / brightness ±5%. **Right-click:** opens that icon's card. |
-| Power | Opens a card: lock, log out, suspend, reboot, shut down. **Every action runs immediately on click, with no confirmation.** |
+| Power | Opens a card: lock (Satsuma's lock screen, `docs/design/lock-screen.md`), log out, suspend, reboot, shut down. **Every action runs immediately on click, with no confirmation.** |
 
 ### 3.4 Cards
 

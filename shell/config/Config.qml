@@ -27,13 +27,18 @@ Singleton {
     property int notificationLimit: 50
 
     // Power card actions (cards.md → Power), each a command run detached, at once,
-    // with no confirmation. Lock asks logind, so whatever locker listens locks.
-    property list<string> lockCommand: ["loginctl", "lock-session"]
+    // with no confirmation. Lock: Satsuma's own lock screen (#76).
+    property list<string> lockCommand: ["qs", "-p", "/home/alex/projects/satsuma/shell", "ipc", "call", "satsuma", "lock"]
     // Lua config (0.55+): dispatchers are hl.dsp.*, run through `hyprctl eval`.
     property list<string> logoutCommand: ["hyprctl", "eval", "hl.dispatch(hl.dsp.exit())"]
     property list<string> suspendCommand: ["systemctl", "suspend"]
     property list<string> rebootCommand: ["systemctl", "reboot"]
     property list<string> shutdownCommand: ["systemctl", "poweroff"]
+
+    // Lock screen (#76): the PAM service that checks the password, and the wallpaper
+    // drawn behind it ("" = the plain `scrim` colour; nothing sets one yet, #32).
+    property string lockPamService: "login"
+    property string wallpaper: ""
 
     // Apps on the arc launcher, by desktop entry id (the .desktop file name without
     // ".desktop"; design doc §6 Q3). Empty: the slot shows but does nothing.

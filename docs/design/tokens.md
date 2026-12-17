@@ -121,6 +121,8 @@ retired: the window frame uses `outline` like everything else.
 | `emptyStatePadding` | `32` | Above the empty-state glyph and below its text (measured 32 / 23 in cards.png; one value, grid). #24. |
 | `emptyStateGap` | `16` | Empty-state glyph → text (measured). #24. |
 | `launcherWidth` | `640` | App launcher card. |
+| `lockClockY` | `0.35` | Lock screen: clock centre, as a fraction of the screen height. Agent decision #76 (no mockup; Alex approved designing from the tokens). |
+| `lockGap` | `48` | Lock screen: clock → password field. Agent decision #76. |
 | `launcherTop` | `0.24` | Launcher card top, as a fraction of the screen height (context-launcher.md: 260 at 1080p). #31. |
 | `launcherHintGap` | `32` | Between the launcher footer's key hints (measured ≈ 33). Agent decision #31. |
 | `pressedRing` | `52` | Ring around the icon whose card is open (context-volume-card.md), in `outlineInBar`. #23. |

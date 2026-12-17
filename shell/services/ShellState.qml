@@ -54,6 +54,16 @@ Singleton {
         root.launcherOpen = false;
     }
 
+    // The session is locked (#76): the lock screen holds every monitor until the
+    // password is accepted. Only lock() sets it; the lock screen clears it.
+    property bool locked: false
+    // Dev aid: the lock screen's look in an ordinary window, nothing locked.
+    property bool lockPreview: false
+
+    function lock(): void {
+        root.locked = true;
+    }
+
     function open(): void {
         root.active = true;
     }

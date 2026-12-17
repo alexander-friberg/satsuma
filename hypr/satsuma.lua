@@ -57,6 +57,12 @@ hl.config({
     decoration = {
         rounding = px(T.radiusFrame),
     },
+    -- Safety for the lock screen (#76): if the shell dies while locked, a restarted
+    -- shell can take the lock over (`satsuma lock` again) instead of leaving the
+    -- session dead. Hyprland has no force-unlock.
+    misc = {
+        allow_session_lock_restore = true,
+    },
 })
 
 -- ── Curves and animations ──────────────────────────────────────────────────────

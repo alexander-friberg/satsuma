@@ -44,10 +44,9 @@ retired: the window frame uses `outline` like everything else.
 | `textMuted` | `#a6a6a6` | Secondary text: timestamps, notification bodies, status ("connected"), placeholders, hints. 5.7:1 on `surface`. Not an outline color. |
 | `switchOff` | `#986363` | The battery-low colour (v1 OFF fill; `batteryLow` aliases it). |
 | `switchNeutral` | `#d9d9d9` | The badge fill until #98 retires it. |
-| `dotActive` | `#d9d9d9` | Current workspace dot. |
-| `dotInactive` | `#575757` | Other occupied workspace dots. |
+| `dotActive` | white `.92` | Current workspace: the capsule (v2, #97; was `#d9d9d9`). |
+| `dotInactive` | white `.40` | Other occupied workspace dots (v2, #97; was `#575757`). |
 | `batteryLow` | → `switchOff` | Battery below 15%. Alias, not a new color. |
-| `batteryFill` | → `dotActive` | Battery glyph charge segments (`#d9d9d9` in bar-inactive.png). Alias, not a new color. |
 
 ### v2: glass, fills and text (#94)
 
@@ -83,7 +82,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 
 | Token | Value | Used by |
 |---|---|---|
-| `stroke` | `3` | All component outlines, the arc: one line weight everywhere, the regular bar's (Alex, #87; was 5 from the mockups). |
+| `stroke` | `3` | All v1 component outlines (the arc has `arcStroke` since #97): one line weight everywhere, the regular bar's (Alex, #87; was 5 from the mockups). |
 | `strokeFrame` | `6` | Hyprland window border (`general.border_size`). |
 | `strokeDivider` | `1` | Card title rule. |
 | `radiusPill` | `height / 2` | Elements **in the bar**: mail, quick-settings group, power, bar-scale slider. Also the launcher search field. Always fully round, never a fixed number. |
@@ -102,7 +101,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `gridCard` | `4` | v2: the grid inside cards (v2/README.md §1). #94. |
 | `marginX` | `56` | Left/right distance from screen edge to the outermost bar element. |
 | `marginBottom` | `40` | Screen bottom to the bottom of the bar pills. |
-| `marginTop` | `24` | Screen top to the top of the workspace dots. |
+| `marginTop` | `20` | Screen top to the top of the workspace dots (v2, #97; was 24). |
 | `gapBar` | `56` | Default horizontal gap between bar groups. |
 | `gapsOut` | `16` | Hyprland `general.gaps_out`, all sides. The bar's surfaces reserve their own strip (layer-shell exclusive zone), so windows clear the dots and status only while the bar runs. Alex, #9 (88 / 24 took a quarter of the height at scale 1.6). |
 
@@ -155,8 +154,9 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `cardSectionGap` | `12` | Above and below a section separator in a card body, and above a section label that follows rows (Wi-Fi "OTHER NETWORKS") (v2, #96; was 24). |
 | `cardLabelGap` | `4` | Section label → its rows or lines (v2, #96; was 12). |
 | `cardControlGap` | `8` | Between title-row items (trailing item, toggle, close `x`), and between the title and the first of them (v2, #95; was 16). |
-| `dotSize` | `38` | Workspace dot diameter. |
-| `dotPitch` | `94` | Center-to-center (gap 56). |
+| `dotSize` | `8` | Workspace dot diameter, and the capsule's height (v2, #97; was 38). |
+| `dotPitch` | `16` | Dot to dot: 8 + gap 8 (v2, #97; was 94). |
+| `dotActiveWidth` | `24` | The current workspace's capsule; its width animates (durNormal). |
 | `arcWidth` | `600` | Active arc chord, centered on screen. |
 | `arcHeight` | `80` | Rise from chord ends to apex. |
 | `arcBottom` | `120` | Active state: screen bottom → the arc's chord ends (stroke centre). Measured ≈ 118, grid. Agent decision #20. |
@@ -165,7 +165,13 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `arcIconOffset` | `56` | Arc stroke centre → launcher icon centre, along the arc's normal (bar-active.md "about 40 px above"; measured 42–66, grid). Alex confirmed, #21. |
 | `arcIconStep` | `12` (degrees) | Angle between neighbouring launcher slots; the outer two sit at ±24° (measured). Alex confirmed, #21. |
 | `arcIconLift` | `8` | Launcher icon hover lift along the arc's normal (bar-active.md). #21. |
-| `arcPeekWidth` | `416` | Inactive state: visible width of the arc peeking up from the screen edge. |
+| `arcStroke` | `2` | The arc's stroke, peek and active (v2, #97; was `stroke`). |
+| `arcPeekChord` / `arcPeekRise` | `160` / `12` | Inactive arc peek (v2 spec §3). |
+| `arcPeekBaseline` | `16` | Screen bottom → the peek's chord ends (y 1064): it floats above the edge. |
+| `arcPeekColor` | white `.55` | Resting peek. |
+| `arcPeekHoverChord` / `arcPeekHoverRise` | `200` / `16` | The peek while hovered (durFast, OutBack). |
+| `arcPeekHoverColor` | white `.80` | The peek while hovered. |
+| `arcPeekHitWidth` × `arcPeekHitHeight` | `240 × 56` | The peek's hover and click area, on the screen edge. |
 | `batteryCard` | `32 × 16` | Battery card glyph body, without the nub (v2 cards.png, #96; was 112 × 52). |
 | `batteryCardGap` | `12` | Battery card: glyph (nub) → time text (v2, #96; was 24). |
 | `batteryCardStroke` | `1` | Card glyph outline, `textPrimary`. |
@@ -174,22 +180,22 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `batteryCardNub` | `2 × 6`, gap `2` | Card glyph nub (`batteryCardNubWidth`, `batteryCardNubHeight`, `batteryCardNubGap`), fully round. |
 | `cardControlRowHeight` | `28` | A label + control row in a card body ("Mute", "Night mode"). |
 | `rowGroupGap` | `6` | Above and below a separator between row groups in one list (power: Log out / Suspend). |
-| `batterySmall` | `68 × 28` | The bar battery in both states: inactive compact status and active bar (#84). |
-| `chevronWidth` | `34` | Chevron in the inactive bar (the sheet draws it larger). |
-| `chevronHeight` | `16` | |
-| `chevronHoverLift` | `4` | Chevron moves up this much on hover (bar-inactive.md). |
-| `chevronArcGap` | `10` | Inactive: chevron bottom → arc peek apex (outer edge); measured 10 (bar-inactive.md says "about 12"). (#18) |
-| `reservedTop`, `reservedBottom` | derived | `marginTop` + `dotSize`, `statusBottom` + `batterySmallHeight`: the strips the bar surfaces reserve; full-screen shell windows (overlay, cards, launcher, lock preview) take them back with negative margins, because Quickshell 0.3.2 sends exclusive zone 0, not -1, for `ExclusionMode.Ignore`. (#83) |
-| `statusBottom` | `34` | Inactive compact status: screen bottom → bottom of the battery; clock and Wi-Fi are centered on the battery. Measured. (#18) |
-| `statusGap` | `24` | Between compact status items (clock, battery, Wi-Fi). (#18) |
-| `batteryStroke` | `3` | Battery glyph outline, in `text`. Measured (small battery). (#18) |
-| `batteryRadius` | `5` | Battery glyph body corners. (#18) |
-| `batteryInset` | `4` | Outline's inner edge → charge segments. (#18) |
-| `batterySegmentGap` | `3` | Between charge segments (each segment fully round). (#18) |
-| `batterySegments` | `6` | Charge segments in the small battery; filled by sixths, rounded to the nearest, at least one above 0% (#18, #75). |
-| `batteryNubWidth` | `3` | Battery nub, fully round, detached from the body. (#18) |
-| `batteryNubHeight` | `8` | (#18) |
-| `batteryNubGap` | `6` | Body → nub. Body width = battery width − gap − nub. (#18) |
+| `batterySmall` | `68 × 28` | The battery's place in the v1 active bar (#84); the v2 status glyph scales up to it there until #98. |
+| `chevronWidth` | `14` | Chevron above the arc peek (v2, #97; was 34). |
+| `chevronHeight` | `6` | (v2, #97; was 16). |
+| `chevronStroke` | `1.75` | Chevron stroke (v2). |
+| `chevronColor` | white `.70` | Chevron (v2). |
+| `chevronHoverLift` | `4` | The chevron lifts this much while the peek is hovered, as far as the peek's apex rises. |
+| `chevronArcGap` | `8` | Chevron bottom → the resting peek's apex (outer edge) (v2, #97; was 10). |
+| `reservedTop`, `reservedBottom` | derived | `marginTop` + `dotSize` (28), `statusBottom` + `statusHeight` (64): the strips the bar surfaces reserve, and the negative margins full-screen shell windows use to cover them (#83). |
+| `statusX` | `32` | Screen left → the inactive status row (v2, #97). |
+| `statusBottom` | `28` | Screen bottom → bottom of the inactive status row, the active pills' row (v2, #97; was 34). |
+| `statusHeight` | `36` | Inactive status row; items centred in it. |
+| `statusGap` | `14` | Between status items (clock, battery, bolt, Wi-Fi) (v2, #97; was 24). |
+| `iconStatus` | `15` | Bolt and Wi-Fi glyphs in the inactive status. |
+| `batteryBar` | `22 × 11` | Status battery glyph body, without the nub (`BatteryIcon.qml`, one fill bar; v2, #97). |
+| `batteryBarStroke` / `batteryBarInset` / `batteryBarRadius` | `1.5` / `1.5` / `3` | Status battery outline, outline → fill bar, corners. |
+| `batteryBarNub` | `1.5 × 4`, gap `1` | Status battery nub (`batteryBarNubWidth`, `batteryBarNubHeight`, `batteryBarNubGap`). |
 
 ---
 
@@ -200,7 +206,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `fontFamily` | `JetBrains Mono Nerd Font` | Single family for everything. |
 | `fontClockLarge` | `48` | Active-state clock (centered under the arc). #87 (was 64). |
 | `fontClockLock` | `64` | Lock screen clock (the large clock's size until #87; kept for the lock screen). |
-| `fontClockSmall` | `36` | Inactive compact status clock. |
+| `fontClockSmall` | `15` | Inactive status clock, `fontWeightMedium` (v2, #97; was 36). |
 | `fontTitle` | `32` | Card titles. |
 | `fontLabel` | `18` | Labels, list rows, notification app name. |
 | `fontSmall` | `15` | `textMuted` lines: notification body, status, sub-labels. |

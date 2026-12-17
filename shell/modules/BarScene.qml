@@ -12,8 +12,9 @@ import qs.theme
 // the active state opens; nothing is drawn twice:
 // - the clock grows from the compact clock into the large clock under the arc;
 // - the battery (the same glyph in both states, #84) moves from the compact status
-//   to the bottom row's left end;
-// - the arc rises from its peek, and the launcher icons rise out of it;
+//   to the bottom row's left end, scaled up to the v1 active size (until #98);
+// - the arc grows from its peek (chord, rise and place animate), and the launcher
+//   icons rise out of it;
 // - the bolt and Wi-Fi fade out, the chevron fades out, and the mail, quick-settings
 //   and power pills fade and slide up into place.
 // Only the primary monitor has the peek and the active state (§3.6). The dim and the
@@ -37,48 +38,89 @@ Item {
     // Bottom row centre line (bar-active.md: everything `marginBottom` above the
     // screen bottom, centred on one line).
     readonly property real lineY: root.height - Theme.marginBottom - Theme.pillHeight / 2
-    // The compact status's centre line (centred on the small battery, `statusBottom`
-    // above the screen bottom).
-    readonly property real compactY: root.height - Theme.statusBottom - Theme.batterySmallHeight / 2
+    // The compact status's centre line: the middle of the `statusHeight` row whose
+    // bottom is `statusBottom` above the screen bottom (v2, #97).
+    readonly property real compactY: root.height - Theme.statusBottom - Theme.statusHeight / 2
     readonly property real compactScale: Theme.fontClockSmall / Theme.fontClockLarge
 
     // The arc peek and the bottom edge strip, for the inactive input mask (Bar).
     readonly property alias peek: arcPeek
     readonly property alias edge: edgeStrip
 
-    state: root.active ? "active" : ""
-    states: State {
-        name: "active"
-        PropertyChanges {
-            arc.y: root.height - Theme.arcBottom - Theme.arcHeight - Theme.stroke / 2
-            clockText.scale: 1
-            clockText.x: (root.width - clockText.width) / 2
-            clockText.y: root.lineY - clockText.height / 2
-            battery.x: Theme.marginX
-            battery.y: root.lineY - battery.height / 2
-            bar.opacity: 1
-            bar.y: root.lineY - bar.height / 2
+    state: root.active ? "active" : root.primary && arcPeek.hovered ? "peekHover" : ""
+    states: [
+        State {
+            name: "active"
+            PropertyChanges {
+                arc.chord: Theme.arcWidth
+                arc.rise: Theme.arcHeight
+                arc.color: Theme.outlineInBar
+                arc.y: root.height - Theme.arcBottom - Theme.arcHeight - Theme.arcStroke / 2
+                clockText.scale: 1
+                clockText.x: (root.width - clockText.width) / 2
+                clockText.y: root.lineY - clockText.height / 2
+                battery.scale: Theme.batterySmallWidth / battery.width
+                battery.x: Theme.marginX + (Theme.batterySmallWidth - battery.width) / 2
+                battery.y: root.lineY - battery.height / 2
+                bar.opacity: 1
+                bar.y: root.lineY - bar.height / 2
+            }
+        },
+        // Hovering the peek: the arc grows a little (v2 spec §3).
+        State {
+            name: "peekHover"
+            PropertyChanges {
+                arc.chord: Theme.arcPeekHoverChord
+                arc.rise: Theme.arcPeekHoverRise
+                arc.color: Theme.arcPeekHoverColor
+                arc.y: root.height - Theme.arcPeekBaseline - Theme.arcPeekHoverRise - Theme.arcStroke / 2
+            }
         }
-    }
+    ]
     // One Transition per direction: a Behavior with a conditional easing picks the
     // previous direction's curve (see Pill).
     transitions: [
         Transition {
             to: "active"
             NumberAnimation {
-                properties: "opacity,x,y,scale"
+                properties: "opacity,x,y,scale,chord,rise"
                 duration: Theme.durNormal
                 easing.type: Theme.easeEnter
                 easing.overshoot: Theme.overshoot
             }
+            ColorAnimation { duration: Theme.durNormal; easing.type: Theme.easeExit }
         },
         Transition {
             from: "active"
             NumberAnimation {
-                properties: "opacity,x,y,scale"
+                properties: "opacity,x,y,scale,chord,rise"
                 duration: Theme.durNormal
                 easing.type: Theme.easeExit
             }
+            ColorAnimation { duration: Theme.durNormal; easing.type: Theme.easeExit }
+        },
+        // The peek's hover: durFast, growing with easeEnter (OutBack), back with
+        // easeExit.
+        Transition {
+            from: ""
+            to: "peekHover"
+            NumberAnimation {
+                properties: "y,chord,rise"
+                duration: Theme.durFast
+                easing.type: Theme.easeEnter
+                easing.overshoot: Theme.overshoot
+            }
+            ColorAnimation { duration: Theme.durFast; easing.type: Theme.easeExit }
+        },
+        Transition {
+            from: "peekHover"
+            to: ""
+            NumberAnimation {
+                properties: "y,chord,rise"
+                duration: Theme.durFast
+                easing.type: Theme.easeExit
+            }
+            ColorAnimation { duration: Theme.durFast; easing.type: Theme.easeExit }
         }
     ]
 
@@ -110,11 +152,11 @@ Item {
     CompactStatus {
         id: status
 
-        // Top of the status above the screen bottom.
-        readonly property real reach: Theme.statusBottom + Theme.batterySmallHeight / 2 + status.height / 2
+        // Top of the status row above the screen bottom.
+        readonly property real reach: Theme.statusBottom + Theme.statusHeight
 
         active: root.active
-        x: Theme.marginX
+        x: Theme.statusX
         y: root.compactY - status.height / 2
     }
 
@@ -126,13 +168,16 @@ Item {
         anchors.bottom: parent.bottom
     }
 
+    // Inactive: the floating peek, its chord `arcPeekBaseline` above the bottom.
     Arc {
         id: arc
 
         visible: root.primary
+        chord: Theme.arcPeekChord
+        rise: Theme.arcPeekRise
+        color: Theme.arcPeekColor
         x: (root.width - arc.width) / 2
-        // Inactive: the peek (its apex's outer edge peek.apexRise above the bottom).
-        y: root.height - arcPeek.apexRise
+        y: root.height - Theme.arcPeekBaseline - Theme.arcPeekRise - Theme.arcStroke / 2
     }
 
     ArcLauncher {
@@ -140,7 +185,7 @@ Item {
         visible: root.primary
         centreX: arc.x + arc.width / 2
         // The apex's stroke centre is half a stroke below the arc's top.
-        centreY: arc.y + Theme.stroke / 2 + arc.radius
+        centreY: arc.y + Theme.arcStroke / 2 + arc.radius
         radius: arc.radius
     }
 
@@ -151,7 +196,9 @@ Item {
     }
 
     // Drawn at the large size and scaled down to the compact clock's size and place
-    // when inactive. Scaling is about the centre, so the centre is placed.
+    // when inactive. Scaling is about the centre, so the centre is placed. The
+    // weight can't animate: medium while inactive, regular while active (v1 until
+    // #98). The inactive status casts `shadowText`.
     Text {
         id: clockText
 
@@ -159,18 +206,32 @@ Item {
         color: Theme.text
         font.family: Theme.fontFamily
         font.pixelSize: Theme.fontClockLarge
-        font.weight: Theme.fontWeight
+        font.weight: root.active ? Theme.fontWeight : Theme.fontWeightMedium
+        layer.enabled: !root.active
+        layer.effect: TextShadow {
+            sourceScale: root.compactScale
+        }
         scale: root.compactScale
         x: status.x + status.clockSlot.x + status.clockSlot.width / 2 - clockText.width / 2
         y: root.compactY - clockText.height / 2
     }
 
-    BatteryGlyph {
+    BatteryIcon {
         id: battery
 
         visible: Battery.present
+        width: Theme.batteryBarWidth + Theme.batteryBarNubGap + Theme.batteryBarNubWidth
+        height: Theme.batteryBarHeight
+        stroke: Theme.batteryBarStroke
+        inset: Theme.batteryBarInset
+        radius: Theme.batteryBarRadius
+        nubWidth: Theme.batteryBarNubWidth
+        nubHeight: Theme.batteryBarNubHeight
+        nubGap: Theme.batteryBarNubGap
         level: Battery.level
         low: Battery.low
+        layer.enabled: !root.active
+        layer.effect: TextShadow {}
         x: status.x + status.batterySlot.x
         y: root.compactY - battery.height / 2
     }

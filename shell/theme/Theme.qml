@@ -29,10 +29,9 @@ Singleton {
     readonly property color textMuted: "#a6a6a6"
     readonly property color switchOff: "#986363"
     readonly property color switchNeutral: "#d9d9d9"
-    readonly property color dotActive: "#d9d9d9"
-    readonly property color dotInactive: "#575757"
+    readonly property color dotActive: "#ebffffff" // white .92 (v2, #97)
+    readonly property color dotInactive: "#66ffffff" // white .40 (v2, #97)
     readonly property color batteryLow: root.switchOff // alias, not a new color
-    readonly property color batteryFill: root.dotActive // alias, not a new color
 
     // v2: glass, fills and text (#94; tokens.md → v2). No outline colour in v2.
     readonly property color glassFill: "#b81e1e22" // rgba(30,30,34,.72)
@@ -85,7 +84,7 @@ Singleton {
     readonly property int gridCard: 4 // v2: grid inside cards (#94)
     readonly property int marginX: 56
     readonly property int marginBottom: 40
-    readonly property int marginTop: 24
+    readonly property int marginTop: 20
     readonly property int gapBar: 56
     // Hyprland gaps_out (hypr/satsuma.lua); mirrored here so Theme stays one-to-one.
     readonly property int gapsOut: 16
@@ -192,8 +191,9 @@ Singleton {
     readonly property color iconMuted: "#99ffffff" // white .60
     readonly property int iconClose: 14
     readonly property int cardControlGap: 8
-    readonly property int dotSize: 38
-    readonly property int dotPitch: 94
+    readonly property int dotSize: 8
+    readonly property int dotPitch: 16 // dot 8 + gap 8
+    readonly property int dotActiveWidth: 24
     readonly property int arcWidth: 600
     readonly property int arcHeight: 80
     readonly property int arcBottom: 120
@@ -202,34 +202,51 @@ Singleton {
     readonly property int arcIconOffset: 56
     readonly property int arcIconStep: 12 // degrees
     readonly property int arcIconLift: 8
-    readonly property int arcPeekWidth: 416
-    // batterySmall 68 × 28: the bar's battery in both states (#84)
+    // v2 arc peek (#97): a small arc floating above the screen edge
+    readonly property real arcStroke: 2
+    readonly property int arcPeekChord: 160
+    readonly property int arcPeekRise: 12
+    readonly property int arcPeekBaseline: 16
+    readonly property color arcPeekColor: "#8cffffff" // white .55
+    readonly property int arcPeekHoverChord: 200
+    readonly property int arcPeekHoverRise: 16
+    readonly property color arcPeekHoverColor: "#ccffffff" // white .80
+    readonly property int arcPeekHitWidth: 240
+    readonly property int arcPeekHitHeight: 56
+    // batterySmall 68 × 28: the battery's place in the v1 active bar (#84); the v2
+    // status glyph scales up to it there until #98
     readonly property int batterySmallWidth: 68
     readonly property int batterySmallHeight: 28
+    // v2 status battery glyph (#97; BatteryIcon.qml)
+    readonly property int batteryBarWidth: 22
+    readonly property int batteryBarHeight: 11
+    readonly property real batteryBarStroke: 1.5
+    readonly property real batteryBarInset: 1.5
+    readonly property int batteryBarRadius: 3
+    readonly property real batteryBarNubWidth: 1.5
+    readonly property int batteryBarNubHeight: 4
+    readonly property int batteryBarNubGap: 1
     // Derived (#83): the strips the bar surfaces reserve (Bar.qml), and the negative
     // margins full-screen shell windows use to cover them.
     readonly property int reservedTop: marginTop + dotSize
-    readonly property int reservedBottom: statusBottom + batterySmallHeight
-    readonly property int chevronWidth: 34
-    readonly property int chevronHeight: 16
+    readonly property int reservedBottom: statusBottom + statusHeight
+    readonly property int chevronWidth: 14
+    readonly property int chevronHeight: 6
+    readonly property real chevronStroke: 1.75
+    readonly property color chevronColor: "#b3ffffff" // white .70
     readonly property int chevronHoverLift: 4
-    readonly property int chevronArcGap: 10
-    readonly property int statusBottom: 34
-    readonly property int statusGap: 24
-    readonly property int batteryStroke: 3
-    readonly property int batteryRadius: 5
-    readonly property int batteryInset: 4
-    readonly property int batterySegmentGap: 3
-    readonly property int batterySegments: 6
-    readonly property int batteryNubWidth: 3
-    readonly property int batteryNubHeight: 8
-    readonly property int batteryNubGap: 6
+    readonly property int chevronArcGap: 8
+    readonly property int statusX: 32
+    readonly property int statusBottom: 28
+    readonly property int statusHeight: 36
+    readonly property int statusGap: 14
+    readonly property int iconStatus: 15
 
     // ── Typography ───────────────────────────────────────────────────────────
     readonly property string fontFamily: "JetBrains Mono Nerd Font"
     readonly property int fontClockLarge: 48
     readonly property int fontClockLock: 64
-    readonly property int fontClockSmall: 36
+    readonly property int fontClockSmall: 15
     readonly property int fontTitle: 32
     readonly property int fontLabel: 18
     readonly property int fontSmall: 15

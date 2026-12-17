@@ -35,7 +35,7 @@ centered on the same line.
 
 | Element | Position | Size | Content |
 |---|---|---|---|
-| Battery | x = `marginX` 56 | `batterySmall` 68 × 28 | The inactive state's battery: `batterySegments` 6 in a `text` outline plus the nub, as in bar-inactive.png (Alex, #84; replaces the mockup's large four-segment battery). Hidden when the machine has no battery. Click opens the Battery card. |
+| Battery | x = `marginX` 56 | `batterySmall` 68 × 28 | The inactive state's battery (Alex, #84): since #97 the v2 status glyph (`BatteryIcon.qml`, one fill bar), scaled up to `batterySmall` here until the v2 battery pill (#98). Hidden when the machine has no battery. Click opens the Battery card. |
 | Mail (notification center) | `gapBatteryMail` 72 right of battery | Pill `pillNarrowWidth` 104 × `pillHeight` 56 | Lucide `mail`, `iconPill`. Unread-count badge (see components). |
 | Arc launcher | centered at x = 960 | chord `arcWidth` 600, rise `arcHeight` 80, `stroke` 3, `outlineInBar` | 5 icons above the arc, see below. |
 | Clock | centered under the arc apex | `fontClockLarge` 48 | `HH:mm`, 24-hour. |

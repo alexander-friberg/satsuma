@@ -11,7 +11,12 @@ Item {
     property string direction: "up"
     // Over the bar's dark scrim: outlineInBar (design doc §1.2).
     property bool onScrim: false
+    property color color: root.onScrim ? Theme.outlineInBar : Theme.outline
+    property real strokeWidth: Theme.stroke
     readonly property bool hovered: mouse.containsMouse
+    // Lifted by `chevronHoverLift`; its own hover by default, the owner's hover
+    // area otherwise (the arc peek lifts it on hovering the whole peek, #97).
+    property bool lifted: root.hovered
 
     signal clicked
 
@@ -29,7 +34,7 @@ Item {
         // One Transition per direction (see Pill.qml for why not a Behavior).
         states: State {
             name: "hovered"
-            when: root.hovered
+            when: root.lifted
             PropertyChanges { glyph.y: -Theme.chevronHoverLift }
         }
         transitions: [
@@ -56,10 +61,10 @@ Item {
             id: strokes
 
             // Inset by half the stroke so the round caps stay inside the box.
-            readonly property real inset: Theme.stroke / 2
+            readonly property real inset: root.strokeWidth / 2
 
-            strokeColor: root.onScrim ? Theme.outlineInBar : Theme.outline
-            strokeWidth: Theme.stroke
+            strokeColor: root.color
+            strokeWidth: root.strokeWidth
             fillColor: "transparent" // strokes only
             capStyle: ShapePath.RoundCap
             joinStyle: ShapePath.RoundJoin

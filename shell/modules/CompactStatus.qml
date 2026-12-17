@@ -4,10 +4,11 @@ import qs.components
 import qs.services
 import qs.theme
 
-// Inactive state, bottom-left (bar-inactive.md → Compact status): clock `HH:mm`,
-// small battery (hidden without one), Wi-Fi signal (hidden without Wi-Fi hardware,
-// crossed out when off or disconnected). Items `statusGap` apart, centered on the
-// battery's middle line.
+// Inactive state, bottom-left (v2 spec §3, #97): clock `HH:mm` (`fontClockSmall`
+// 15 / 500), the battery glyph (hidden without one), a bolt while charging, Wi-Fi
+// (hidden without Wi-Fi hardware, crossed out when off or disconnected), all
+// `iconStatus` 15. Items `statusGap` apart, centred in the `statusHeight` row that
+// lines up with the active pills. Everything casts `shadowText` (no scrim).
 //
 // The clock and the battery are slots: the bar (BarScene) draws them, because they
 // move into the active bar (#86). This Row lays them out and draws the bolt and
@@ -64,7 +65,7 @@ Row {
         text: Qt.formatTime(clock.date, "HH:mm")
         font.family: Theme.fontFamily
         font.pixelSize: Theme.fontClockSmall
-        font.weight: Theme.fontWeight
+        font.weight: Theme.fontWeightMedium
     }
 
     // Slot only: the bar draws the battery. Hidden without a battery.
@@ -73,8 +74,8 @@ Row {
 
         anchors.verticalCenter: parent.verticalCenter
         visible: Battery.present
-        width: Theme.batterySmallWidth
-        height: Theme.batterySmallHeight
+        width: Theme.batteryBarWidth + Theme.batteryBarNubGap + Theme.batteryBarNubWidth
+        height: Theme.batteryBarHeight
     }
 
     // Charging: a bolt after the battery (battery-charging, bar-inactive.md).
@@ -84,7 +85,9 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         visible: Battery.present && Battery.charging
         name: "zap"
-        size: Theme.batterySmallHeight
+        size: Theme.iconStatus
+        layer.enabled: true
+        layer.effect: TextShadow {}
     }
 
     Icon {
@@ -93,6 +96,8 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         visible: Wifi.available
         name: root.wifiGlyph(Wifi.enabled, Wifi.current !== null, Wifi.current ? Wifi.current.strength : 0)
-        size: Theme.iconBar
+        size: Theme.iconStatus
+        layer.enabled: true
+        layer.effect: TextShadow {}
     }
 }

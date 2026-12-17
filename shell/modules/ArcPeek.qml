@@ -6,8 +6,9 @@ import qs.theme
 // Inactive state, bottom center (bar-inactive.md → Pull-up hint): the top of the
 // launcher arc above the screen edge (`arcPeekWidth` visible) and the chevron
 // `chevronArcGap` above its apex. Primary monitor only. A click on the chevron or
-// the peek opens the active state (#20); the overlay's arc then stands in for this
-// one, and the chevron fades out (durFast, easeExit).
+// the peek opens the active state (#20), and the chevron fades out (durFast,
+// easeExit). The bar (BarScene) draws the arc itself, which rises when active (#86);
+// the arc here only gives the peek its shape and click area.
 Item {
     id: root
 
@@ -20,11 +21,11 @@ Item {
     implicitWidth: Theme.arcWidth
     implicitHeight: root.reach
 
+    // Geometry only: not drawn.
     Arc {
         id: arc
 
-        opacity: ShellState.overlayUp ? 0 : 1
-
+        visible: false
         anchors.horizontalCenter: parent.horizontalCenter
         // The arc's top is its apex's outer edge; the rest runs below the screen.
         y: root.height - root.apexRise

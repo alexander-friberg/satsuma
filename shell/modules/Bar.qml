@@ -7,15 +7,18 @@ import qs.config
 import qs.services
 import qs.theme
 
-// The always-on shell surfaces, per monitor (design doc §3.1 inactive state, §3.6):
-// - `satsuma-bar` along the bottom edge: compact status; the primary monitor also
-//   gets the arc peek, which opens the active state on click (#20); with
-//   `revealOnEdgeHover`, so does hovering a `grid`-high strip at the bottom edge.
+// The always-on shell surfaces, per monitor (design doc §3.1, §3.6):
+// - `satsuma-bar` along the bottom edge: the one bar (BarScene, #86), in both
+//   states. On the primary monitor it is screen-high below the dots, so the active
+//   state has room, and transparent: inactive it takes input only on the arc peek
+//   and chevron (and, with `revealOnEdgeHover`, a `grid`-high strip at the bottom
+//   edge); while the active state is up it takes every click, and moves to the
+//   Overlay layer, above the overlay's dim and blur (Overlay.qml, on Top).
 // - `satsuma-dots` along the top edge: the workspace dots; only the dot row takes
 //   input.
 // Both reserve their space (exclusive zone, design doc §3.2, #59), so windows keep
 // `gapsOut` from the dots and the compact status: the dots their own height, the
-// bottom the compact status (`statusBottom` + battery), not the taller arc peek.
+// bottom the compact status (`statusBottom` + battery), not the taller bar.
 //
 // Quickshell's type info marks PanelWindow uncreatable (it's created through a
 // proxy), so qmllint warns although it works: silenced on those lines only.
@@ -32,6 +35,7 @@ Scope {
                 id: bar
 
                 readonly property bool primary: Workspaces.isPrimary(monitor.modelData)
+                readonly property bool up: bar.primary && ShellState.overlayUp
 
                 screen: monitor.modelData
                 anchors {
@@ -39,52 +43,37 @@ Scope {
                     left: true
                     right: true
                 }
-                implicitHeight: Math.ceil(Math.max(status.reach, peek.visible ? peek.reach : 0))
+                implicitHeight: bar.primary ? monitor.modelData.height - Theme.reservedTop : Math.ceil(scene.inactiveReach)
                 color: "transparent"
                 exclusionMode: ExclusionMode.Normal
                 exclusiveZone: Theme.reservedBottom
                 WlrLayershell.namespace: "satsuma-bar"
-                WlrLayershell.layer: WlrLayer.Top
-                // Input only where it acts: the arc peek and chevron (primary), and
-                // the bottom edge strip when edge reveal is on.
+                WlrLayershell.layer: bar.up ? WlrLayer.Overlay : WlrLayer.Top
+                // Input only where it acts (see above).
                 mask: Region {
-                    item: bar.primary ? peek : null
+                    item: bar.up ? scene : (bar.primary ? scene.peek : null)
 
                     Region {
-                        item: Config.revealOnEdgeHover && bar.primary ? edge : null
+                        item: Config.revealOnEdgeHover && bar.primary && !bar.up ? scene.edge : null
                     }
                 }
 
-                CompactStatus {
-                    id: status
-
-                    // Top of the status above the screen bottom.
-                    readonly property real reach: Theme.statusBottom + Theme.batterySmallHeight / 2 + status.height / 2
-
-                    x: Theme.marginX
-                    y: bar.height - status.reach
-                }
-
+                // The screen, in this surface's coordinates (it is bottom-anchored):
+                // cards are placed in screen coordinates.
                 Item {
-                    id: edge
+                    id: screenArea
 
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.bottom: parent.bottom
-                    height: Theme.grid
-                    enabled: Config.revealOnEdgeHover && bar.primary
-
-                    HoverHandler {
-                        onHoveredChanged: if (hovered) ShellState.open()
-                    }
+                    y: bar.height - monitor.modelData.height
+                    width: bar.width
+                    height: monitor.modelData.height
                 }
 
-                ArcPeek {
-                    id: peek
+                BarScene {
+                    id: scene
 
-                    visible: bar.primary
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.bottom: parent.bottom
+                    anchors.fill: parent
+                    primary: bar.primary
+                    screenSpace: screenArea
                 }
             }
 

@@ -14,6 +14,9 @@ import qs.theme
 Pill {
     id: root
 
+    // A screen-sized item: cards are placed in screen coordinates (CardHost).
+    required property Item screenSpace
+
     readonly property var kinds: ["bluetooth", "wifi", "volume", "brightness"]
     // Wheel notches arrive in angleDelta units of 120 (Qt's QWheelEvent).
     readonly property int notch: 120
@@ -75,9 +78,8 @@ Pill {
             ShellState.closeCard();
             return;
         }
-        // Cards centre on the pill (context-volume-card.md). Window coordinates are
-        // screen coordinates: the overlay is full screen (negative margins, #83).
-        const p = root.mapToItem(null, root.width / 2, 0);
+        // Cards centre on the pill (context-volume-card.md), in screen coordinates.
+        const p = root.mapToItem(root.screenSpace, root.width / 2, 0);
         ShellState.openCard(kind, p.x, p.y);
     }
     onScrolled: delta => root.wheelBy(root.kindAt(root.pointerX), delta)

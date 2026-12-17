@@ -8,8 +8,18 @@ import qs.theme
 // small battery (hidden without one), Wi-Fi signal (hidden without Wi-Fi hardware,
 // crossed out when off or disconnected). Items `statusGap` apart, centered on the
 // battery's middle line.
+//
+// The clock and the battery are slots: the bar (BarScene) draws them, because they
+// move into the active bar (#86). This Row lays them out and draws the bolt and
+// Wi-Fi, which fade out while active.
 Row {
     id: root
+
+    // The active state is open on this monitor.
+    property bool active: false
+    // Where the bar draws the compact clock and the battery.
+    readonly property alias clockSlot: clockSlot
+    readonly property alias batterySlot: batterySlot
 
     spacing: Theme.statusGap
 
@@ -18,13 +28,12 @@ Row {
         return !enabled || !connected ? "wifi-off" : Wifi.strengthGlyph(strength);
     }
 
-    // Active state: the overlay takes over (#20). Battery and Wi-Fi fade out
-    // (durFast, easeExit) and back in (easeEnter).
+    // Active state: the bolt and Wi-Fi fade out (durFast, easeExit) and back in
+    // (easeEnter); Wi-Fi lives in quick settings there.
     states: State {
         name: "away"
-        when: ShellState.active
+        when: root.active
         PropertyChanges {
-            battery.opacity: 0
             charging.opacity: 0
             wifiIcon.opacity: 0
         }
@@ -46,23 +55,26 @@ Row {
         precision: SystemClock.Minutes
     }
 
-    // Hidden while the overlay is up: its clock starts here and moves to the centre.
+    // Slot only (sized by the compact clock's text): the bar draws the clock.
     Text {
+        id: clockSlot
+
         anchors.verticalCenter: parent.verticalCenter
-        opacity: ShellState.overlayUp ? 0 : 1
+        opacity: 0
         text: Qt.formatTime(clock.date, "HH:mm")
-        color: Theme.text
         font.family: Theme.fontFamily
         font.pixelSize: Theme.fontClockSmall
+        font.weight: Theme.fontWeight
     }
 
-    BatteryGlyph {
-        id: battery
+    // Slot only: the bar draws the battery. Hidden without a battery.
+    Item {
+        id: batterySlot
 
         anchors.verticalCenter: parent.verticalCenter
         visible: Battery.present
-        level: Battery.level
-        low: Battery.low
+        width: Theme.batterySmallWidth
+        height: Theme.batterySmallHeight
     }
 
     // Charging: a bolt after the battery (battery-charging, bar-inactive.md).

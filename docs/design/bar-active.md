@@ -5,6 +5,11 @@
 The shell's open state. The user has pulled the bar up: the desktop behind is
 blurred and dimmed, and the full bar with the arc launcher is shown.
 
+**One bar (Alex, #86):** the active state is not a second bar on top of the inactive
+one. The bar's own elements change in place: the compact clock grows into the large
+clock, the battery moves to the row's left end, the arc rises from its peek and the
+pills appear. The dim and blur are a separate layer behind the bar.
+
 Values reference [tokens.md](tokens.md). Canvas 1920 × 1080.
 
 ---
@@ -70,8 +75,9 @@ Cards open above the element that opened them, using `Card.qml`. All cards:
 3. **+60 ms**: arc icons rise into place one by one, `stagger` 30 ms, each
    `durFast`, `easeEnter` (so the last one finishes at 60 + 4·30 + 150 = 330 ms).
 4. **0 ms**: the clock moves from bottom-left to center under the arc and grows from
-   `fontClockSmall` to `fontClockLarge` (`durNormal`, `easeEnter`). The compact
-   battery and Wi-Fi fade out as the large battery, mail, quick settings and power fade
-   and slide up 16 px into place.
+   `fontClockSmall` to `fontClockLarge` (`durNormal`, `easeEnter`). The battery
+   moves from the compact status to the row's left end (`durNormal`, `easeEnter`;
+   the same glyph, #84, #86). The charging bolt and Wi-Fi fade out (`durFast`) as
+   mail, quick settings and power fade and slide up 16 px into place.
 
 Active → inactive runs the same steps in reverse using `easeExit`, without stagger.

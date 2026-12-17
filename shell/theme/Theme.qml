@@ -106,6 +106,8 @@ Singleton {
     readonly property int emptyStateGap: 16
     readonly property int launcherWidth: 640
     readonly property real launcherTop: 0.24
+    readonly property real lockClockY: 0.35
+    readonly property int lockGap: 48
     readonly property int launcherHintGap: 32
     readonly property int pressedRing: 52
     readonly property int pressedRingStroke: 3

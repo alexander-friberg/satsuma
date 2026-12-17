@@ -12,12 +12,23 @@ Scope {
     Overlay {}
     CardHost {}
     Launcher {}
+    LockScreen {}
 
     // Keybinds reach the shell here (design doc §4.4, §6 Q1):
     // qs -p shell/ ipc call satsuma toggleOverlay
     // qs -p shell/ ipc call satsuma toggleLauncher  (SUPER + Space, §6 Q2)
     IpcHandler {
         target: "satsuma"
+
+        // Lock the session (power card → Lock, #76).
+        function lock(): void {
+            ShellState.lock();
+        }
+
+        // Show / hide the lock screen's look without locking (testing, #76).
+        function previewLock(): void {
+            ShellState.lockPreview = !ShellState.lockPreview;
+        }
 
         function toggleLauncher(): void {
             ShellState.toggleLauncher(Workspaces.focusedName);

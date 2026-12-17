@@ -30,6 +30,7 @@ retired: the window frame uses `outline` like everything else.
 |---|---|---|
 | `surface` | `#2d2d2d` | Fill for cards, popups and the launcher card. |
 | `scrim` | `#0f0f12` | Bottom stop of the bar gradient. Gradient runs from fully transparent to `scrim`, bottom-anchored. |
+| `scrimHeight` | `240` | Height of the active-state bottom scrim gradient (covers arc and pills). Agent decision #20, Alex to confirm. |
 | `wallpaperDim` | `#66000000` | Black at 40% laid over the blurred wallpaper in the active state. Tune by eye, not by mockup (the mockup blur is baked in). |
 
 ### Content (color lives only *inside* components)
@@ -124,6 +125,10 @@ retired: the window frame uses `outline` like everything else.
 | `dotPitch` | `94` | Center-to-center (gap 56). |
 | `arcWidth` | `600` | Active arc chord, centered on screen. |
 | `arcHeight` | `80` | Rise from chord ends to apex. |
+| `arcBottom` | `120` | Active state: screen bottom → the arc's chord ends (stroke centre). Measured ≈ 118, grid. Agent decision #20. |
+| `gapBatteryMail` | `72` | Active bar: large battery's right edge → mail pill (bar-active.md "about 72"). Agent decision #20. |
+| `gapPills` | `32` | Active bar: quick-settings pill → power pill (measured 34, grid). Agent decision #20. |
+| `batteryLargeSegments` | `4` | Charge segments in the large battery (bar-active.md). #20. |
 | `arcPeekWidth` | `416` | Inactive state: visible width of the arc peeking up from the screen edge. |
 | `batteryLarge` | `124 × 58` | Active bar battery. |
 | `batterySmall` | `68 × 28` | Inactive compact status battery. |
@@ -215,6 +220,7 @@ Lucide names used so far: `globe`, `terminal`, `folder`, `music`, `settings`,
 | `scaleBadgePop` | `1.15` | Badge count change: 1 → this (`easeEnter`) → 1 (`easeExit`), `durFast` in total. |
 | `opacityDisabled` | `0.4` | Content of a disabled component; the outline is unchanged. |
 | `opacityHover` | `0.5` | Outline of a hovered, non-selected list row or profile tile (`durFast`). |
+| `barSlide` | `16` | Active bar elements fade in and slide up from this far below (bar-active.md step 4). #20. |
 | `notificationSlide` | `16` | A new notification slides in from this far above (`durNormal`, `easeEnter`). |
 
 ### Input

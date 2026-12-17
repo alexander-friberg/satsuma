@@ -96,8 +96,20 @@ anim("workspacesOut", "satsuma_exit",  T.durNormal, "fade")
 -- blur while it matched two rules).
 hl.layer_rule({
     name    = "satsuma-no-anim",
-    match   = { namespace = "^satsuma-(bar|dots|card|launcher)$" },
+    match   = { namespace = "^satsuma-dots$" },
     no_anim = true,
+})
+
+-- v2 glass (#94, v2/README.md §9): the bar pills, cards and the launcher are
+-- translucent glass that Hyprland blurs behind. ignore_alpha 0.42 blurs only behind
+-- pixels at least that opaque: the glass fills (.45, .72) and solid text, but not
+-- fully transparent areas, shadows (≤ .40) or text-shadow fringes (.35).
+hl.layer_rule({
+    name         = "satsuma-glass",
+    match        = { namespace = "^satsuma-(bar|card|launcher)$" },
+    no_anim      = true,
+    blur         = true,
+    ignore_alpha = 0.42,
 })
 
 -- Active state: blur behind the overlay, not behind its fully transparent areas.

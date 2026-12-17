@@ -14,7 +14,10 @@ Values were measured from the mockups in this folder.
 
 ## Color
 
-### Outline (rule 1.2: one outline color)
+### Outline (v1 rule 1.2: one outline color)
+
+> v1. v2 has no outline colour (design doc §1.2, #94); these stay until the last
+> v1 component moves to v2 (#95–#101).
 
 | Token | Value | Notes |
 |---|---|---|
@@ -50,6 +53,34 @@ retired: the window frame uses `outline` like everything else.
 | `batteryLow` | → `switchOff` | Battery below 15%. Alias, not a new color. |
 | `batteryFill` | → `dotActive` | Battery glyph charge segments (`#d9d9d9` in bar-inactive.png). Alias, not a new color. |
 
+### v2: glass, fills and text (#94)
+
+From the v2 spec ([v2/README.md](v2/README.md) §2). v2 has no outline colour:
+surfaces are glass with a hairline, states are white fills, text is white at fixed
+opacities. The v1 colours above stay until their components move to v2 (#95–#101).
+Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
+
+| Token | Value | Notes |
+|---|---|---|
+| `glassFill` | `rgba(30,30,34,.72)` | Cards and the launcher, blurred behind by Hyprland. |
+| `glassFillBar` | `rgba(30,30,34,.45)` | Bar pills. |
+| `glassBorder` | white `.10` | 1 px hairline of cards, the launcher, the search field, the arc icon tag. |
+| `glassBorderBar` | white `.14` | 1 px hairline of bar pills; the window border (#100). |
+| `separator` | white `.08` | 1 px rules: card title, sections, launcher footer. |
+| `fillTile` | white `.06` | Notification tiles. |
+| `fillHover` | white `.08` | Row hover, search field, segmented track. |
+| `fillControl` | white `.12` | Slider track, icon chip, row pressed, selected launcher row. |
+| `fillSelected` | white `.18` | Selected segment, toggle off track. |
+| `fillPressed` | white `.14` | Arc icon hover circle; the quick-settings segment hovered, pressed or with its card open. |
+| `textPrimary` | white `.92` | Titles, labels, values. |
+| `textSecondary` | white `.55` | Status, body, values, the date. |
+| `textTertiary` | white `.45` | Section labels, ages, hints, footer, placeholder. |
+| `accent` | `#6d9863` | Toggle on, active icon chip. The one colour (same value as `switchOn`). |
+| `onFill` | `#1c1c20` | Icon on a capsule slider's white fill. |
+| `shadowCard` | `0 12 32`, black `.40` | Cards (y offset, blur, colour). |
+| `shadowLauncher` | `0 24 60`, black `.45` | Launcher card. |
+| `shadowText` | `0 1 2`, black `.35` | Inactive status text and glyphs, on the bare wallpaper. |
+
 ---
 
 ## Stroke and radius
@@ -72,6 +103,7 @@ retired: the window frame uses `outline` like everything else.
 | Token | Value | Notes |
 |---|---|---|
 | `grid` | `8` | Every *new* gap, padding and offset is a multiple of 8. Component dimensions below are the measured mockup values and are kept as-is. |
+| `gridCard` | `4` | v2: the grid inside cards (v2/README.md §1). #94. |
 | `marginX` | `56` | Left/right distance from screen edge to the outermost bar element. |
 | `marginBottom` | `40` | Screen bottom to the bottom of the bar pills. |
 | `marginTop` | `24` | Screen top to the top of the workspace dots. |
@@ -188,6 +220,23 @@ retired: the window frame uses `outline` like everything else.
 | `fontBadge` | `14`, bold | Badge digits; the only bold text. #87 (was 16). |
 | `fontWeight` | `Regular` | Everything except badge digits. |
 
+### v2 type (#94)
+
+v2 uses four weights of the same family ([v2/README.md](v2/README.md) §2). The
+v2 clock sizes (44 active, 15 inactive) change `fontClockLarge` / `fontClockSmall`
+in #97 / #98.
+
+| Token | Value | Notes |
+|---|---|---|
+| `fontCaption` | `11` | Section labels (600, uppercase), ages, the arc icon tag, the launcher footer. |
+| `fontBody` | `12` | Status, body, values, text buttons and segments (500), the date. |
+| `fontRow` | `13` | Row labels, notification app (600), pill text. |
+| `fontEmphasis` | `14` | Card titles (600), launcher result names (500 when selected). |
+| `fontInput` | `18` | Launcher search input. |
+| `fontWeightLight` | `300` | The active clock. |
+| `fontWeightMedium` | `500` | Inactive clock, buttons, segments, the selected launcher result. |
+| `fontWeightSemiBold` | `600` | Card titles, section labels, notification app names. |
+
 > The mockups were drawn in a proportional font. Mono glyphs are wider, so check the
 > clock and card titles against the mockups once implemented and adjust size, not
 > family.
@@ -229,6 +278,7 @@ device kinds).
 | `durMax` | `350` ms | Hard ceiling. Nothing takes longer, ever. |
 | `arcIconDelay` | `60` ms | Open: delay before the first launcher icon rises (bar-active.md step 3). #21. |
 | `stagger` | `30` ms | Delay between items in a sequence (arc icons, list items). |
+| `durClose` | `200` ms | v2: closing the active state, all steps together (v2/README.md §5). #94. |
 | `caretBlink` | `500` ms | Caret on/off step (a blink, not an animation). `reducedMotion`: 0, a steady caret. |
 | `easeEnter` | `Easing.OutBack`, overshoot `1.2` | Anything appearing, growing or moving into place. |
 | `easeExit` | `Easing.OutCubic` | Anything disappearing, shrinking or fading. |

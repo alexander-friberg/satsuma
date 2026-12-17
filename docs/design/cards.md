@@ -33,7 +33,7 @@ The values in the mockup (62%, 312 cycles, network names…) are sample data.
 ## Battery card
 
 1. **Charge:** large battery glyph in the bar style (white outline, 4 segments, nub).
-   Segments fill in quarters. Next to it, percentage (`fontTitle`) and time left or
+   Segments fill in quarters, rounded to the nearest, at least one above 0% (#75). Next to it, percentage (`fontTitle`) and time left or
    time to full (`textMuted`). Charging shows `battery-charging` style; under 15%,
    segments use `batteryLow`.
 2. **Health:** "Health" and percentage (full capacity ÷ design capacity), a read-only

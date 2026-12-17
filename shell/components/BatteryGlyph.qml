@@ -5,8 +5,11 @@ import qs.theme
 
 // Battery in the bar style (bar-inactive.md, cards.md → Battery): a rounded body
 // with a `text` outline, charge segments inside, and a detached round nub on the
-// right. Segments fill from the left, one per 1/segments of charge (a partly used
-// segment still shows). Low charge colors the segments `batteryLow`.
+// right. Segments fill from the left, rounded to the nearest segment (78% → 3 of 4,
+// as in cards.png), but at least one while there is any charge (Alex, #75). Low
+// charge colors the segments `batteryLow`.
+//
+// Segments to fill for a charge level (pure, for tests).
 Item {
     id: root
 
@@ -19,7 +22,13 @@ Item {
     implicitHeight: Theme.batterySmallHeight
 
     readonly property real bodyWidth: root.width - Theme.batteryNubGap - Theme.batteryNubWidth
-    readonly property int filled: Math.max(0, Math.min(root.segments, Math.ceil(root.level * root.segments)))
+    function filledOf(level: real, segments: int): int {
+        if (level <= 0)
+            return 0;
+        return Math.max(1, Math.min(segments, Math.round(level * segments)));
+    }
+
+    readonly property int filled: root.filledOf(root.level, root.segments)
     readonly property real segmentWidth: (root.bodyWidth - 2 * (Theme.batteryStroke + Theme.batteryInset)
                                           - (root.segments - 1) * Theme.batterySegmentGap) / root.segments
 

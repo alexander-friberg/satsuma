@@ -58,7 +58,8 @@ Scope {
 
                     anchors.fill: parent
                     focus: true
-                    Keys.onEscapePressed: ShellState.close()
+                    // A card closes first (it normally has the keyboard itself).
+                    Keys.onEscapePressed: ShellState.card !== "" ? ShellState.closeCard() : ShellState.close()
 
                     state: ShellState.active ? "active" : ""
                     states: State {
@@ -105,7 +106,8 @@ Scope {
                     // Empty space closes; the bar's own controls take their clicks.
                     MouseArea {
                         anchors.fill: parent
-                        onClicked: ShellState.close()
+                        // Empty space: closes the open card, else the overlay.
+                        onClicked: ShellState.card !== "" ? ShellState.closeCard() : ShellState.close()
                     }
 
                     Arc {

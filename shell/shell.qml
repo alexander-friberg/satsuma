@@ -10,6 +10,7 @@ import qs.services
 Scope {
     Bar {}
     Overlay {}
+    CardHost {}
 
     // Keybinds reach the shell here (design doc §4.4, §6 Q1):
     // qs -p shell/ ipc call satsuma toggleOverlay

@@ -92,6 +92,8 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
   opened it, `durNormal`, `easeEnter`. Close: reverse with `easeExit`.
 
 ---
+- **Switching** straight to another card (cards.md): exit, then enter, both at
+  `durFast`, so the switch stays ≤ `durMax` (§1.3; agent decision, #23).
 
 ## Backdrop — `Backdrop.qml`
 
@@ -99,6 +101,12 @@ The active state's background (bar-active.md → Background): `wallpaperDim` ove
 whole screen, which Hyprland blurs behind (#9), and the bottom `scrim` gradient,
 transparent → `scrim`, `scrimHeight` high. Fills only, no outline. The overlay fades it
 in and out (#20).
+
+## Pressed ring — `PressedRing.qml`
+
+Marks the bar icon whose card is open (context-volume-card.md): a circle
+`pressedRing` 52 across, stroke `pressedRingStroke` 3 in `outlineInBar`, centred on
+the icon, no fill. Shown while that card is open, hidden otherwise (#23).
 
 ## More components
 

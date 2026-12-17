@@ -1,0 +1,110 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import Quickshell
+import Quickshell.Wayland
+import qs.components
+import qs.services
+import qs.theme
+
+// The surface every bar card lives on (`satsuma-card`, design doc §3.4, cards.md →
+// Placement). Above the overlay; input only over the card itself, so the bar's pills
+// stay clickable and a click on empty space reaches the overlay, which closes the card.
+// The card's bottom sits at ShellState.cardBottom, centred on ShellState.cardCentreX,
+// clamped to `marginX`. One card at a time: switching plays the exit, then the enter,
+// both at durFast (150 + 150 ≤ durMax).
+// The card bodies come with their issues (#25–#28); until then a card has its title.
+Scope {
+    Variants {
+        model: Quickshell.screens
+
+        Scope {
+            id: monitor
+
+            required property ShellScreen modelData
+
+            PanelWindow { // qmllint disable uncreatable-type
+                id: host
+
+                // The kind on the card now; lags ShellState.card while switching.
+                property string shown: ""
+                // Placement captured at open, so a card leaves from where it was.
+                property real centreX: 0
+                property real bottom: 0
+
+                // Close the shown card if it differs, else open the requested one.
+                function sync(): void {
+                    if (card.isOpen) {
+                        if (host.shown !== ShellState.card) {
+                            // To another card: fast exit + fast enter (≤ durMax).
+                            card.switching = ShellState.card !== "";
+                            card.close(); // → onClosed → sync()
+                        }
+                        return;
+                    }
+                    if (ShellState.card === "") {
+                        card.switching = false;
+                        return;
+                    }
+                    host.shown = ShellState.card;
+                    host.centreX = ShellState.cardCentreX;
+                    host.bottom = ShellState.cardBottom;
+                    card.open();
+                    // Back to durNormal once the fast enter has finished.
+                    resetSwitch.restart();
+                }
+
+                screen: monitor.modelData
+                visible: Workspaces.isPrimary(monitor.modelData) && (ShellState.card !== "" || card.opacity > 0)
+                anchors {
+                    top: true
+                    bottom: true
+                    left: true
+                    right: true
+                }
+                color: "transparent"
+                exclusionMode: ExclusionMode.Ignore
+                mask: Region { item: card }
+                WlrLayershell.namespace: "satsuma-card"
+                WlrLayershell.layer: WlrLayer.Overlay
+                WlrLayershell.keyboardFocus: ShellState.card !== "" ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+
+                Timer {
+                    id: resetSwitch
+
+                    interval: Theme.durFast
+                    onTriggered: card.switching = false
+                }
+
+                Connections {
+                    target: ShellState
+                    function onCardChanged(): void {
+                        host.sync();
+                    }
+                }
+
+                Item {
+                    anchors.fill: parent
+                    focus: true
+                    Keys.onEscapePressed: ShellState.closeCard()
+
+                    Card {
+                        id: card
+
+                        x: Math.max(Theme.marginX, Math.min(parent.width - Theme.marginX - width, host.centreX - width / 2))
+                        y: host.bottom - height
+                        origin: Qt.point(host.centreX - x, height)
+                        title: ({ bluetooth: "Bluetooth", wifi: "Wi-Fi", volume: "Volume", brightness: "Brightness" })[host.shown] ?? host.shown
+                        // Placeholder: Wi-Fi / Bluetooth get their master switch (#26, #27).
+                        titleControl: "close"
+                        onCloseRequested: ShellState.closeCard()
+                        onClosed: {
+                            host.shown = "";
+                            host.sync();
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

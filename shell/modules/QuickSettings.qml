@@ -8,13 +8,11 @@ import qs.theme
 // Active bar, quick-settings pill (bar-active.md → Interactions, design doc §3.3):
 // Bluetooth, Wi-Fi, volume, brightness, each centred in a quarter of the pill.
 // Click: Bluetooth / Wi-Fi on/off, mute, night mode. Scroll on volume / brightness:
-// ±`scrollStep` per wheel notch (smaller deltas add up). Right-click: `openCard`
-// (the cards come in later issues). Icons show the state: off, muted, night.
+// ±`scrollStep` per wheel notch (smaller deltas add up). Right-click: opens that
+// icon's card above the pill (again: closes it); the icon gets the pressed ring while
+// its card is open (#23). Icons show the state: off, muted, night.
 Pill {
     id: root
-
-    // "bluetooth" | "wifi" | "volume" | "brightness"
-    signal openCard(string kind)
 
     readonly property var kinds: ["bluetooth", "wifi", "volume", "brightness"]
     // Wheel notches arrive in angleDelta units of 120 (Qt's QWheelEvent).
@@ -71,7 +69,17 @@ Pill {
     onScrim: true
 
     onClicked: root.toggle(root.kindAt(root.pointerX))
-    onRightClicked: root.openCard(root.kindAt(root.pointerX))
+    onRightClicked: {
+        const kind = root.kindAt(root.pointerX);
+        if (ShellState.card === kind) {
+            ShellState.closeCard();
+            return;
+        }
+        // Cards centre on the pill (context-volume-card.md). Window coordinates are
+        // screen coordinates: the overlay is full-screen with ExclusionMode.Ignore.
+        const p = root.mapToItem(null, root.width / 2, 0);
+        ShellState.openCard(kind, p.x, p.y);
+    }
     onScrolled: delta => root.wheelBy(root.kindAt(root.pointerX), delta)
 
     Row {
@@ -80,11 +88,24 @@ Pill {
         Repeater {
             model: root.kinds
 
-            Icon {
+            Item {
+                id: slot
+
                 required property string modelData
 
-                name: root.glyph(modelData, root.isOn(modelData))
-                size: Theme.iconBar
+                width: Theme.iconBar
+                height: Theme.iconBar
+
+                PressedRing {
+                    anchors.centerIn: parent
+                    visible: ShellState.card === slot.modelData
+                }
+
+                Icon {
+                    anchors.fill: parent
+                    name: root.glyph(slot.modelData, root.isOn(slot.modelData))
+                    size: Theme.iconBar
+                }
             }
         }
     }

@@ -86,13 +86,16 @@ rows brighten on hover / press with `easeEnter` and dim back with `easeExit`.
 - A list can open content under one row (`expandedIndex`, `expansion`), `rowSpacing`
   below it; the rows after it move down and the cursor follows (the Wi-Fi password
   field, #70).
-- The launcher's rows (40 high, app chips) are #99.
+- **Result rows** (`result`, the launcher, #99): `resultRowHeight` 40, radius
+  `radiusResultRow` 10, items `resultRowGap` 12 apart, an `AppChip` (28, radius 7),
+  the name `fontEmphasis` (500 while selected), the kind in `textTertiary`, and a `↵`
+  hint on the selected row. See context-launcher.md.
 
 ## Notification tile — `NotificationItem.qml` (v2, #95)
 
 - A `fillTile` plate, radius `radiusTile` 12, padding `tilePaddingV` 10 ×
   `tilePaddingH` 12; tiles `notificationTileGap` 6 apart, no rules between them.
-- App chip `appChipSize` 28 (radius `radiusChip` 7, `fillControl`) with the glyph
+- App chip (`AppChip.qml`) `appChipSize` 28 (radius `radiusChip` 7, `fillControl`) with the glyph
   at `iconAppChip` 16 · app name (`fontRow` 13 / `fontWeightSemiBold`, `rowGap`
   after the chip) and age (`fontCaption` 11, `textTertiary`, right) on one line ·
   body (`fontBody` 12, `textSecondary`, `notificationBodyLines` 2, then ellipsis),

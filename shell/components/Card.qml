@@ -27,6 +27,14 @@ Item {
     // Toggle cards: the master toggle, controlled by the owner (see Toggle.qml).
     property bool switchChecked: false
     property bool switchEnabled: true
+    // Look; the defaults are a card's. The launcher (#99) sets its own radius,
+    // padding and shadow, and has no separator under its search field.
+    property real padding: Theme.cardPadding
+    property real cornerRadius: Theme.radiusCard
+    property real shadowY: Theme.shadowCardY
+    property real shadowBlur: Theme.shadowCardBlur
+    property color shadowColor: Theme.shadowCardColor
+    property bool separated: true
     // Where the card grows from, in card coordinates; set by the opener.
     property point origin: Qt.point(width / 2, height)
 
@@ -63,7 +71,7 @@ Item {
     }
 
     implicitWidth: Theme.cardWidth
-    implicitHeight: Theme.cardPadding + titleRow.height + section.height + Theme.cardPadding
+    implicitHeight: root.padding + titleRow.height + section.height + root.padding
 
     opacity: 0
     visible: opacity > 0
@@ -128,18 +136,18 @@ Item {
         }
     }
 
-    // shadowCard: drawn behind the glass, so it shows faintly through it too.
+    // The shadow: drawn behind the glass, so it shows faintly through it too.
     RectangularShadow {
         anchors.fill: parent
-        offset.y: Theme.shadowCardY
-        blur: Theme.shadowCardBlur
-        radius: Theme.radiusCard
-        color: Theme.shadowCardColor
+        offset.y: root.shadowY
+        blur: root.shadowBlur
+        radius: root.cornerRadius
+        color: root.shadowColor
     }
 
     Rectangle {
         anchors.fill: parent
-        radius: Theme.radiusCard
+        radius: root.cornerRadius
         color: Theme.glassFill
         border.width: Theme.strokeDivider
         border.color: Theme.glassBorder
@@ -149,9 +157,9 @@ Item {
     Item {
         id: titleRow
 
-        x: Theme.cardPadding
-        y: Theme.cardPadding
-        width: root.width - 2 * Theme.cardPadding
+        x: root.padding
+        y: root.padding
+        width: root.width - 2 * root.padding
         // cardTitleHeight; taller content (the launcher's search field) grows it.
         height: Math.max(Theme.cardTitleHeight, titleText.implicitHeight,
                          root.titleItem ? root.titleItem.implicitHeight : 0)
@@ -239,10 +247,14 @@ Item {
 
         y: titleRow.y + titleRow.height
         width: root.width
-        height: Theme.cardDividerGap + Theme.strokeDivider + Theme.cardDividerGap + bodyBox.height
+        // Separator space (none without the separator).
+        readonly property real bodyTop: root.separated ? Theme.cardDividerGap + Theme.strokeDivider + Theme.cardDividerGap : 0
+
+        height: section.bodyTop + bodyBox.height
 
         Separator {
-            x: Theme.cardPadding
+            visible: root.separated
+            x: root.padding
             width: titleRow.width
             gapAbove: Theme.cardDividerGap
         }
@@ -250,8 +262,8 @@ Item {
         Item {
             id: bodyBox
 
-            x: Theme.cardPadding
-            y: Theme.cardDividerGap + Theme.strokeDivider + Theme.cardDividerGap
+            x: root.padding
+            y: section.bodyTop
             width: titleRow.width
             height: childrenRect.height
         }

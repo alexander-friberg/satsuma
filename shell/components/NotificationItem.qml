@@ -128,20 +128,10 @@ Item {
         height: Math.max(chip.height, bodyText.visible ? bodyText.y + bodyText.height : appText.height)
         opacity: tile.opacity
 
-        Rectangle {
+        AppChip {
             id: chip
 
-            width: Theme.appChipSize
-            height: Theme.appChipSize
-            radius: Theme.radiusChip
-            color: Theme.fillControl
-
-            Icon {
-                anchors.centerIn: parent
-                name: root.icon
-                size: Theme.iconAppChip
-                color: Theme.textPrimary
-            }
+            icon: root.icon
         }
 
         Text {

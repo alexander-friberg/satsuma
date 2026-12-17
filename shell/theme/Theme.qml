@@ -121,10 +121,20 @@ Singleton {
     readonly property int emptyStatePadding: 28
     readonly property int emptyStateGap: 10
     readonly property int launcherWidth: 640
-    readonly property real launcherTop: 0.24
+    readonly property real launcherTop: 0.22
     readonly property real lockClockY: 0.35
     readonly property int lockGap: 48
-    readonly property int launcherHintGap: 32
+    readonly property int launcherHintGap: 16
+    // v2 launcher (#99)
+    readonly property int radiusLauncher: 20
+    readonly property int launcherPadding: 12
+    readonly property int launcherLabelTop: 14
+    readonly property int launcherLabelLeft: 8
+    readonly property int launcherLabelBottom: 6
+    readonly property int launcherFooterGap: 10
+    readonly property int resultRowHeight: 40
+    readonly property int radiusResultRow: 10
+    readonly property int resultRowGap: 12
     readonly property int cardOffset: 12
     readonly property int cardRowsVisible: 6
     readonly property int cardItemGap: 8

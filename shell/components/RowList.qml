@@ -28,6 +28,9 @@ Item {
     property bool inCard: false
     // The keyboard cursor plate.
     property bool cursorVisible: root.activeFocus
+    // The launcher's result rows (ListRow.result, #99).
+    property bool result: false
+    readonly property int rowHeight: root.result ? Theme.resultRowHeight : Theme.rowHeight
     // Optional content shown under one row, pushing the rows below it down (the
     // Wi-Fi card's password field, #70). -1 / null: none.
     property int expandedIndex: -1
@@ -35,7 +38,7 @@ Item {
 
     readonly property int count: rows.count
     // Height of a plain row and its spacing (headers and separators add to it).
-    readonly property int pitch: Theme.rowHeight + Theme.rowSpacing
+    readonly property int pitch: root.rowHeight + Theme.rowSpacing
     readonly property int bleed: inCard ? Theme.cardPadding - Theme.rowCardInset : 0
 
     signal activated(int index)
@@ -59,7 +62,7 @@ Item {
     // the owner's scroll height for "about N rows".
     function bottomOf(index: int): real {
         const slot = root.slotAt(index);
-        return slot ? slot.y + slot.rowY + Theme.rowHeight : 0;
+        return slot ? slot.y + slot.rowY + root.rowHeight : 0;
     }
 
     // Row `index`'s slot (clamped), or null; `var`, so its rowY is readable.
@@ -145,6 +148,8 @@ Item {
                     chipActive: slot.modelData.active ?? false
                     checked: slot.modelData.checked ?? false
                     inCard: root.inCard
+                    result: root.result
+                    selected: slot.index === root.currentIndex && root.cursorVisible
                     onClicked: root.select(slot.index)
 
                     Icon {
@@ -180,8 +185,8 @@ Item {
         z: -1
         x: -root.bleed
         width: root.width + 2 * root.bleed
-        height: Theme.rowHeight
-        radius: Theme.radiusRow
+        height: root.rowHeight
+        radius: root.result ? Theme.radiusResultRow : Theme.radiusRow
         color: Theme.fillControl
         opacity: shown && root.cursorVisible ? 1 : 0
 

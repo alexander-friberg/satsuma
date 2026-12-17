@@ -136,9 +136,7 @@ Singleton {
     readonly property int arcIconStep: 12 // degrees
     readonly property int arcIconLift: 8
     readonly property int arcPeekWidth: 416
-    // batteryLarge 124 × 58 and batterySmall 68 × 28
-    readonly property int batteryLargeWidth: 124
-    readonly property int batteryLargeHeight: 58
+    // batterySmall 68 × 28: the bar's battery in both states (#84)
     readonly property int batterySmallWidth: 68
     readonly property int batterySmallHeight: 28
     // Derived (#83): the strips the bar surfaces reserve (Bar.qml), and the negative

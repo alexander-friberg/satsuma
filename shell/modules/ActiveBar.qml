@@ -5,7 +5,8 @@ import qs.components
 import qs.services
 import qs.theme
 
-// Active state, bottom row (bar-active.md → Layout): left the large battery and the
+// Active state, bottom row (bar-active.md → Layout): left the battery (the inactive
+// state's small one, Alex #84) and the
 // mail pill, right the quick-settings pill and the power pill, all centred on one
 // line `marginBottom` above the screen bottom. The clock and arc in the middle belong
 // to the overlay (they move between states). Quick settings is its own module (#22).
@@ -33,14 +34,13 @@ Item {
         Item {
             id: battery
 
-            width: Theme.batteryLargeWidth
-            height: Theme.batteryLargeHeight
+            width: Theme.batterySmallWidth
+            height: Theme.batterySmallHeight
             anchors.verticalCenter: parent.verticalCenter
 
             BatteryGlyph {
                 anchors.fill: parent
                 visible: Battery.present
-                segments: Theme.batteryLargeSegments
                 level: Battery.level
                 low: Battery.low
             }

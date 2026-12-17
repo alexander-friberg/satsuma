@@ -26,7 +26,7 @@ centered on the same line.
 
 | Element | Position | Size | Content |
 |---|---|---|---|
-| Battery | x = `marginX` 56 | `batteryLarge` 124 × 58 | Four white segments in a white outline plus a nub. Hidden when the machine has no battery. Click opens the Battery card. |
+| Battery | x = `marginX` 56 | `batterySmall` 68 × 28 | The inactive state's battery: `batterySegments` 6 in a `text` outline plus the nub, as in bar-inactive.png (Alex, #84; replaces the mockup's large four-segment battery). Hidden when the machine has no battery. Click opens the Battery card. |
 | Mail (notification center) | about 72 right of battery | Pill `pillNarrowWidth` 147 × 76 | Lucide `mail`, `iconBar`. Unread-count badge (see components). |
 | Arc launcher | centered at x = 960 | chord `arcWidth` 600, rise `arcHeight` 80, `stroke` 5, `outlineInBar` | 5 icons above the arc, see below. |
 | Clock | centered under the arc apex | `fontClockLarge` 64 | `HH:mm`, 24-hour. |

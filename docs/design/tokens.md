@@ -144,15 +144,14 @@ retired: the window frame uses `outline` like everything else.
 | `arcBottom` | `120` | Active state: screen bottom → the arc's chord ends (stroke centre). Measured ≈ 118, grid. Agent decision #20. |
 | `gapBatteryMail` | `72` | Active bar: large battery's right edge → mail pill (bar-active.md "about 72"). Agent decision #20. |
 | `gapPills` | `32` | Active bar: quick-settings pill → power pill (measured 34, grid). Agent decision #20. |
-| `batteryLargeSegments` | `4` | Charge segments in the large battery (bar-active.md). #20. |
+| `batteryLargeSegments` | `4` | Charge segments in the battery card's glyph (was also the active bar's large battery until #84). #20. |
 | `arcIconOffset` | `56` | Arc stroke centre → launcher icon centre, along the arc's normal (bar-active.md "about 40 px above"; measured 42–66, grid). Alex confirmed, #21. |
 | `arcIconStep` | `12` (degrees) | Angle between neighbouring launcher slots; the outer two sit at ±24° (measured). Alex confirmed, #21. |
 | `arcIconLift` | `8` | Launcher icon hover lift along the arc's normal (bar-active.md). #21. |
 | `arcPeekWidth` | `416` | Inactive state: visible width of the arc peeking up from the screen edge. |
-| `batteryLarge` | `124 × 58` | Active bar battery. |
 | `batteryCard` | `112 × 52` | Battery card glyph (measured in cards.png). Agent decision #30. |
 | `batteryCardGap` | `24` | Battery card: glyph → percentage and time (measured ≈ 22; grid). #30. |
-| `batterySmall` | `68 × 28` | Inactive compact status battery. |
+| `batterySmall` | `68 × 28` | The bar battery in both states: inactive compact status and active bar (#84). |
 | `chevronWidth` | `34` | Chevron in the inactive bar (the sheet draws it larger). |
 | `chevronHeight` | `16` | |
 | `chevronHoverLift` | `4` | Chevron moves up this much on hover (bar-inactive.md). |

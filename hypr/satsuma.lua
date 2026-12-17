@@ -98,3 +98,15 @@ hl.layer_rule({
     blur         = true,
     ignore_alpha = 0,
 })
+
+-- ── Shell keybinds ─────────────────────────────────────────────────────────────
+-- SUPER + Space opens the app launcher (design doc §6 Q2, #31). Off until the
+-- switch-over (#32): today the shell isn't running at login and Noctalia's launcher
+-- owns SUPER + Space, so binding it now would take that key away from Alex.
+local shellBinds = false
+local shell = "qs -p /home/alex/projects/satsuma/shell ipc call satsuma "
+
+if shellBinds then
+    hl.unbind("SUPER + SPACE")
+    hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(shell .. "toggleLauncher"))
+end

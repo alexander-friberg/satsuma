@@ -105,6 +105,8 @@ Singleton {
     readonly property int emptyStatePadding: 32
     readonly property int emptyStateGap: 16
     readonly property int launcherWidth: 640
+    readonly property real launcherTop: 0.24
+    readonly property int launcherHintGap: 32
     readonly property int pressedRing: 52
     readonly property int pressedRingStroke: 3
     readonly property int cardOffset: 24

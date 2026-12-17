@@ -121,6 +121,8 @@ retired: the window frame uses `outline` like everything else.
 | `emptyStatePadding` | `32` | Above the empty-state glyph and below its text (measured 32 / 23 in cards.png; one value, grid). #24. |
 | `emptyStateGap` | `16` | Empty-state glyph → text (measured). #24. |
 | `launcherWidth` | `640` | App launcher card. |
+| `launcherTop` | `0.24` | Launcher card top, as a fraction of the screen height (context-launcher.md: 260 at 1080p). #31. |
+| `launcherHintGap` | `32` | Between the launcher footer's key hints (measured ≈ 33). Agent decision #31. |
 | `pressedRing` | `52` | Ring around the icon whose card is open (context-volume-card.md), in `outlineInBar`. #23. |
 | `pressedRingStroke` | `3` | Its stroke (context-volume-card.md). #23. |
 | `cardOffset` | `24` | Gap between a card's bottom and the bar pills it opened from. |

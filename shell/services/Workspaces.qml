@@ -17,6 +17,9 @@ import qs.config
 Singleton {
     id: root
 
+    // The focused monitor's name (the launcher opens there, #31).
+    readonly property string focusedName: Hyprland.focusedMonitor?.name ?? ""
+
     // Hyprland monitors, ordered by Hyprland id.
     readonly property var monitors: Hyprland.monitors.values.slice().sort((a, b) => a.id - b.id)
 

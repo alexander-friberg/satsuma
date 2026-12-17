@@ -22,8 +22,9 @@ Values reference [tokens.md](tokens.md). Canvas 1920 × 1080.
 - So the frame only exists when a window is open. An empty workspace shows the plain
   wallpaper.
 - Mockup position: frame spans x 0–1893, y 97–995 (the mockup's window is slightly
-  off-center to the left). Implementation uses `gaps_out` so windows clear the top dots
-  and bottom status. The exact gaps are set in tokens when implemented.
+  off-center to the left). Implementation: the dots and the compact status reserve
+  their space with a layer-shell exclusive zone (62 each: `marginTop` + `dotSize`,
+  `statusBottom` + small battery), and windows keep `gapsOut` 16 from it (#9, #59).
 
 ## Workspace dots (top center, same in both states)
 

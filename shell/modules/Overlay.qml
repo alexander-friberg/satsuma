@@ -117,6 +117,14 @@ Scope {
                         y: scene.height - arc.riseAt(Theme.arcPeekWidth) - Theme.stroke / 2
                     }
 
+                    ArcLauncher {
+                        anchors.fill: parent
+                        centreX: arc.x + arc.width / 2
+                        // The apex's stroke centre is half a stroke below the arc's top.
+                        centreY: arc.y + Theme.stroke / 2 + arc.radius
+                        radius: arc.radius
+                    }
+
                     SystemClock {
                         id: clock
 

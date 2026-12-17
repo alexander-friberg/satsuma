@@ -26,6 +26,20 @@ Singleton {
     // Most notifications kept in the notification center; older ones are dropped.
     property int notificationLimit: 50
 
-    // Apps on the arc launcher. Empty until design doc §6 Q3 is decided.
-    property list<var> launcherApps: []
+    // Apps on the arc launcher, by desktop entry id (the .desktop file name without
+    // ".desktop"; design doc §6 Q3). Empty: the slot shows but does nothing.
+    property string browser: "firefox"
+    property string terminal: "kitty"
+    property string filebrowser: "thunar"
+    property string musicplayer: "spotify-launcher"
+    property string settings: ""
+
+    // The arc's slots, left → right (bar-active.md → Arc launcher).
+    readonly property list<var> launcherApps: [
+        { icon: "globe", app: browser },
+        { icon: "terminal", app: terminal },
+        { icon: "folder", app: filebrowser },
+        { icon: "music", app: musicplayer },
+        { icon: "settings", app: settings }
+    ]
 }

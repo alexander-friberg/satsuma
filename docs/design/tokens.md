@@ -129,6 +129,9 @@ retired: the window frame uses `outline` like everything else.
 | `gapBatteryMail` | `72` | Active bar: large battery's right edge → mail pill (bar-active.md "about 72"). Agent decision #20. |
 | `gapPills` | `32` | Active bar: quick-settings pill → power pill (measured 34, grid). Agent decision #20. |
 | `batteryLargeSegments` | `4` | Charge segments in the large battery (bar-active.md). #20. |
+| `arcIconOffset` | `56` | Arc stroke centre → launcher icon centre, along the arc's normal (bar-active.md "about 40 px above"; measured 42–66, grid). Agent decision #21. |
+| `arcIconStep` | `12` (degrees) | Angle between neighbouring launcher slots; the outer two sit at ±24° (measured). Agent decision #21. |
+| `arcIconLift` | `8` | Launcher icon hover lift along the arc's normal (bar-active.md). #21. |
 | `arcPeekWidth` | `416` | Inactive state: visible width of the arc peeking up from the screen edge. |
 | `batteryLarge` | `124 × 58` | Active bar battery. |
 | `batterySmall` | `68 × 28` | Inactive compact status battery. |
@@ -200,6 +203,7 @@ Lucide names used so far: `globe`, `terminal`, `folder`, `music`, `settings`,
 | `durFast` | `150` ms | Hovers, presses, switch toggles. |
 | `durNormal` | `250` ms | Opening/closing cards, state changes. |
 | `durMax` | `350` ms | Hard ceiling. Nothing takes longer, ever. |
+| `arcIconDelay` | `60` ms | Open: delay before the first launcher icon rises (bar-active.md step 3). #21. |
 | `stagger` | `30` ms | Delay between items in a sequence (arc icons, list items). |
 | `caretBlink` | `500` ms | Caret on/off step (a blink, not an animation). `reducedMotion`: 0, a steady caret. |
 | `easeEnter` | `Easing.OutBack`, overshoot `1.2` | Anything appearing, growing or moving into place. |

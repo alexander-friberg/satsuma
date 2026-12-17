@@ -1,12 +1,25 @@
 import Quickshell
+import Quickshell.Io
 import QtQuick
 import qs.config
 import qs.theme
 import qs.modules
+import qs.services
 
-// Satsuma entry point. Modules (overlay, cards) are added here by later issues.
+// Satsuma entry point. Modules (cards, launcher) are added here by later issues.
 Scope {
     Bar {}
+    Overlay {}
+
+    // Keybinds reach the shell here (design doc §4.4, §6 Q1):
+    // qs -p shell/ ipc call satsuma toggleOverlay
+    IpcHandler {
+        target: "satsuma"
+
+        function toggleOverlay(): void {
+            ShellState.toggle();
+        }
+    }
 
     // Touch the singletons so a broken config or theme fails at startup.
     Component.onCompleted: console.debug("satsuma: reducedMotion =", Config.reducedMotion,

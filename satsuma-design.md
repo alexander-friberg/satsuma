@@ -86,11 +86,13 @@ In numbers:
 ### 1.5 Design tokens
 
 Every value comes from [`docs/design/tokens.md`](docs/design/tokens.md). Sizes are px
-at 1920 × 1080 and scale with each monitor's Hyprland scale factor. New spacing
-follows an 8 px grid. Component sizes measured from the mockups stay as measured.
-The shell runs with `QT_SCALE_FACTOR` unset, so only the Hyprland scale applies
-(a Qt scale factor in the session env would enlarge the whole shell; decided by
-Alex in #3).
+at 1920 × 1080, and **one design px is one physical px**: the shell looks like the
+mockups whatever the monitor's Hyprland scale (Alex, #20; monitors with different
+scales at once are not handled yet, #32). `scripts/run-shell.sh`
+starts it with `QT_SCALE_FACTOR` = 1 / the monitor's scale, which cancels Hyprland's
+scaling; the session's own `QT_SCALE_FACTOR` (for other Qt apps, #3) never reaches
+the shell. New spacing follows an 8 px grid. Component sizes measured from the
+mockups stay as measured.
 
 ---
 

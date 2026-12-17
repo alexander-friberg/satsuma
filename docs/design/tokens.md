@@ -5,7 +5,7 @@ The single source of truth for every color, size, font and timing in Satsuma.
 takes its values from here too. If a value is not in this file, it does not exist
 yet: add it here first (and note it in the devlog), then use it.
 
-All sizes are **px at 1920×1080** and scale with each monitor's Hyprland scale factor.
+All sizes are **px at 1920×1080**, one design px = one physical px on any monitor scale (design doc §1.5, #20).
 Values were measured from the mockups in this folder.
 
 > Qt color note: QML writes alpha first, `#AARRGGBB`. Hyprland writes `rgba(RRGGBBAA)`.

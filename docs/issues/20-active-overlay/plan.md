@@ -15,8 +15,9 @@ power), and the transition from bar-active.md. Esc / empty click closes it; IPC
 - Design doc: §1 (1.3 motion), §3.1 (states), §3.6 (primary monitor), §4.3, §4.4,
   §4.5 (overlay blur, #9), §6 Q1 + Q5 (answered by Alex on #20: "Ok to both")
 - Mockups: `docs/design/bar-active.md`, `bar-inactive.md`
-- Shell size: tokens are logical px; on Alex's 1920×1080 @ 1.6 the shell is 1.6× the
-  mockup. Alex chose to keep that (chat, 2026-12-16).
+- Shell size: one design px = one physical px (Alex, 2026-12-17, replacing "keep
+  1.6×"): `scripts/run-shell.sh` launches with `QT_SCALE_FACTOR` = 1 / monitor scale;
+  design doc §1.5, tokens.md header and the quickshell-qml skill say so.
 - Tokens used: `wallpaperDim`, `scrim`, `outlineInBar`, `text`, `stroke`, `marginX`,
   `marginBottom`, `pillHeight`, `pillWideWidth`, `pillNarrowWidth`,
   `batteryLargeWidth/Height`, `batterySmallHeight`, `statusBottom`, `arcWidth`,
@@ -41,13 +42,15 @@ power), and the transition from bar-active.md. Esc / empty click closes it; IPC
 
 1. Tokens + plan (this commit): new tokens in tokens.md and Theme.qml; §6 Q1 and Q5
    marked decided.
-2. `shell/modules/ShellState.qml` (singleton): `active`, `open()`, `close()`,
+2. `shell/services/ShellState.qml` (singleton; in `services/` because qmllint doesn't
+   resolve a singleton used from its own folder): `active`, `open()`, `close()`,
    `toggle()`. Modules read it; no visuals.
 3. `shell/shell.qml`: `IpcHandler { target: "satsuma"; function toggleOverlay(): void }`
    calling `ShellState.toggle()`. Then `Overlay {}`.
 4. `shell/modules/Overlay.qml`: per screen via `Variants`, only on the primary
    (`Workspaces.isPrimary`). `PanelWindow`, all four anchors, namespace
-   `satsuma-overlay` (blur rule from #9), layer `Overlay`, `ExclusionMode.Ignore`,
+   `satsuma-overlay` (blur rule from #9), layer `Top` (the dots surface moves to
+   `Overlay` so the dots show above it in both states), `ExclusionMode.Ignore`,
    keyboard focus `Exclusive` while active (Esc). Mapped while active or while the
    close animation runs (`visible: active || closing`). Contents:
    - dim (`wallpaperDim`) and scrim (`scrimHeight`, transparent → `scrim`), opacity
@@ -73,7 +76,9 @@ power), and the transition from bar-active.md. Esc / empty click closes it; IPC
    compact clock and arc peek hide at once (the overlay's copies take over in the
    same place), battery / Wi-Fi and chevron fade out (`durFast`, `easeExit`).
    `Config.revealOnEdgeHover`: when true, a bottom strip `grid` high opens it on hover.
-7. Lint, run the dev shell, `qs ipc call satsuma toggleOverlay`, visual check against
+7. `hypr/satsuma.lua`: one layer rule per layer (the overlay got no blur while it
+   matched both the no-anim and the blur rule).
+8. Lint, run the dev shell, `qs ipc call satsuma toggleOverlay`, visual check against
    bar-active.png and bar-inactive.png, devlog.
 
 ## New dependencies

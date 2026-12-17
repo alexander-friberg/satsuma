@@ -93,6 +93,13 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
 
 ---
 
+## Backdrop — `Backdrop.qml`
+
+The active state's background (bar-active.md → Background): `wallpaperDim` over the
+whole screen, which Hyprland blurs behind (#9), and the bottom `scrim` gradient,
+transparent → `scrim`, `scrimHeight` high. Fills only, no outline. The overlay fades it
+in and out (#20).
+
 ## More components
 
 Slider, badge, search field, list row, notification item and profile tile are on the

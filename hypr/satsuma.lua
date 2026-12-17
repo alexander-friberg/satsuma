@@ -62,17 +62,19 @@ anim("workspacesOut", "satsuma_exit",  T.durNormal, "fade")
 
 -- ── Shell layers ───────────────────────────────────────────────────────────────
 -- The shell animates its own surfaces; Hyprland's layer animations would stack on
--- top (and may be linear, rule 1.3).
+-- top (and may be linear, rule 1.3). One rule per layer (#20: the overlay showed no
+-- blur while it matched two rules).
 hl.layer_rule({
     name    = "satsuma-no-anim",
-    match   = { namespace = "^satsuma-" },
+    match   = { namespace = "^satsuma-(bar|dots|card|launcher)$" },
     no_anim = true,
 })
 
--- Active state: blur behind the overlay, not behind its transparent areas.
+-- Active state: blur behind the overlay, not behind its fully transparent areas.
 hl.layer_rule({
-    name         = "satsuma-overlay-blur",
+    name         = "satsuma-overlay",
     match        = { namespace = "^satsuma-overlay$" },
+    no_anim      = true,
     blur         = true,
     ignore_alpha = 0,
 })

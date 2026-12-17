@@ -13,7 +13,9 @@ import qs.theme
 //   `revealOnEdgeHover`, so does hovering a `grid`-high strip at the bottom edge.
 // - `satsuma-dots` along the top edge: the workspace dots; only the dot row takes
 //   input.
-// No exclusive zones yet: #59 makes the bar reserve its space.
+// Both reserve their space (exclusive zone, design doc §3.2, #59), so windows keep
+// `gapsOut` from the dots and the compact status: the dots their own height, the
+// bottom the compact status (`statusBottom` + battery), not the taller arc peek.
 //
 // Quickshell's type info marks PanelWindow uncreatable (it's created through a
 // proxy), so qmllint warns although it works: silenced on those lines only.
@@ -39,7 +41,8 @@ Scope {
                 }
                 implicitHeight: Math.ceil(Math.max(status.reach, peek.visible ? peek.reach : 0))
                 color: "transparent"
-                exclusionMode: ExclusionMode.Ignore
+                exclusionMode: ExclusionMode.Normal
+                exclusiveZone: Theme.statusBottom + Theme.batterySmallHeight
                 WlrLayershell.namespace: "satsuma-bar"
                 WlrLayershell.layer: WlrLayer.Top
                 // Input only where it acts: the arc peek and chevron (primary), and
@@ -96,7 +99,7 @@ Scope {
                 }
                 implicitHeight: Theme.marginTop + Theme.dotSize
                 color: "transparent"
-                exclusionMode: ExclusionMode.Ignore
+                exclusionMode: ExclusionMode.Auto
                 WlrLayershell.namespace: "satsuma-dots"
                 // Above the overlay (which is on Top): the dots show in both states.
                 WlrLayershell.layer: WlrLayer.Overlay

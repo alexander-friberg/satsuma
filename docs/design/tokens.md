@@ -115,6 +115,11 @@ retired: the window frame uses `outline` like everything else.
 | `notificationGap` | `16` | Notification item content ↔ the 1 px rule between items, above and below (measured ≈ 14; grid). |
 | `notificationLineGap` | `4` | App-name line → body (measured). |
 | `notificationBodyLines` | `2` | Body lines before the ellipsis. |
+| `notificationVisible` | `5` | Items shown in the notification card before it scrolls (cards.md "~5"). #24. |
+| `notificationClearGap` | `24` | Last notification item → "Clear all" button (measured ≈ 26 in cards.png; grid). #24. |
+| `iconEmpty` | `52` | Glyph of a card's empty state, in `outline` (cards.md: notifications, empty). #24. |
+| `emptyStatePadding` | `32` | Above the empty-state glyph and below its text (measured 32 / 23 in cards.png; one value, grid). #24. |
+| `emptyStateGap` | `16` | Empty-state glyph → text (measured). #24. |
 | `launcherWidth` | `640` | App launcher card. |
 | `pressedRing` | `52` | Ring around the icon whose card is open (context-volume-card.md), in `outlineInBar`. #23. |
 | `pressedRingStroke` | `3` | Its stroke (context-volume-card.md). #23. |

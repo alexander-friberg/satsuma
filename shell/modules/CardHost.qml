@@ -13,7 +13,8 @@ import qs.theme
 // The card's bottom sits at ShellState.cardBottom, centred on ShellState.cardCentreX,
 // clamped to `marginX`. One card at a time: switching plays the exit, then the enter,
 // both at durFast (150 + 150 ≤ durMax).
-// The card bodies come with their issues (#25–#28); until then a card has its title.
+// Bodies: notifications (#24); the others come with their issues (#25–#30), until
+// then a card has its title.
 Scope {
     Variants {
         model: Quickshell.screens
@@ -76,6 +77,12 @@ Scope {
                     onTriggered: card.switching = false
                 }
 
+                Component {
+                    id: notificationsBody
+
+                    NotificationCard {}
+                }
+
                 Connections {
                     target: ShellState
                     function onCardChanged(): void {
@@ -94,13 +101,17 @@ Scope {
                         x: Math.max(Theme.marginX, Math.min(parent.width - Theme.marginX - width, host.centreX - width / 2))
                         y: host.bottom - height
                         origin: Qt.point(host.centreX - x, height)
-                        title: ({ bluetooth: "Bluetooth", wifi: "Wi-Fi", volume: "Volume", brightness: "Brightness" })[host.shown] ?? host.shown
+                        title: ({ notifications: "Notifications", bluetooth: "Bluetooth", wifi: "Wi-Fi", volume: "Volume", brightness: "Brightness" })[host.shown] ?? host.shown
                         // Placeholder: Wi-Fi / Bluetooth get their master switch (#26, #27).
                         titleControl: "close"
                         onCloseRequested: ShellState.closeCard()
                         onClosed: {
                             host.shown = "";
                             host.sync();
+                        }
+
+                        Loader {
+                            sourceComponent: host.shown === "notifications" ? notificationsBody : null
                         }
                     }
                 }

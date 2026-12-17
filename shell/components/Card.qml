@@ -26,6 +26,11 @@ Item {
     // Where the card grows from, in card coordinates; set by the opener.
     property point origin: Qt.point(width / 2, height)
 
+    // Switching straight to another card (cards.md: exit, then enter): open and close
+    // run at durFast, so the whole switch stays ≤ durMax (design doc §1.3). Set by
+    // the host.
+    property bool switching: false
+
     default property alias body: bodyBox.data
 
     readonly property bool isOpen: internal.isOpen
@@ -82,7 +87,7 @@ Item {
             target: root
             property: "opacity"
             to: 1
-            duration: Theme.durNormal
+            duration: root.switching ? Theme.durFast : Theme.durNormal
             easing.type: Theme.easeEnter
             easing.overshoot: Theme.overshoot
         }
@@ -90,7 +95,7 @@ Item {
             target: zoom
             properties: "xScale,yScale"
             to: 1
-            duration: Theme.durNormal
+            duration: root.switching ? Theme.durFast : Theme.durNormal
             easing.type: Theme.easeEnter
             easing.overshoot: Theme.overshoot
         }
@@ -105,14 +110,14 @@ Item {
                 target: root
                 property: "opacity"
                 to: 0
-                duration: Theme.durNormal
+                duration: root.switching ? Theme.durFast : Theme.durNormal
                 easing.type: Theme.easeExit
             }
             NumberAnimation {
                 target: zoom
                 properties: "xScale,yScale"
                 to: Theme.scaleCardOpen
-                duration: Theme.durNormal
+                duration: root.switching ? Theme.durFast : Theme.durNormal
                 easing.type: Theme.easeExit
             }
         }

@@ -100,6 +100,8 @@ Singleton {
     readonly property int notificationLineGap: 4
     readonly property int notificationBodyLines: 2
     readonly property int launcherWidth: 640
+    readonly property int pressedRing: 52
+    readonly property int pressedRingStroke: 3
     readonly property int cardOffset: 24
     readonly property int cardWidth: 404
     readonly property int cardPadding: 32

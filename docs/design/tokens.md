@@ -116,6 +116,8 @@ retired: the window frame uses `outline` like everything else.
 | `notificationLineGap` | `4` | App-name line → body (measured). |
 | `notificationBodyLines` | `2` | Body lines before the ellipsis. |
 | `launcherWidth` | `640` | App launcher card. |
+| `pressedRing` | `52` | Ring around the icon whose card is open (context-volume-card.md), in `outlineInBar`. #23. |
+| `pressedRingStroke` | `3` | Its stroke (context-volume-card.md). #23. |
 | `cardOffset` | `24` | Gap between a card's bottom and the bar pills it opened from. |
 | `cardWidth` | `404` | Reference card from `components.png`; cards may grow, radius and stroke do not change. |
 | `cardPadding` | `32` | Inner padding (rounded to grid; measured ≈ 27–35). List rows draw past it to `rowCardInset` 20 from the card's outer edge (cards.png; Alex, #5). |
@@ -129,8 +131,8 @@ retired: the window frame uses `outline` like everything else.
 | `gapBatteryMail` | `72` | Active bar: large battery's right edge → mail pill (bar-active.md "about 72"). Agent decision #20. |
 | `gapPills` | `32` | Active bar: quick-settings pill → power pill (measured 34, grid). Agent decision #20. |
 | `batteryLargeSegments` | `4` | Charge segments in the large battery (bar-active.md). #20. |
-| `arcIconOffset` | `56` | Arc stroke centre → launcher icon centre, along the arc's normal (bar-active.md "about 40 px above"; measured 42–66, grid). Agent decision #21. |
-| `arcIconStep` | `12` (degrees) | Angle between neighbouring launcher slots; the outer two sit at ±24° (measured). Agent decision #21. |
+| `arcIconOffset` | `56` | Arc stroke centre → launcher icon centre, along the arc's normal (bar-active.md "about 40 px above"; measured 42–66, grid). Alex confirmed, #21. |
+| `arcIconStep` | `12` (degrees) | Angle between neighbouring launcher slots; the outer two sit at ±24° (measured). Alex confirmed, #21. |
 | `arcIconLift` | `8` | Launcher icon hover lift along the arc's normal (bar-active.md). #21. |
 | `arcPeekWidth` | `416` | Inactive state: visible width of the arc peeking up from the screen edge. |
 | `batteryLarge` | `124 × 58` | Active bar battery. |

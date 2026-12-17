@@ -4,9 +4,10 @@ import QtQuick
 import Quickshell
 import qs.theme
 
-// Shell-wide UI state (design doc §3.1): whether the active state (overlay) is open.
-// No visuals; modules read it and call open / close / toggle (chevron, Esc, empty
-// click, IPC `satsuma toggleOverlay`).
+// Shell-wide UI state (design doc §3.1, §3.4): whether the active state (overlay) is
+// open, and which card is open. No visuals; modules read it and call open / close /
+// toggle (chevron, Esc, empty click, IPC `satsuma toggleOverlay`) and openCard /
+// closeCard (right-click on a quick-settings icon, Esc, empty click).
 Singleton {
     id: root
 
@@ -17,6 +18,25 @@ Singleton {
     // inactive bar hides its clock and arc peek meanwhile, because the overlay's
     // copies stand in for them during the transition.
     readonly property bool overlayUp: root.active || closing.running
+
+    // The open card's kind ("" = none; one card at a time, cards.md) and where it
+    // sits: horizontally centred on `cardCentreX`, its bottom at `cardBottom`, both in
+    // the primary screen's coordinates (the card host clamps it to `marginX`).
+    property string card: ""
+    property real cardCentreX: 0
+    property real cardBottom: 0
+
+    // Open `kind` above an opener whose centre is `centreX` and whose top is `top`.
+    // Opening another card replaces the current one (the host plays exit, then enter).
+    function openCard(kind: string, centreX: real, top: real): void {
+        root.cardCentreX = centreX;
+        root.cardBottom = top - Theme.cardOffset;
+        root.card = kind;
+    }
+
+    function closeCard(): void {
+        root.card = "";
+    }
 
     function open(): void {
         root.active = true;
@@ -31,10 +51,12 @@ Singleton {
     }
 
     onActiveChanged: {
-        if (root.active)
+        if (root.active) {
             closing.stop();
-        else
+        } else {
+            root.closeCard();
             closing.restart();
+        }
     }
 
     // The close transition's length (bar-active.md: every step is durNormal or less).

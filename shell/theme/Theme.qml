@@ -262,7 +262,6 @@ Singleton {
     // ── Typography ───────────────────────────────────────────────────────────
     readonly property string fontFamily: "JetBrains Mono Nerd Font"
     readonly property int fontClockLarge: 44
-    readonly property int fontClockLock: 64
     readonly property int fontClockSmall: 15
     readonly property int fontTitle: 32
     readonly property int fontLabel: 18

@@ -1,6 +1,7 @@
 # Lock screen
 
-No mockup: designed from the tokens (Alex approved, #76). Built in
+No mockup: designed from the tokens (Alex approved, #76), restyled with v2 parts in
+#101 (v2/README.md Q4). Built in
 `shell/modules/LockScreen.qml` and `shell/components/LockContent.qml`.
 
 ## Behavior
@@ -29,8 +30,9 @@ No mockup: designed from the tokens (Alex approved, #76). Built in
 | Element | Spec |
 |---|---|
 | Background | `Config.wallpaper` (cropped to fill), or `scrim` when unset; the active state's Backdrop over it (`wallpaperDim` + bottom `scrim` gradient) |
-| Clock | `HH:mm`, `fontClockLock` 64 (#87), `text`, centred, its centre at `lockClockY` 0.35 of the screen height |
-| Password field | The search field (components-extended.md) with the `lock` glyph, dots, placeholder "Password"; centred, `lockGap` 48 below the clock. Not in a card, so the pill shape applies. |
+| Clock | The active clock: `HH:mm`, `fontClockLarge` 44 / `fontWeightLight` 300, `textPrimary`, centred, its centre at `lockClockY` 0.35 of the screen height (#101; was 64) |
+| Date | `ddd d MMM`, `fontBody` 12, `textSecondary`, centred; its baseline `clockBaselineBottom` − `dateBaselineBottom` (24) below the clock's, as in the active bar (#101) |
+| Password field | The v2 search field (`SearchField`, the launcher's width `launcherWidth` − 2 × `launcherPadding`) with the `lock` glyph, dots, placeholder "Password"; centred, `lockGap` 48 below the date, on a `glassFill` pill of its own shape (#101). Not in a card, so the pill shape applies. |
 
 ## Testing
 

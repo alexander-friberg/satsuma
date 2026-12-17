@@ -11,6 +11,13 @@ Rectangle {
 
     property alias text: input.text
     property string placeholder: "Search apps"
+    // Leading glyph; "lock" for the Wi-Fi password field (#70).
+    property string icon: "search"
+    // Hide the typed text (dots), for passwords (#70).
+    property bool password: false
+    // Inside a card body (the Wi-Fi password field): `radiusCard`, by the inner radius
+    // rule. Only the launcher's field, in the title slot, is the full pill (§1.1).
+    property bool inCard: false
 
     // ↑ = -1, ↓ = +1.
     signal navigate(int delta)
@@ -24,7 +31,7 @@ Rectangle {
     implicitWidth: Theme.launcherWidth - 2 * Theme.cardPadding
     implicitHeight: Theme.pillHeight
 
-    radius: Theme.radiusPill(height)
+    radius: root.inCard ? Theme.radiusCard : Theme.radiusPill(height)
     color: "transparent" // no fill: the outline only
     border.width: Theme.stroke
     border.color: Theme.outline
@@ -43,7 +50,7 @@ Rectangle {
 
         x: Theme.stroke + Theme.searchPadding
         anchors.verticalCenter: parent.verticalCenter
-        name: "search"
+        name: root.icon
         size: Theme.iconCard
     }
 
@@ -56,6 +63,7 @@ Rectangle {
         anchors.rightMargin: Theme.stroke + Theme.searchPadding
         anchors.verticalCenter: parent.verticalCenter
         clip: true
+        echoMode: root.password ? TextInput.Password : TextInput.Normal
         color: Theme.text
         selectionColor: Theme.outline
         selectedTextColor: Theme.text

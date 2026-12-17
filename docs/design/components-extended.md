@@ -54,6 +54,11 @@ value comes from [tokens.md](tokens.md).
   animation, so `Easing.Linear` is not involved). Steady under `reducedMotion`.
 - Has keyboard focus as soon as it is shown. ↑/↓, Enter and Esc go to the owner
   (the launcher's result list).
+- Password variant (Wi-Fi card, #70; Alex approved "SearchField-style"): `lock`
+  glyph, typed text shown as dots, placeholder "Password", or the failure ("Wrong
+  password") after a failed attempt. In the card body it follows the inner radius
+  rule (`radiusCard`, `inCard`); the launcher's field stays the one full pill. ↑/↓
+  do nothing in it; Enter joins, Esc closes the field.
 
 ## List row — `ListRow.qml`
 
@@ -71,6 +76,9 @@ value comes from [tokens.md](tokens.md).
   **one** selection outline: it starts on the active item (connected network,
   active output, Lock), ↑/↓ move it and it slides between rows (`durFast`,
   `easeEnter`). Enter or a click activates a row (Alex, #7).
+- A list can open content under one row (`expandedIndex`, `expansion`), `rowSpacing`
+  below it; the rows after it move down and the outline follows (the Wi-Fi password
+  field, #70).
 - The launcher's larger rows (label 20, icon ≈ 32) are settled in the launcher
   issue (#31).
 

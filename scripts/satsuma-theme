@@ -121,6 +121,21 @@ def hook_nvim():
         raise Skipped("not running")
 
 
+def hook_hypr():
+    # Only the active border, at runtime: no reload (0.57). Hyprland refuses a bad
+    # value and keeps the old border, but lists the error until the next valid call.
+    if not os.environ.get("HYPRLAND_INSTANCE_SIGNATURE"):
+        raise Skipped("not running")
+    r = command("hyprctl", "eval", "hl.config({ general = { col = { active_border = "
+                f"dofile({json.dumps(str(OUT / 'hypr.lua'))}).active_border }} }} }})")
+    message = (r.stdout + r.stderr).strip()
+    if "Couldn't connect" in message:
+        raise Skipped("not running")
+    if r.returncode != 0 or message != "ok":
+        command("hyprctl", "eval", "hl.config({})")
+        raise ThemeError(message or f"hyprctl exited {r.returncode}")
+
+
 def hook_zen():
     # File only: userChrome.css is read at startup, and Zen is never restarted (spec).
     return "applies when Zen restarts"
@@ -131,6 +146,7 @@ HOOKS = {
     "kitty": hook_kitty,
     "tmux": hook_tmux,
     "nvim": hook_nvim,
+    "hypr": hook_hypr,
     "zen": hook_zen,
 }
 

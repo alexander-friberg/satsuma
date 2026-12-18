@@ -13,7 +13,8 @@
 -- ── Tokens (mirror tokens.md; Hyprland units) ──────────────────────────────────
 local T = {
     strokeFrame   = 1,                  -- general.border_size (hairline, #100)
-    glassBorderBar = "rgba(ffffff24)",  -- white .14, Hyprland writes RRGGBBAA (#100)
+    accent        = "rgb(6d9863)",      -- active border without a palette (#128)
+    frameInactive = "rgb(909090)",      -- inactive border (Alex, theme-sync spec)
     radiusFrame   = 10,                 -- decoration.rounding
     radiusFramePower = 4,               -- decoration.rounding_power (squircle, #85)
     gapsOut       = 16,                 -- all sides; the bar reserves its own space
@@ -46,14 +47,32 @@ local function px(v)
     return math.floor(v / scale + 0.5)
 end
 
+-- ── Theme sync ─────────────────────────────────────────────────────────────────
+-- The active border is the wallpaper palette's accent (design doc §3.8, #128).
+-- satsuma-theme sets it at runtime; this is for config loads. No or a bad file: `accent`.
+local function activeBorder()
+    local cache = os.getenv("XDG_CACHE_HOME") or (os.getenv("HOME") .. "/.cache")
+    local ok, theme = pcall(dofile, cache .. "/satsuma/theme/hypr.lua")
+    local color = ok and type(theme) == "table" and theme.active_border
+    if type(color) == "string" and color:match("^rgb%(%x%x%x%x%x%x%)$") then
+        return color
+    end
+    return T.accent
+end
+
+-- At login, theme everything from the cached palette (#125).
+hl.on("hyprland.start", function()
+    hl.exec_cmd("/home/alex/projects/satsuma/scripts/satsuma-theme reapply")
+end)
+
 -- ── Window frame ───────────────────────────────────────────────────────────────
 hl.config({
     general = {
         -- At least 1: a hairline would round to 0 on scales above 2.
         border_size = math.max(1, px(T.strokeFrame)),
         col = {
-            active_border   = T.glassBorderBar,
-            inactive_border = T.glassBorderBar,
+            active_border   = activeBorder(),
+            inactive_border = T.frameInactive,
         },
         gaps_out = px(T.gapsOut),
     },
@@ -123,12 +142,6 @@ hl.layer_rule({
     blur         = true,
     ignore_alpha = 0,
 })
-
--- ── Theme sync ─────────────────────────────────────────────────────────────────
--- At login, theme everything from the cached palette (design doc §3.8, #125).
-hl.on("hyprland.start", function()
-    hl.exec_cmd("/home/alex/projects/satsuma/scripts/satsuma-theme reapply")
-end)
 
 -- ── Shell keybinds ─────────────────────────────────────────────────────────────
 -- The shell's keys (#31, #32; Alex, #32 Q2). They switch on once Noctalia's binds are

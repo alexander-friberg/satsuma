@@ -121,11 +121,17 @@ def hook_nvim():
         raise Skipped("not running")
 
 
+def hook_zen():
+    # File only: userChrome.css is read at startup, and Zen is never restarted (spec).
+    return "applies when Zen restarts"
+
+
 HOOKS = {
     "shell": hook_shell,
     "kitty": hook_kitty,
     "tmux": hook_tmux,
     "nvim": hook_nvim,
+    "zen": hook_zen,
 }
 
 

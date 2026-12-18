@@ -70,7 +70,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `textPrimary` | white `.92` | Titles, labels, values. |
 | `textSecondary` | white `.55` | Status, body, values, the date. |
 | `textTertiary` | white `.45` | Section labels, ages, hints, footer, placeholder. |
-| `accent` | `#6d9863` | Toggle on, active icon chip. The one colour. |
+| `accent` | `#6d9863` | Toggle on, active icon chip. The one colour. The default: a wallpaper picked in waypaper replaces it with tone 60 of matugen's primary palette (its hue at this lightness, L* ≈ 59, so white on it keeps its contrast), or `set-wallpaper.sh --accent '#rrggbb'` sets one by hand (#121; `Config.accent`, read live from `~/.cache/satsuma/theme.json`). |
 | `onFill` | `#1c1c20` | Icon on a capsule slider's white fill; the charging bolt over the battery's fill bar (#114). |
 | `shadowCard` | `0 12 32`, black `.40` | Cards (y offset, blur, colour). |
 | `shadowLauncher` | `0 24 60`, black `.45` | Launcher card. |

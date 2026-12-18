@@ -49,7 +49,10 @@ icons' hover circle and the workspace dots.
 
 ### 1.2 Coloring
 
-v2 has **one colour**, `accent` (`#6d9863`: toggle on, an active icon chip).
+v2 has **one colour**, `accent` (`#6d9863`: toggle on, an active icon chip). It
+follows the wallpaper (Alex, #121): picking one in waypaper sets it to that
+wallpaper's hue at `#6d9863`'s lightness, or to a colour of your own
+(`scripts/set-wallpaper.sh --accent`); without a pick it stays `#6d9863`.
 Everything else is white or black at a fixed opacity, from tokens:
 
 - Text: `textPrimary` (.92), `textSecondary` (.55, status, body, values),
@@ -357,7 +360,8 @@ Wofi (#32 Q1). Steps: `docs/switch-over.md`.
 | Noctalia launcher | Replaced by the app launcher card |
 | Noctalia control center, session menu | Replaced by the quick-settings cards and the power card |
 | Noctalia wallpaper | Replaced by Hyprpaper (kept, draws the wallpaper; #32 Q3) |
-| Noctalia extras (wallpaper picker, calendar, settings, bar toggle, Alt+Tab switcher, plugins) | Dropped (#32 Q1); new issues if wanted |
+| Noctalia wallpaper picker | Replaced by **waypaper** (Alex, #121); its `post_command` runs `scripts/set-wallpaper.sh`, which sets `accent` from the wallpaper (§1.2) |
+| Noctalia extras (calendar, settings, bar toggle, Alt+Tab switcher, plugins) | Dropped (#32 Q1); new issues if wanted |
 
 ---
 
@@ -384,7 +388,9 @@ satsuma/
 │   ├── config/               # user settings: launcher apps, revealOnEdgeHover, reducedMotion
 │   └── assets/icons/         # Lucide SVGs
 ├── hypr/                     # hyprland.lua + required modules
+├── matugen/                  # template: accent from the wallpaper (#121)
 ├── scripts/create-issues.sh  # creates GitHub issues from docs/backlog/
+├── scripts/set-wallpaper.sh  # waypaper post_command → ~/.cache/satsuma/theme.json (#121)
 ├── scripts/open-questions.sh # open questions to Alex + replies (autopilot)
 ├── docs/
 │   ├── design/               # mockups, their .md files, tokens.md
@@ -413,7 +419,7 @@ satsuma/
 3. **Layers point one way** *(proposed, confirm)*: `components` know only `Theme`;
    `services` expose data and have no visuals; `modules` combine services and
    components. Nothing imports upward. `Theme` reads only `Config` (for
-   `reducedMotion`; decided by Alex in #2).
+   `reducedMotion`, decided by Alex in #2; and the picked `accent`, #121).
 4. **Config is separate from code.** Things a user would change (launcher apps,
    reveal-on-hover, reduced motion) live in `shell/config/`, not in components.
 

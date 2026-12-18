@@ -2,9 +2,12 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
 
 // User settings (design doc §4.3.4). Change values here, not in components.
 Singleton {
+    id: root
+
     // Sets every Theme duration to 0 (design doc §1.3).
     property bool reducedMotion: false
 
@@ -41,9 +44,54 @@ Singleton {
     property list<string> shutdownCommand: ["systemctl", "poweroff"]
 
     // Lock screen (#76): the PAM service that checks the password, and the wallpaper
-    // drawn behind it ("" = the plain `scrim` colour). Same file as hyprpaper.conf (#32 Q3).
+    // drawn behind it ("" = the plain `scrim` colour): the one picked in waypaper
+    // (#121), else `defaultWallpaper`.
     property string lockPamService: "login"
-    property string wallpaper: "/home/alex/wps/kaiju.png"
+    property string defaultWallpaper: "/home/alex/wps/kaiju.png"
+    readonly property string wallpaper: picked.wallpaper !== "" ? picked.wallpaper : defaultWallpaper
+
+    // The accent picked from the wallpaper or set by hand (#121): "" = the designed
+    // `accent` (Theme falls back). Written by scripts/set-wallpaper.sh (waypaper's
+    // post_command), read live: a change shows at once, no restart.
+    readonly property string accent: picked.accent
+
+    readonly property string themeFile: (Quickshell.env("XDG_CACHE_HOME") || Quickshell.env("HOME") + "/.cache") + "/satsuma/theme.json"
+
+    // Read theme.json again: the script calls this over IPC (`satsuma reloadTheme`)
+    // after writing it, because the watch can't see a file that didn't exist at load,
+    // or one replaced by a rename.
+    function reloadTheme(): void {
+        picked.reload();
+    }
+
+    // theme.json: { "accent": "#rrggbb", "wallpaper": "/path" }. Missing, unreadable or
+    // malformed: both "" (the defaults). The script replaces the file atomically.
+    FileView {
+        id: picked
+
+        property string accent: ""
+        property string wallpaper: ""
+
+        function parse(): void {
+            let d = {};
+            try {
+                d = JSON.parse(picked.text());
+            } catch (e) {
+                d = {};
+            }
+            picked.accent = typeof d.accent === "string" && /^#[0-9a-fA-F]{6}$/.test(d.accent) ? d.accent : "";
+            picked.wallpaper = typeof d.wallpaper === "string" && d.wallpaper !== "Null" ? d.wallpaper : "";
+        }
+
+        path: root.themeFile
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: parse()
+        onLoadFailed: {
+            picked.accent = "";
+            picked.wallpaper = "";
+        }
+    }
 
     // Apps on the arc launcher, by desktop entry id (the .desktop file name without
     // ".desktop"; design doc §6 Q3). Empty: the slot shows but does nothing.

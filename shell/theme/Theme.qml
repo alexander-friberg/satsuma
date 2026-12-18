@@ -47,7 +47,8 @@ Singleton {
     readonly property color textPrimary: "#ebffffff" // white .92
     readonly property color textSecondary: "#8cffffff" // white .55
     readonly property color textTertiary: "#73ffffff" // white .45
-    readonly property color accent: "#6d9863"
+    // The designed accent, or the one picked from the wallpaper (Config, #121).
+    readonly property color accent: Config.accent !== "" ? Config.accent : "#6d9863"
     readonly property color onFill: "#1c1c20"
     // Shadows: y offset, blur, colour (tokens.md: shadowCard, shadowLauncher, shadowText).
     readonly property int shadowCardY: 12

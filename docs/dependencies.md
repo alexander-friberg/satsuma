@@ -37,6 +37,7 @@ Status: **planned** (expected, not yet installed by an issue) · **in use** · *
 | herdr | SUPER+T opens `kitty herdr` (`hypr/satsuma.lua`, #109); Alex's own install in `~/.local/bin`, not a system package | in use |
 | matugen | Theme-sync's colour engine: `scripts/satsuma-theme` renders `theme/templates/` with it (#121, #125; pinned 4.2.0, extra) | in use (installed by Alex) |
 | python | Runs `scripts/satsuma-theme`, standard library only (#125; 3.14, extra) | in use |
+| spicetify | Spotify's colours: `scripts/satsuma-theme` runs `spicetify refresh -n` (#131; 2.46.3, in `~/.spicetify`). After a Spotify update Alex runs `spicetify backup apply -n`; `satsuma-theme status` says when | in use (installed by Alex) |
 | waypaper | Wallpaper picker (replaces Noctalia's); its `post_command` runs `scripts/satsuma-theme apply` (#121, #125; 2.9, AUR) | in use (installed by Alex) |
 
 ## Replaced (to uninstall once the shell takes over)

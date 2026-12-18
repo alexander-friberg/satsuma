@@ -11,12 +11,14 @@ Spec: docs/design/satsuma-theme/satsuma-theme.md. matugen renders theme/template
 (theme/matugen.toml) into ~/.cache/satsuma/theme/; each app includes its file from
 there. A target is a template plus a hook in HOOKS below.
 """
+import configparser
 import fcntl
 import hashlib
 import json
 import math
 import os
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -127,7 +129,7 @@ def hook_hypr():
     if not os.environ.get("HYPRLAND_INSTANCE_SIGNATURE"):
         raise Skipped("not running")
     r = command("hyprctl", "eval", "hl.config({ general = { col = { active_border = "
-                f"dofile({json.dumps(str(OUT / 'hypr.lua'))}).active_border }} }} }})")
+                f"dofile({json.dumps(str(OUT / 'hypr.lua'), ensure_ascii=False)}).active_border }} }} }})")
     message = (r.stdout + r.stderr).strip()
     if "Couldn't connect" in message:
         raise Skipped("not running")
@@ -141,6 +143,41 @@ def hook_zen():
     return "applies when Zen restarts"
 
 
+def spicetify():
+    """spicetify's program, its config, and why Spotify needs patching ("" if not)."""
+    program = shutil.which("spicetify") or str(Path.home() / ".spicetify/spicetify")
+    folder = Path(os.environ.get("SPICETIFY_CONFIG") or Path.home() / ".config/spicetify")
+    config = configparser.ConfigParser(interpolation=None, strict=False)
+    if not os.access(program, os.X_OK) or not config.read(folder / "config-xpui.ini"):
+        raise Skipped("spicetify is not installed")
+    setting = config["Setting"]
+    if not (Path(setting["spotify_path"]) / "Apps/xpui/index.html").is_file():
+        return program, "Spotify isn't patched"
+    # The version Spotify last ran as; an update replaces the patched files.
+    prefs = Path(setting["prefs_path"])
+    ran = re.search(r'^app\.last-launched-version="(.*)"', prefs.read_text() if prefs.is_file() else "", re.M)
+    if ran and ran[1] != config.get("Backup", "version", fallback=""):
+        return program, f"Spotify changed to {ran[1]} since it was patched"
+    return program, ""
+
+
+SPICETIFY_FIX = "close Spotify and run `spicetify backup apply -n`"
+
+
+def hook_spotify():
+    # `refresh` only rewrites Spotify's colour file (0.1 s; `apply` takes over 5 s).
+    # It never restarts Spotify, which reads the file at its next launch.
+    program, stale = spicetify()
+    if stale:
+        raise Skipped(f"{stale}: {SPICETIFY_FIX}")
+    r = command(program, "refresh", "-n")
+    message = re.sub(r"\x1b\[[0-9;?]*[a-zA-Z]", "", r.stdout + r.stderr)
+    errors = [line.strip() for line in message.splitlines() if re.match(r"\s*(error|fatal)\b", line)]
+    if r.returncode != 0 or errors:
+        raise ThemeError(errors[0] if errors else f"spicetify exited {r.returncode}")
+    return "applies when Spotify starts"
+
+
 HOOKS = {
     "shell": hook_shell,
     "kitty": hook_kitty,
@@ -148,6 +185,7 @@ HOOKS = {
     "nvim": hook_nvim,
     "hypr": hook_hypr,
     "zen": hook_zen,
+    "spotify": hook_spotify,
 }
 
 
@@ -432,6 +470,11 @@ def status():
         print(f"last run   {results.get('time')}")
         for target, r in results.get("targets", {}).items():
             print(f"  {target:<10} {r['result']}" + (f" ({r['note']})" if r["note"] else ""))
+    try:
+        if stale := spicetify()[1]:
+            print(f"warning    {stale}: {SPICETIFY_FIX}")
+    except (Skipped, OSError, KeyError):
+        pass
 
 
 def main(args):

@@ -392,6 +392,7 @@ colour engine (tonal spot, always dark) and no target computes its own colours.
 | Neovim (#127) | `nvim.lua` | `~/.config/nvim/init.lua` | `SIGUSR1` (`Signal` autocmd); accent groups only |
 | Window border (#128) | `hypr.lua` | `hypr/satsuma.lua` | `hyprctl eval`, only the active border, no reload |
 | Zen (#130) | `zen.css` | the profile's `chrome/userChrome.css` | No: on Zen's next restart |
+| Spotify (#131) | `spotify.ini` | the active spicetify theme's `color.ini` (link) | No: on Spotify's next start (`spicetify refresh -n`) |
 
 ## 4. Architecture
 

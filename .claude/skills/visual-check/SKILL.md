@@ -43,7 +43,8 @@ open/closed, empty, error (e.g. Wi-Fi off), and the inactive/active state if rel
 
 View the screenshot and the mockup (Read tool shows images). Check, in this order:
 
-1. **Outline:** one color (`#909090`), 5 px (6 px window frame). No other outline
+1. **Outline:** one color (`#909090`), 5 px. The window frame is 1 px: `accent` on the active
+   window, `#909090` on the others (#128). No other outline
    colors.
 2. **Rounding:** bar elements fully round; cards 20; inside cards 20; switches round;
    launcher search a full pill.

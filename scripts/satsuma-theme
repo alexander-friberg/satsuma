@@ -1,0 +1,390 @@
+#!/usr/bin/env python3
+"""Satsuma theme-sync (#125): one matugen palette for the whole desktop.
+
+  satsuma-theme apply <wallpaper>  theme from a wallpaper (waypaper's post_command)
+  satsuma-theme color <#rrggbb>    theme from a fixed colour
+  satsuma-theme reapply            re-run the hooks from the cached files (login)
+  satsuma-theme lock | unlock      while locked, apply does nothing
+  satsuma-theme status             source, accent, lock state, last results
+
+Spec: docs/design/satsuma-theme/satsuma-theme.md. matugen renders theme/templates/
+(theme/matugen.toml) into ~/.cache/satsuma/theme/; each app includes its file from
+there. A target is a template plus a hook in HOOKS below.
+"""
+import fcntl
+import hashlib
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+FALLBACK = "#6d9863"    # the designed accent (tokens.md)
+DULL_CHROMA = 16        # HCT chroma of the source colour; below this: FALLBACK
+HOOK_TIMEOUT = 5        # seconds per command in a hook
+MATUGEN_TIMEOUT = 30
+CONTRAST = (            # (foreground, background, minimum ratio)
+    ("on_surface", "surface", 7),
+    ("primary", "surface", 3),
+    ("on_primary", "primary", 4.5),
+)
+
+REPO = Path(__file__).resolve().parent.parent
+CONFIG = REPO / "theme" / "matugen.toml"
+CACHE = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "satsuma"
+OUT = CACHE / "theme"
+PALETTE = OUT / "palette.json"
+STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "satsuma"
+LOG = STATE / "theme.log"
+RUN_LOCK = STATE / "theme.run"         # flock: one run at a time
+USER_LOCK = STATE / "theme.locked"     # exists: `satsuma-theme lock`
+REQUEST = STATE / "theme.request"      # the newest request, waiting for the runner
+CLAIMED = STATE / "theme.request.run"  # the request being run
+RESULTS = STATE / "theme.results.json"
+
+
+class ThemeError(Exception):
+    pass
+
+
+class Skipped(Exception):
+    """A hook's target isn't running or installed."""
+
+
+# ── Hooks ────────────────────────────────────────────────────────────────────────
+# Each returns an optional note, raises Skipped, or fails with any other exception.
+
+def command(*args, **kwargs):
+    kwargs.setdefault("timeout", HOOK_TIMEOUT)
+    return subprocess.run(args, capture_output=True, text=True, stdin=subprocess.DEVNULL, **kwargs)
+
+
+def hook_shell():
+    # The session's QT_SCALE_FACTOR is left out, as in run-shell.sh.
+    env = {k: v for k, v in os.environ.items() if k != "QT_SCALE_FACTOR"}
+    r = command("qs", "-p", str(REPO / "shell"), "ipc", "call", "satsuma", "reloadTheme", env=env)
+    if r.returncode != 0:
+        message = (r.stderr + r.stdout).strip()
+        if "No running instances" in message:
+            raise Skipped("not running")
+        raise ThemeError(message.splitlines()[-1] if message else f"qs exited {r.returncode}")
+
+
+HOOKS = {
+    "shell": hook_shell,
+}
+
+
+# ── Colour ───────────────────────────────────────────────────────────────────────
+
+def linear(hex_color):
+    channels = (int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    return [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+
+
+def contrast(a, b):
+    def luminance(c):
+        return sum(k * v for k, v in zip((0.2126, 0.7152, 0.0722), linear(c)))
+    low, high = sorted((luminance(a), luminance(b)))
+    return (high + 0.05) / (low + 0.05)
+
+
+def hct_chroma(hex_color):
+    """CAM16 chroma under Material's default viewing conditions (HCT's C)."""
+    def dot(matrix, v):
+        return [sum(m * x for m, x in zip(row, v)) for row in matrix]
+
+    cat16 = ((0.401288, 0.650173, -0.051461),
+             (-0.250268, 1.204414, 0.045854),
+             (-0.002079, 0.048952, 0.953127))
+    xyz = dot(((41.233895, 35.762064, 18.051042),
+               (21.26, 71.52, 7.22),
+               (1.932141, 11.916382, 95.034478)), linear(hex_color))
+    white = dot(cat16, (95.047, 100.0, 108.883))
+    n = 0.18418651851244416                      # Y of L* 50, relative to white
+    la = 200 / math.pi * n
+    k4 = (1 / (5 * la + 1)) ** 4
+    fl = k4 * la + 0.1 * (1 - k4) ** 2 * (5 * la) ** (1 / 3)
+    d = 1 - 1 / 3.6 * math.exp((-la - 42) / 92)
+    nbb = 0.725 / n ** 0.2
+
+    def adapt(rgb):
+        out = []
+        for c, w in zip(rgb, white):
+            f = (fl * abs(c) * (d * 100 / w + 1 - d) / 100) ** 0.42
+            out.append(math.copysign(400 * f / (f + 27.13), c))
+        return out
+
+    def achromatic(r, g, b):
+        return (40 * r + 20 * g + b) / 20 * nbb
+
+    r, g, b = adapt(dot(cat16, xyz))
+    a_ = (11 * r - 12 * g + b) / 11
+    b_ = (r + g - 2 * b) / 9
+    u = (20 * r + 20 * g + 21 * b) / 20
+    hue = math.degrees(math.atan2(b_, a_)) % 360
+    hue_prime = hue + 360 if hue < 20.14 else hue
+    j = (achromatic(r, g, b) / achromatic(*adapt(white))) ** (0.69 * (1.48 + math.sqrt(n)))
+    e_hue = 0.25 * (math.cos(math.radians(hue_prime) + 2) + 3.8)
+    t = 50000 / 13 * e_hue * nbb * math.hypot(a_, b_) / (u + 0.305)
+    return t ** 0.9 * (1.64 - 0.29 ** n) ** 0.73 * math.sqrt(j)
+
+
+# ── Files ────────────────────────────────────────────────────────────────────────
+
+def log(line):
+    stamp = time.strftime("%Y-%m-%d %H:%M:%S")
+    with LOG.open("a") as f:
+        f.write(f"{stamp} {line}\n")
+
+
+def write_json(path, data, replace=True):
+    """Write `path` atomically; with replace=False an existing file stays."""
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".")
+    with os.fdopen(fd, "w") as f:
+        json.dump(data, f, indent=4)
+        f.write("\n")
+    if replace:
+        os.replace(tmp, path)
+        return
+    try:
+        os.link(tmp, path)
+    except FileExistsError:
+        pass
+    os.unlink(tmp)
+
+
+def read_json(path):
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def templates_hash():
+    digest = hashlib.sha256()
+    for path in sorted(p for p in CONFIG.parent.rglob("*") if p.is_file()):
+        digest.update(str(path.relative_to(CONFIG.parent)).encode() + b"\0" + path.read_bytes())
+    return digest.hexdigest()[:16]
+
+
+# ── Generating ───────────────────────────────────────────────────────────────────
+
+def matugen(*args):
+    try:
+        r = subprocess.run(
+            ["matugen", *args, "--mode", "dark", "--type", "scheme-tonal-spot", "--quiet"],
+            capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=MATUGEN_TIMEOUT)
+    except FileNotFoundError:
+        raise ThemeError("matugen is not installed (docs/dependencies.md)") from None
+    except subprocess.TimeoutExpired:
+        raise ThemeError("matugen timed out") from None
+    if r.returncode != 0:
+        raise ThemeError(f"matugen failed on {args[-1]!r}")
+    return r.stdout
+
+
+def roles_of(color):
+    colors = json.loads(matugen("--dry-run", "--json", "hex", "color", "hex", color))["colors"]
+    return {role: value["dark"]["color"] for role, value in colors.items()}
+
+
+def failed_contrast(roles):
+    for fg, bg, minimum in CONTRAST:
+        ratio = contrast(roles[fg], roles[bg])
+        if ratio < minimum:
+            return f"{fg} on {bg} is {ratio:.2f}:1, needs {minimum}:1"
+    return ""
+
+
+def wallpaper_color(path):
+    """The wallpaper's source colour, and why the fallback replaces it ("" if not)."""
+    # For an image with no usable colour matugen returns --fallback-color; without the
+    # flag that is its own blue, which would pass the chroma check.
+    out = matugen("--dry-run", "--json", "hex", "--prefer", "saturation",
+                  "--fallback-color", FALLBACK, "image", path)
+    color = json.loads(out)["colors"]["source_color"]["dark"]["color"].lower()
+    if color == FALLBACK:
+        log(f"source {path}: no usable colour")
+        return FALLBACK, "no usable colour in the wallpaper"
+    chroma = hct_chroma(color)
+    log(f"source {path}: {color}, chroma {chroma:.1f} (dull below {DULL_CHROMA})")
+    if chroma < DULL_CHROMA:
+        return FALLBACK, f"dull wallpaper (chroma {chroma:.1f})"
+    return color, ""
+
+
+def generate(color, meta):
+    """Check the palette, render every template into staging, move the files into OUT."""
+    failed = failed_contrast(roles_of(color))
+    if failed and color != FALLBACK:
+        log(f"contrast {color}: {failed}; using {FALLBACK}")
+        color, meta["source"], meta["fallback"] = FALLBACK, "fallback", f"contrast: {failed}"
+        failed = failed_contrast(roles_of(color))
+    if failed:
+        raise ThemeError(f"contrast check failed for {color}: {failed}")
+
+    with tempfile.TemporaryDirectory(dir=CACHE, prefix="stage-") as stage:
+        matugen("--config", str(CONFIG), "--prefix", stage, "color", "hex", color)
+        staged = Path(stage)
+        palette = read_json(staged / "palette.json")
+        if "roles" not in palette:
+            raise ThemeError("matugen rendered no palette.json")
+        write_json(staged / "palette.json", {
+            **palette, **meta,
+            "templates": templates_hash(),
+            "generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        })
+        files = [p for p in staged.rglob("*") if p.is_file()]
+        # palette.json last: it says the rest is complete.
+        for path in sorted(files, key=lambda p: p.name == "palette.json"):
+            target = OUT / path.relative_to(staged)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(path, target)
+
+
+def run_hooks():
+    def run(hook):
+        try:
+            return "ok", hook() or ""
+        except Skipped as e:
+            return "skipped", str(e)
+        except FileNotFoundError as e:
+            return "skipped", f"{e.filename} is not installed"
+        except subprocess.TimeoutExpired:
+            return "failed", f"timed out after {HOOK_TIMEOUT} s"
+        except Exception as e:  # one target never stops the others
+            return "failed", str(e) or type(e).__name__
+
+    with ThreadPoolExecutor(max_workers=len(HOOKS)) as pool:
+        done = dict(zip(HOOKS, pool.map(run, HOOKS.values())))
+    for target, (result, note) in done.items():
+        log(f"{target}: {result}" + (f" ({note})" if note else ""))
+    write_json(RESULTS, {
+        "time": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "targets": {t: {"result": r, "note": n} for t, (r, n) in done.items()},
+    })
+
+
+# ── Runs: one at a time, the newest request wins ─────────────────────────────────
+
+def superseded():
+    """A newer theme is waiting. A waiting reapply isn't one: it only re-runs hooks."""
+    return read_json(REQUEST).get("kind") in ("apply", "color")
+
+
+def process(request):
+    kind, value = request["kind"], request.get("value", "")
+    current = read_json(PALETTE)
+    if kind == "reapply":
+        if not current:
+            raise ThemeError("nothing cached yet: run `satsuma-theme apply <wallpaper>` first")
+        log("reapply from cache")
+    elif kind == "color":
+        log(f"color {value}")
+        generate(value, {"source": "color", "fallback": "", "wallpaper": current.get("wallpaper", ""),
+                         "wallpaper_mtime": current.get("wallpaper_mtime", 0)})
+    else:
+        if USER_LOCK.exists():
+            log(f"apply {value}: locked")
+            print("satsuma-theme: locked, theme unchanged")
+            return
+        try:
+            mtime = os.stat(value).st_mtime
+        except OSError as e:
+            raise ThemeError(f"can't read {value}: {e.strerror}") from None
+        same = (current.get("wallpaper") == value and current.get("wallpaper_mtime") == mtime
+                and current.get("source") in ("wallpaper", "fallback")
+                and current.get("templates") == templates_hash())
+        if same:
+            log(f"apply {value}: unchanged, reapply from cache")
+        else:
+            color, fallback = wallpaper_color(value)
+            if superseded():
+                log(f"apply {value}: replaced by a newer request")
+                return
+            generate(color, {"source": "fallback" if fallback else "wallpaper", "fallback": fallback,
+                             "wallpaper": value, "wallpaper_mtime": mtime})
+    if not superseded():
+        run_hooks()
+
+
+def submit(kind, value=""):
+    """Leave the request and run it, or leave it to the run that is already going."""
+    write_json(REQUEST, {"kind": kind, "value": value}, replace=kind != "reapply")
+    ok = True
+    # Looking again after the lock is released catches a request left in between.
+    while REQUEST.exists():
+        with RUN_LOCK.open("w") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return True
+            while REQUEST.exists():
+                # Claimed with one rename: a request arriving now is a new file.
+                os.replace(REQUEST, CLAIMED)
+                request = read_json(CLAIMED)
+                try:
+                    process(request)
+                    ok = True
+                except Exception as e:  # logged, and a waiting request still runs
+                    reason = str(e) if isinstance(e, ThemeError) else f"{type(e).__name__}: {e}"
+                    log(f"{request.get('kind')}: failed ({reason}); theme unchanged")
+                    print(f"satsuma-theme: {reason}; theme unchanged", file=sys.stderr)
+                    ok = False
+                CLAIMED.unlink(missing_ok=True)
+    return ok
+
+
+def status():
+    palette, results = read_json(PALETTE), read_json(RESULTS)
+    if palette:
+        roles = palette.get("roles", {})
+        print(f"source     {palette.get('source')}" + (f": {palette['fallback']}" if palette.get("fallback") else ""))
+        print(f"wallpaper  {palette.get('wallpaper') or 'none'}")
+        print(f"accent     {roles.get('primary')} (from {palette.get('source_color')})")
+        print(f"generated  {palette.get('generated')}")
+    else:
+        print("source     none: no palette generated yet")
+    print(f"locked     {'yes' if USER_LOCK.exists() else 'no'}")
+    if results:
+        print(f"last run   {results.get('time')}")
+        for target, r in results.get("targets", {}).items():
+            print(f"  {target:<10} {r['result']}" + (f" ({r['note']})" if r["note"] else ""))
+
+
+def main(args):
+    usage = "usage: satsuma-theme apply <wallpaper> | color <#rrggbb> | reapply | lock | unlock | status"
+    for folder in (OUT, STATE):
+        folder.mkdir(parents=True, exist_ok=True)
+    match args:
+        case ["apply", wallpaper]:
+            return 0 if submit("apply", str(Path(wallpaper).expanduser().absolute())) else 1
+        case ["color", color]:
+            if not re.fullmatch(r"#?[0-9a-fA-F]{6}", color):
+                print(f"satsuma-theme: color needs #rrggbb, got {color!r}", file=sys.stderr)
+                return 2
+            return 0 if submit("color", "#" + color.lstrip("#").lower()) else 1
+        case ["reapply"]:
+            return 0 if submit("reapply") else 1
+        case ["lock"]:
+            USER_LOCK.touch()
+        case ["unlock"]:
+            USER_LOCK.unlink(missing_ok=True)
+        case ["status"]:
+            status()
+        case _:
+            print(usage, file=sys.stderr)
+            return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

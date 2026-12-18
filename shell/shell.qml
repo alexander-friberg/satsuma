@@ -44,7 +44,7 @@ Scope {
             ShellState.toggle();
         }
 
-        // Re-read the picked accent and wallpaper (scripts/set-wallpaper.sh, #121).
+        // Re-read the palette and wallpaper (scripts/satsuma-theme, #125).
         function reloadTheme(): void {
             Config.reloadTheme();
         }

@@ -1,0 +1,9 @@
+# matugen 4.2 config for theme-sync (#125), used only by scripts/satsuma-theme.
+# Output paths are relative to ~/.cache/satsuma/theme/: the script renders into a
+# staging folder with --prefix and then moves each file into place. No post_hook here:
+# the script runs the hooks, so each gets a timeout and a log line.
+[config]
+
+[templates.palette]
+input_path = "./templates/palette.json"
+output_path = "/palette.json"

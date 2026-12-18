@@ -78,7 +78,7 @@ part of v2.
 | `textPrimary` | white `.92` | Titles, labels, values on dark |
 | `textSecondary` | white `.55` | Status, body, values, date, arc at rest (`.55`) |
 | `textTertiary` | white `.45` | Section labels, ages, footer, hints, placeholder |
-| `accent` | `#6d9863` | Toggle on, active icon chip (same value as v1 `switchOn`) |
+| `accent` | `#6d9863` | Toggle on, active icon chip (same value as v1 `switchOn`). Dynamic since #125; marks on it use `textOnAccent`, not white (tokens.md) |
 | `onFill` | `#1c1c20` | Icon drawn on a capsule slider's white fill |
 | `shadowCard` | `0 12 32 rgba(0,0,0,.40)` | Cards |
 | `shadowLauncher` | `0 24 60 rgba(0,0,0,.45)` | Launcher card |
@@ -185,13 +185,13 @@ The arc's four stages (drawn at 70 % on the sheet):
 |---|---|
 | **Card** | Width 320, radius 16, padding 16. Fill `glassFill` + Hyprland blur, border 1 `glassBorder`, shadow `shadowCard`. Title row 24 high: title 14 / 600 left, an optional trailing element right (text button, toggle, value). Under it a separator, 1 px `separator`, with 10 above and below. The **close `x`** stays at the right end of the title row, after any trailing element; **no window controls, no hamburger** ([Q1](#q1), Alex). |
 | **Section label** | Uppercase, 11 / 600, `textTertiary` (`SECTION`, `OUTPUT`, `KNOWN NETWORK`, `HEALTH`…). |
-| **Toggle** (replaces v1 Switch) | 30 × 18, radius 9. Knob 14, `#fff`, inset 2, shadow `0 1 3 @.35`. Off: track `fillSelected` (white `.18`). On: track `accent`. The knob travels 12 (`durFast`, OutBack). |
+| **Toggle** (replaces v1 Switch) | 30 × 18, radius 9. Knob 14, `#fff` (on: `textOnAccent`, #125), inset 2, shadow `0 1 3 @.35`. Off: track `fillSelected` (white `.18`). On: track `accent`. The knob travels 12 (`durFast`, OutBack). |
 | **Text button** | Height 24, padding 0 10, radius 6, 12 / 500. Fill white `.10`, hover `.16`, pressed `.22`. ("Clear all", "Hover" on the sheet shows the hover state.) |
 | **Capsule slider** (replaces v1 Slider, "Control Center style") | Height 26, radius 13. Track `fillControl`, fill white `.88`. The icon (14) sits inside the fill, 8 from its left, in `onFill`. The value (`62%`) is right of the track, 12, `textSecondary`, in a column 34 wide. |
 | **Meter** | Height 4, radius 2, track white `.12`, fill white `.85`. Read-only (battery health). |
 | **Segmented control** (replaces v1 profile tiles) | Height 28. Track radius 8, padding 2, `fillHover`. Segments radius 6; the selected one is `fillSelected` with shadow `0 1 2 @.30`. Labels 12 / 500, unselected at `.75`. The selection slides (`durFast`). |
 | **List row** | Height 32, padding 0 8, radius 8, gap 10, rows 2 apart. Rows reach 8 outside the card padding, so their text lines up with the title. Label 13 / 400, status 12 `textSecondary` (right). Hover `fillHover`, pressed `fillControl`. **No outlines**, selected included. |
-| **Icon chip** | 24 circle, icon 14, fill `fillControl`; **active** (connected network or device) fill `accent`. Rows for outputs and actions use a **plain icon** (no chip). A **check** (14) on the right marks the selected row (sound output). |
+| **Icon chip** | 24 circle, icon 14, fill `fillControl`; **active** (connected network or device) fill `accent`, icon `textOnAccent` (#125). Rows for outputs and actions use a **plain icon** (no chip). A **check** (14) on the right marks the selected row (sound output). |
 | **Notification tile** | Radius 12, padding 10 12, fill `fillTile`, tiles 6 apart. App chip 28, radius 7, icon 16. App 13 / 600, age 11 `textTertiary` (right), body 12 `textSecondary`, at most 2 lines. Hover reveals a dismiss `×` (14, `.55`) top-right. |
 | **Search field** (launcher only, still a full pill) | Height 44, radius 22, padding 0 16, fill `fillHover`, border 1 `glassBorder`. Icon 18 at `.60`, input 18 / 400, placeholder `textTertiary`. |
 

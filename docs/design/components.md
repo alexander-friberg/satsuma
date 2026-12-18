@@ -32,7 +32,7 @@ All values reference [tokens.md](tokens.md). Sheet is drawn on `surface` (`#2d2d
 ## Toggle — `Toggle.qml` (v2, #95; replaces v1's Switch)
 
 - Track `toggleWidth` × `toggleHeight` (30 × 18), fully round. Off: `fillSelected`;
-  on: `accent`. The colour crossfades, `durFast`, `easeExit`.
+  on: `accent` with the knob in `textOnAccent` (#125). The colours crossfade, `durFast`, `easeExit`.
 - Knob `toggleKnob` 14, `toggleKnobColor` white, `toggleInset` 2 inside the track,
   shadow `toggleShadow` (0 1 3, black .35). It travels 12, `durFast`, `easeEnter`
   (OutBack).

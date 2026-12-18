@@ -50,45 +50,51 @@ Singleton {
     property string defaultWallpaper: "/home/alex/wps/kaiju.png"
     readonly property string wallpaper: picked.wallpaper !== "" ? picked.wallpaper : defaultWallpaper
 
-    // The accent picked from the wallpaper or set by hand (#121): "" = the designed
-    // `accent` (Theme falls back). Written by scripts/set-wallpaper.sh (waypaper's
-    // post_command), read live: a change shows at once, no restart.
+    // Theme-sync's palette (#125): the accent and the colour for marks on it, "" = the
+    // designed ones (Theme falls back). Written by scripts/satsuma-theme, read live.
     readonly property string accent: picked.accent
+    readonly property string textOnAccent: picked.textOnAccent
 
-    readonly property string themeFile: (Quickshell.env("XDG_CACHE_HOME") || Quickshell.env("HOME") + "/.cache") + "/satsuma/theme.json"
+    readonly property string paletteFile: (Quickshell.env("XDG_CACHE_HOME") || Quickshell.env("HOME") + "/.cache") + "/satsuma/theme/palette.json"
 
-    // Read theme.json again: the script calls this over IPC (`satsuma reloadTheme`)
-    // after writing it, because the watch can't see a file that didn't exist at load,
-    // or one replaced by a rename.
+    // Read palette.json again: satsuma-theme calls this over IPC (`satsuma
+    // reloadTheme`) after writing it, because the watch can't see a file that didn't
+    // exist at load, or one replaced by a rename.
     function reloadTheme(): void {
         picked.reload();
     }
 
-    // theme.json: { "accent": "#rrggbb", "wallpaper": "/path" }. Missing, unreadable or
-    // malformed: both "" (the defaults). The script replaces the file atomically.
+    // palette.json: { "roles": { "primary", "on_primary", … }, "wallpaper", … }.
+    // Missing, unreadable or malformed: all "" (the defaults). The two colours only
+    // count as a pair.
     FileView {
         id: picked
 
         property string accent: ""
+        property string textOnAccent: ""
         property string wallpaper: ""
 
         function parse(): void {
             let d = {};
             try {
-                d = JSON.parse(picked.text());
+                d = JSON.parse(picked.text()) ?? {};
             } catch (e) {
                 d = {};
             }
-            picked.accent = typeof d.accent === "string" && /^#[0-9a-fA-F]{6}$/.test(d.accent) ? d.accent : "";
-            picked.wallpaper = typeof d.wallpaper === "string" && d.wallpaper !== "Null" ? d.wallpaper : "";
+            const hex = c => typeof c === "string" && /^#[0-9a-fA-F]{6}$/.test(c);
+            const valid = hex(d.roles?.primary) && hex(d.roles?.on_primary);
+            picked.accent = valid ? d.roles.primary : "";
+            picked.textOnAccent = valid ? d.roles.on_primary : "";
+            picked.wallpaper = typeof d.wallpaper === "string" ? d.wallpaper : "";
         }
 
-        path: root.themeFile
+        path: root.paletteFile
         watchChanges: true
         onFileChanged: reload()
         onLoaded: parse()
         onLoadFailed: {
             picked.accent = "";
+            picked.textOnAccent = "";
             picked.wallpaper = "";
         }
     }

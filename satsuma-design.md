@@ -50,9 +50,9 @@ icons' hover circle and the workspace dots.
 ### 1.2 Coloring
 
 v2 has **one colour**, `accent` (`#6d9863`: toggle on, an active icon chip). It
-follows the wallpaper (Alex, #121): picking one in waypaper sets it to that
-wallpaper's hue at `#6d9863`'s lightness, or to a colour of your own
-(`scripts/set-wallpaper.sh --accent`); without a pick it stays `#6d9863`.
+is dynamic: theme-sync (§3.8, #125) sets it to the wallpaper palette's `primary`, and
+marks on it (the toggle's knob, the chip's icon) to `textOnAccent`, its `on_primary`.
+Without a palette it stays `#6d9863`.
 Everything else is white or black at a fixed opacity, from tokens:
 
 - Text: `textPrimary` (.92), `textSecondary` (.55, status, body, values),
@@ -360,10 +360,27 @@ Wofi (#32 Q1). Steps: `docs/switch-over.md`.
 | Noctalia launcher | Replaced by the app launcher card |
 | Noctalia control center, session menu | Replaced by the quick-settings cards and the power card |
 | Noctalia wallpaper | Replaced by Hyprpaper (kept, draws the wallpaper; #32 Q3) |
-| Noctalia wallpaper picker | Replaced by **waypaper** (Alex, #121); its `post_command` runs `scripts/set-wallpaper.sh`, which sets `accent` from the wallpaper (§1.2) |
+| Noctalia wallpaper picker | Replaced by **waypaper** (Alex, #121); its `post_command` runs `scripts/satsuma-theme apply` (§3.8) |
 | Noctalia extras (calendar, settings, bar toggle, Alt+Tab switcher, plugins) | Dropped (#32 Q1); new issues if wanted |
 
 ---
+
+### 3.8 Theme sync
+
+The whole desktop takes its colours from the wallpaper (Alex;
+[spec](docs/design/satsuma-theme/satsuma-theme.md), #125–#131). **matugen** is the only
+colour engine (tonal spot, always dark) and no target computes its own colours.
+
+- `scripts/satsuma-theme` (`apply`, `color`, `reapply`, `lock`, `unlock`, `status`) is
+  the only entry point. waypaper's `post_command` calls `apply`; Hyprland's start calls
+  `reapply`, which uses the cached files.
+- matugen renders `theme/templates/` (listed in `theme/matugen.toml`) into
+  `~/.cache/satsuma/theme/`. Each app includes its generated file from there.
+- Dull wallpapers (HCT chroma under 16, or no usable colour) and palettes that fail the
+  contrast checks use the palette of `#6d9863`.
+- Each target has a hook with a timeout; one that fails or isn't running never stops
+  the others. Log: `~/.local/state/satsuma/theme.log`.
+- Roles: tokens.md → Theme-sync roles.
 
 ## 4. Architecture
 
@@ -388,9 +405,9 @@ satsuma/
 │   ├── config/               # user settings: launcher apps, revealOnEdgeHover, reducedMotion
 │   └── assets/icons/         # Lucide SVGs
 ├── hypr/                     # hyprland.lua + required modules
-├── matugen/                  # template: accent from the wallpaper (#121)
+├── theme/                    # theme-sync: matugen.toml + templates/ (§3.8, #125)
 ├── scripts/create-issues.sh  # creates GitHub issues from docs/backlog/
-├── scripts/set-wallpaper.sh  # waypaper post_command → ~/.cache/satsuma/theme.json (#121)
+├── scripts/satsuma-theme     # theme-sync CLI, waypaper's post_command (§3.8, #125)
 ├── scripts/open-questions.sh # open questions to Alex + replies (autopilot)
 ├── docs/
 │   ├── design/               # mockups, their .md files, tokens.md
@@ -419,7 +436,7 @@ satsuma/
 3. **Layers point one way** *(proposed, confirm)*: `components` know only `Theme`;
    `services` expose data and have no visuals; `modules` combine services and
    components. Nothing imports upward. `Theme` reads only `Config` (for
-   `reducedMotion`, decided by Alex in #2; and the picked `accent`, #121).
+   `reducedMotion`, decided by Alex in #2; and the palette's `accent` and `textOnAccent`, #125).
 4. **Config is separate from code.** Things a user would change (launcher apps,
    reveal-on-hover, reduced motion) live in `shell/config/`, not in components.
 

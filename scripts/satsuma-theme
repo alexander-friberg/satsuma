@@ -115,10 +115,17 @@ def hook_tmux():
         raise ThemeError(message or f"tmux exited {r.returncode}")
 
 
+def hook_nvim():
+    # The loader in Alex's init.lua re-reads the generated file on SIGUSR1 (0.13).
+    if not signal_usr1("nvim"):
+        raise Skipped("not running")
+
+
 HOOKS = {
     "shell": hook_shell,
     "kitty": hook_kitty,
     "tmux": hook_tmux,
+    "nvim": hook_nvim,
 }
 
 

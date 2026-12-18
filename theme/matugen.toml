@@ -15,3 +15,7 @@ output_path = "/kitty.conf"
 [templates.tmux]
 input_path = "./templates/colors.tmux"
 output_path = "/colors.tmux"
+
+[templates.nvim]
+input_path = "./templates/nvim.lua"
+output_path = "/nvim.lua"

@@ -17,7 +17,7 @@ import json
 import math
 import os
 import re
-import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -76,8 +76,49 @@ def hook_shell():
         raise ThemeError(message.splitlines()[-1] if message else f"qs exited {r.returncode}")
 
 
+def signal_usr1(name):
+    """Send SIGUSR1 to this user's `name` processes that handle it; return how many.
+
+    The signal ends a process without a handler, so the kernel's masks are checked:
+    caught, or blocked (signalfd).
+    """
+    sent = 0
+    bit = 1 << (signal.SIGUSR1 - 1)
+    for proc in Path("/proc").iterdir():
+        if not proc.name.isdigit():
+            continue
+        try:
+            fields = dict(line.split(":\t", 1) for line in (proc / "status").read_text().splitlines()
+                          if ":\t" in line)
+            if fields["Name"] != name or int(fields["Uid"].split()[0]) != os.getuid():
+                continue
+            if (int(fields["SigCgt"], 16) | int(fields["SigBlk"], 16)) & bit:
+                os.kill(int(proc.name), signal.SIGUSR1)
+                sent += 1
+        except (OSError, KeyError):  # it ended meanwhile
+            continue
+    return sent
+
+
+def hook_kitty():
+    # SIGUSR1 reloads kitty.conf, which includes the generated file (0.51).
+    if not signal_usr1("kitty"):
+        raise Skipped("not running")
+
+
+def hook_tmux():
+    r = command("tmux", "source-file", str(OUT / "colors.tmux"))
+    if r.returncode != 0:
+        message = r.stderr.strip()
+        if "no server running" in message or "error connecting" in message:
+            raise Skipped("not running")
+        raise ThemeError(message or f"tmux exited {r.returncode}")
+
+
 HOOKS = {
     "shell": hook_shell,
+    "kitty": hook_kitty,
+    "tmux": hook_tmux,
 }
 
 
@@ -312,12 +353,16 @@ def process(request):
                 return
             generate(color, {"source": "fallback" if fallback else "wallpaper", "fallback": fallback,
                              "wallpaper": value, "wallpaper_mtime": mtime})
-    if not superseded():
-        run_hooks()
+    # Also when a newer request waits: it may end without a theme (locked, unreadable).
+    run_hooks()
 
 
 def submit(kind, value=""):
     """Leave the request and run it, or leave it to the run that is already going."""
+    if kind == "apply" and USER_LOCK.exists():  # must not replace a waiting `color`
+        log(f"apply {value}: locked")
+        print("satsuma-theme: locked, theme unchanged")
+        return True
     write_json(REQUEST, {"kind": kind, "value": value}, replace=kind != "reapply")
     ok = True
     # Looking again after the lock is released catches a request left in between.

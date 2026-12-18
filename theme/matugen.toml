@@ -7,3 +7,11 @@
 [templates.palette]
 input_path = "./templates/palette.json"
 output_path = "/palette.json"
+
+[templates.kitty]
+input_path = "./templates/kitty.conf"
+output_path = "/kitty.conf"
+
+[templates.tmux]
+input_path = "./templates/colors.tmux"
+output_path = "/colors.tmux"

@@ -378,7 +378,7 @@ colour engine (tonal spot, always dark) and no target computes its own colours.
   `reapply`, which uses the cached files.
 - matugen renders `theme/templates/` (listed in `theme/matugen.toml`) into
   `~/.cache/satsuma/theme/`. Each app includes its generated file from there.
-- Dull wallpapers (HCT chroma under 16, or no usable colour) and palettes that fail the
+- Dull wallpapers (HCT chroma under 8, or no usable colour) and palettes that fail the
   contrast checks use the palette of `#6d9863`.
 - Each target has a hook with a timeout; one that fails or isn't running never stops
   the others. Log: `~/.local/state/satsuma/theme.log`.
@@ -392,6 +392,7 @@ colour engine (tonal spot, always dark) and no target computes its own colours.
 | Neovim (#127) | `nvim.lua` | `~/.config/nvim/init.lua` | `SIGUSR1` (`Signal` autocmd); accent groups only |
 | Window border (#128) | `hypr.lua` | `hypr/satsuma.lua` | `hyprctl eval`, only the active border, no reload |
 | Zen (#130) | `zen.css` | the profile's `chrome/userChrome.css` | No: on Zen's next restart |
+| Zen's `about:` pages (#138) | `zen-content.css` | the profile's `chrome/userContent.css`, through a link in `chrome/` | No: on Zen's next restart |
 | Spotify (#131) | `spotify.ini` | the active spicetify theme's `color.ini` (link) | No: on Spotify's next start (`spicetify refresh -n`) |
 
 ## 4. Architecture

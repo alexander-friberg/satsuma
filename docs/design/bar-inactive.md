@@ -30,7 +30,7 @@ Values reference [tokens.md](tokens.md). Canvas 1920 × 1080.
 - Mockup position: frame spans x 0–1893, y 97–995 (the mockup's window is slightly
   off-center to the left). Implementation: the dots and the compact status reserve
   their space with a layer-shell exclusive zone (`reservedTop` 28: `marginTop` +
-  `dotSize`; `reservedBottom` 64: `statusBottom` + `statusHeight`; v2, #97), and windows keep `gapsOut` 16 from it (#9, #59).
+  `dotSize`; `reservedBottom` 48, #148; was 64), and windows keep `gapsOut` 16 from it (#9, #59).
 
 ## Workspace dots (top center, same in both states)
 
@@ -57,8 +57,8 @@ Values reference [tokens.md](tokens.md). Canvas 1920 × 1080.
 | Wi-Fi | `iconStatus` 15 | Signal level; crossed out when off or disconnected. |
 
 A row centred vertically between the window frame's bottom edge and the screen edge:
-(`reservedBottom` 64 + `gapsOut` 16 physical px) / 2 above the edge, so 37 at scale 1.6
-(Alex, #123; it was on the active pills' row, 46). It starts at `statusX` 32; items
+(`reservedBottom` 48 + `gapsOut` 16 physical px) / 2 above the edge, so 29 at scale 1.6
+(Alex, #123, #148; it was on the active pills' row, 46). It starts at `statusX` 32; items
 `statusGap` 14 apart, vertically centred. No scrim: every item casts `shadowText`
 (`TextShadow.qml`).
 
@@ -68,7 +68,7 @@ A row centred vertically between the window frame's bottom edge and the screen e
   `arcPeekChord` 160, rise `arcPeekRise` 12, its chord ends `arcPeekBaseline` 16
   above the edge, `arcStroke` 2, `arcPeekColor` (white .55), round caps. It is the
   arc that grows into the active arc.
-- **Hover** (area `arcPeekHitWidth` × `arcPeekHitHeight` 240 × 56 on the edge): the
+- **Hover** (area `arcPeekHitWidth` × `arcPeekHitHeight` 240 × 48 on the edge): the
   peek grows to chord 200, rise 16, white .80 (`durFast`, OutBack; back with
   `easeExit`), and the chevron lifts `chevronHoverLift` 4.
 - **Chevron**: `Chevron.qml` pointing up, 14 × 6, stroke 1.75, `chevronColor`

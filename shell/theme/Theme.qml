@@ -236,7 +236,7 @@ Singleton {
     readonly property int arcPeekHoverRise: 16
     readonly property color arcPeekHoverColor: "#ccffffff" // white .80
     readonly property int arcPeekHitWidth: 240
-    readonly property int arcPeekHitHeight: 56
+    readonly property int arcPeekHitHeight: 48
     // v2 status battery glyph (#97; BatteryIcon.qml)
     readonly property int batteryBarWidth: 22
     readonly property int batteryBarHeight: 11
@@ -249,10 +249,11 @@ Singleton {
     readonly property int batteryBarBolt: 10
     // Lucide units: thin, so the solid bolt keeps its zig-zag at this size (#114).
     readonly property real batteryBoltStroke: 1
-    // Derived (#83): the strips the bar surfaces reserve (Bar.qml), and the negative
-    // margins full-screen shell windows use to cover them.
+    // The strips the bar surfaces reserve (Bar.qml), and the negative margins
+    // full-screen shell windows use to cover them (#83). The bottom one just fits the
+    // chevron with its hover lift (#148).
     readonly property int reservedTop: marginTop + dotSize
-    readonly property int reservedBottom: statusBottom + statusHeight
+    readonly property int reservedBottom: 48
     readonly property int chevronWidth: 14
     readonly property int chevronHeight: 6
     readonly property real chevronStroke: 1.75

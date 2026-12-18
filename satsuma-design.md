@@ -388,6 +388,7 @@ colour engine (tonal spot, always dark) and no target computes its own colours.
 | kitty (#126) | `kitty.conf` | `~/.config/kitty/kitty.conf` | `SIGUSR1`; ANSI 0–15 are fixed |
 | tmux (#126) | `colors.tmux` | `~/.tmux.conf` | `tmux source-file` |
 | Neovim (#127) | `nvim.lua` | `~/.config/nvim/init.lua` | `SIGUSR1` (`Signal` autocmd); accent groups only |
+| Zen (#130) | `zen.css` | the profile's `chrome/userChrome.css` | No: on Zen's next restart |
 
 ## 4. Architecture
 

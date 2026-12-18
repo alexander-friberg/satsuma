@@ -6,9 +6,11 @@ local selection = "{{colors.primary_container.default.hex}}"
 local on_selection = "{{colors.on_primary_container.default.hex}}"
 local raised = "{{colors.surface_container.default.hex}}"
 
--- Change only the given colours: what the colorscheme set besides them stays.
+-- Change only the given colours: what the colorscheme set besides them stays, except
+-- `default` (the change would be ignored) and `reverse` (it would swap the colours).
 local function tint(group, colors)
   local current = vim.api.nvim_get_hl(0, { name = group, link = false })
+  current.default, current.reverse = nil, nil
   vim.api.nvim_set_hl(0, group, vim.tbl_extend("force", current, colors))
 end
 

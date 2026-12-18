@@ -36,8 +36,9 @@ Values reference [tokens.md](tokens.md). Canvas 1920 × 1080.
 
 - One dot per **occupied** workspace, plus the active one even when it's empty. Sorted
   by workspace number.
-- Dots `dotSize` 8, `dotPitch` 16 (gap 8), top at `marginTop` 20, the row centred on
-  the monitor.
+- Dots `dotSize` 8, `dotPitch` 16 (gap 8), the row centred on the monitor. Vertically
+  centred between the screen edge and the window frame: (`reservedTop` 28 + `gapsOut` 16
+  physical px) / 2 below the edge, so 19 at scale 1.6 (Alex, #146).
 - The active workspace is a capsule `dotActiveWidth` 24 × 8 in `dotActive` (white
   .92); others are dots in `dotInactive` (white .40). When the active workspace
   changes the capsule's width animates (`durNormal`, growing `easeEnter`, shrinking

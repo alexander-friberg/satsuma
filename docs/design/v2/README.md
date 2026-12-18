@@ -114,7 +114,7 @@ No scrim: the status sits on the wallpaper (or windows) with `shadowText`.
 | **Arc peek** | Chord 160, rise 12, stroke 2, white `.55`, round caps, centred. It **floats above the screen edge**: chord ends at y 1064. Hit area 240 × 56. |
 | Peek hover | Grows to chord 200, rise 16, white `.80` (`durFast`, OutBack) |
 | **Chevron** | 14 × 6, stroke 1.75, white `.70`, 8 above the arc's apex. On peek hover it lifts 4. |
-| **Workspace dots** | Top 20, dots 8 × 8, gap 8, centred. Active = a **24 × 8 capsule** at white `.92`; others white `.40`. The width animates when the active workspace changes. |
+| **Workspace dots** | Vertically centred between the screen edge and the window frame (Alex, #146; the image shows top 20), dots 8 × 8, gap 8, centred on the monitor. Active = a **24 × 8 capsule** at white `.92`; others white `.40`. The width animates when the active workspace changes. |
 
 ## 4. Active bar — [`bar-active.png`](bar-active.png)
 

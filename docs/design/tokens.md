@@ -103,7 +103,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `grid` | `8` | Every *new* gap, padding and offset is a multiple of 8. Component dimensions below are the measured mockup values and are kept as-is. |
 | `gridCard` | `4` | v2: the grid inside cards (v2/README.md §1). #94. |
 | `marginX` | `32` | Screen edge → the outermost active pills; cards clamp to it too (v2, #98; was 56). |
-| `marginTop` | `20` | Screen top to the top of the workspace dots (v2, #97; was 24). |
+| `marginTop` | `20` | With `dotSize` it makes `reservedTop`. The dots themselves are centred between the screen edge and the window frame (#146) (v2, #97; was 24). |
 | `gapBar` | `56` | Default horizontal gap between bar groups. |
 | `gapsOut` | `16` | Hyprland `general.gaps_out`, all sides. The bar's surfaces reserve their own strip (layer-shell exclusive zone), so windows clear the dots and status only while the bar runs. Alex, #9 (88 / 24 took a quarter of the height at scale 1.6). |
 

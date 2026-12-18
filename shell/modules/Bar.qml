@@ -17,8 +17,9 @@ import qs.theme
 // - `satsuma-dots` along the top edge: the workspace dots; only the dot row takes
 //   input.
 // Both reserve their space (exclusive zone, design doc §3.2, #59), so windows keep
-// `gapsOut` from the dots and the compact status: the dots their own height, the
-// bottom `reservedBottom` (`statusBottom` + `statusHeight`), not the taller bar.
+// `gapsOut` from these strips: `reservedTop` at the top, `reservedBottom` at the
+// bottom (not the taller bar). The dots and the compact status are centred between
+// the screen edge and the window frame (#146, #123).
 //
 // Quickshell's type info marks PanelWindow uncreatable (it's created through a
 // proxy), so qmllint warns although it works: silenced on those lines only.
@@ -30,6 +31,9 @@ Scope {
             id: monitor
 
             required property ShellScreen modelData
+            // Reserved strip → window frame. `gapsOut` is physical px, like px() in
+            // hypr/satsuma.lua (#62).
+            readonly property int frameGap: Math.round(Theme.gapsOut / Workspaces.scaleOf(monitor.modelData))
 
             PanelWindow { // qmllint disable uncreatable-type
                 id: bar
@@ -74,8 +78,7 @@ Scope {
                     anchors.fill: parent
                     primary: bar.primary
                     screenSpace: screenArea
-                    // `gapsOut` is physical px, like px() in hypr/satsuma.lua (#62).
-                    frameGap: Math.round(Theme.gapsOut / Workspaces.scaleOf(monitor.modelData))
+                    frameGap: monitor.frameGap
                 }
             }
 
@@ -102,7 +105,8 @@ Scope {
                     id: dots
 
                     monitorName: monitor.modelData.name
-                    y: Theme.marginTop
+                    // Centred between the screen edge and the window frame (#146).
+                    y: (Theme.reservedTop + monitor.frameGap - Theme.dotSize) / 2
                     width: dotsBar.width
                 }
             }

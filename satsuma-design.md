@@ -382,6 +382,12 @@ colour engine (tonal spot, always dark) and no target computes its own colours.
   the others. Log: `~/.local/state/satsuma/theme.log`.
 - Roles: tokens.md → Theme-sync roles.
 
+| Target | Generated file | Included by | Live |
+|---|---|---|---|
+| Shell | `palette.json` | `Config.qml` | IPC `reloadTheme` |
+| kitty (#126) | `kitty.conf` | `~/.config/kitty/kitty.conf` | `SIGUSR1`; ANSI 0–15 are fixed |
+| tmux (#126) | `colors.tmux` | `~/.tmux.conf` | `tmux source-file` |
+
 ## 4. Architecture
 
 ### 4.1 Stack and versions

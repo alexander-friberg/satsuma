@@ -448,7 +448,7 @@ satsuma/
    This is strict: the reviewer rejects violations.
 2. **Build once, reuse.** Base components (`components/`) are the only things that
    draw outlines and fills. Modules compose them and never re-implement them.
-3. **Layers point one way** *(proposed, confirm)*: `components` know only `Theme`;
+3. **Layers point one way:** `components` know only `Theme`;
    `services` expose data and have no visuals; `modules` combine services and
    components. Nothing imports upward. `Theme` reads only `Config` (for
    `reducedMotion`, decided by Alex in #2; and the palette's `accent` and `textOnAccent`, #125).
@@ -519,7 +519,8 @@ v2's mockups share one spec (`v2/README.md`) instead of one `.md` per image.
 
 ## 6. Open questions
 
-Not decided yet. Agents must ask before relying on any of these.
+Agents must ask before relying on any question here that isn't marked decided. All are
+decided as of 2026-12-18 (#142).
 
 1. ~~**Keybind to open the active state.**~~ **Decided (#20):** the shell adds no
    keybind; it exposes `qs ipc call satsuma toggleOverlay`, which Alex binds if wanted.
@@ -533,13 +534,14 @@ Not decided yet. Agents must ask before relying on any of these.
    Alex set it to 10 (was 56).
 5. ~~**`wallpaperDim` strength**~~ **Decided (#20):** start at 40% (`#66000000`); Alex
    tunes it by eye from a screenshot.
-6. **Font sizes in mono:** check the clock and titles against the mockups once built.
-   **Checked (#32), proposal: keep every size.** Card titles (32) match cards.png
+6. ~~**Font sizes in mono**~~ **Decided (#142):** keep every size (Alex, 2026-12-18).
+   Checked in #32: card titles (32) match cards.png
    (drawn in mono). The large clock (64) has the mockup's digit height (≈ 44 vs 42 px)
    but is ≈ 15 % wider, because bar-active.png draws it in a proportional face.
-   Alex to confirm. Since #87 the active clock is 48 (minimal bar) and 64 is the
+   Since #87 the active clock is 48 (minimal bar) and 64 is the
    lock screen's clock (`fontClockLock`). Since v2 (#98, #101) both are 44 / 300
    (`fontClockLarge`); `fontClockLock` is gone.
-7. **Layer rule 4.3.3** (one-way layers) is proposed, not yet confirmed.
+7. ~~**Layer rule 4.3.3** (one-way layers)~~ **Decided (#142):** confirmed by Alex on
+   2026-12-18.
 8. ~~**Exact `gaps_out`**~~ **Decided (#9):** `gapsOut` 16 on all sides; the bar's
    surfaces reserve their space with an exclusive zone (Alex, after trying 88 / 24).

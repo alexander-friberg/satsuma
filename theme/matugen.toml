@@ -27,3 +27,7 @@ output_path = "/zen.css"
 [templates.hypr]
 input_path = "./templates/hypr.lua"
 output_path = "/hypr.lua"
+
+[templates.spotify]
+input_path = "./templates/spotify.ini"
+output_path = "/spotify.ini"

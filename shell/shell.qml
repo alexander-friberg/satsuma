@@ -43,6 +43,11 @@ Scope {
         function toggleOverlay(): void {
             ShellState.toggle();
         }
+
+        // Re-read the picked accent and wallpaper (scripts/set-wallpaper.sh, #121).
+        function reloadTheme(): void {
+            Config.reloadTheme();
+        }
     }
 
     // Touch the singletons so a broken config or theme fails at startup.

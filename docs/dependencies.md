@@ -17,7 +17,7 @@ Status: **planned** (expected, not yet installed by an issue) · **in use** · *
 | qmllint (Qt 6 declarative tools) | Definition of done linting; run through `scripts/lint.sh`, which uses `/usr/lib/qt6/bin/qmllint` (`/usr/bin/qmllint` is Qt 5's) | dev | qt6-declarative 6.12.1 | in use | #1 |
 | git | Version control | dev | | in use | – |
 | gh (GitHub CLI) | Issues, PRs, merges from the agent workflow | dev | | in use | #1 |
-| jq | Review gate hook reads its JSON input | dev | | in use | #1 |
+| jq | Review gate hook reads its JSON input; `scripts/set-wallpaper.sh` writes and checks theme.json (#121) | yes | | in use | #1 |
 | grim | Screenshots for the `visual-check` skill | dev | | in use | #1 |
 
 ## Expected for modules (confirm during implementation)
@@ -35,6 +35,8 @@ Status: **planned** (expected, not yet installed by an issue) · **in use** · *
 | hyprpaper | Draws the wallpaper (design doc §3.7, #32 Q3) | in use (installed by Alex with `sudo pacman -Syu hyprpaper`; a plain `-S` fails as a partial upgrade) |
 | hyprsunset | Night mode toggle + warmth slider (chosen in #13; v0.4.0, `hyprctl hyprsunset`) | in use |
 | herdr | SUPER+T opens `kitty herdr` (`hypr/satsuma.lua`, #109); Alex's own install in `~/.local/bin`, not a system package | in use |
+| matugen | `accent` from the wallpaper: `scripts/set-wallpaper.sh` renders `matugen/theme.json.tmpl` (#121; 4.2.0, extra) | in use (installed by Alex) |
+| waypaper | Wallpaper picker (replaces Noctalia's); its `post_command` runs `scripts/set-wallpaper.sh` (#121; 2.9, AUR) | in use (installed by Alex) |
 
 ## Replaced (to uninstall once the shell takes over)
 

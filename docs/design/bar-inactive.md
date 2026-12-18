@@ -23,7 +23,8 @@ Values reference [tokens.md](tokens.md). Canvas 1920 × 1080.
   - `general.border_size` = `strokeFrame` 1 (a hairline since #100; was 6)
   - `decoration.rounding` = `radiusFrame` 10 (56 until #109), shaped by `decoration.rounding_power` =
     `radiusFramePower` 4 (a boxier squircle, #85)
-  - active and inactive border color = `glassBorderBar` (white `.14`, #100; was `outline`)
+  - active border color = `accent`, inactive = `frameInactive` `#909090` (#128; both were
+    `glassBorderBar` from #100). Alex's own rule hides the border of a lone tiled window.
 - So the frame only exists when a window is open. An empty workspace shows the plain
   wallpaper.
 - Mockup position: frame spans x 0–1893, y 97–995 (the mockup's window is slightly

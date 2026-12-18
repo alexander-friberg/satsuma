@@ -52,7 +52,8 @@ icons' hover circle and the workspace dots.
 v2 has **one colour**, `accent` (`#6d9863`: toggle on, an active icon chip). It
 is dynamic: theme-sync (§3.8, #125) sets it to the wallpaper palette's `primary`, and
 marks on it (the toggle's knob, the chip's icon) to `textOnAccent`, its `on_primary`.
-Without a palette it stays `#6d9863`.
+Without a palette it stays `#6d9863`. The active window border is `accent` too (Alex,
+#128); the inactive one is `#909090`.
 Everything else is white or black at a fixed opacity, from tokens:
 
 - Text: `textPrimary` (.92), `textSecondary` (.55, status, body, values),
@@ -298,7 +299,8 @@ The shell has two states. Details and the transition steps are in
 ### 3.2 Window frame
 
 The rounded frame in the mockups is the **Hyprland window border**, not a shell
-surface: a hairline border `strokeFrame` 1 in `glassBorderBar` (#100), window rounding `radiusFrame` 10,
+surface: a hairline border `strokeFrame` 1, `accent` on the active window and
+`frameInactive` `#909090` on the others (#128; was `glassBorderBar`), window rounding `radiusFrame` 10,
 `gapsOut` 16 around windows. The bar's surfaces (dots, compact status) reserve their
 own strip with a layer-shell exclusive zone, so windows clear them only while the bar
 runs. The frame therefore only appears when a window is open.
@@ -388,6 +390,7 @@ colour engine (tonal spot, always dark) and no target computes its own colours.
 | kitty (#126) | `kitty.conf` | `~/.config/kitty/kitty.conf` | `SIGUSR1`; ANSI 0–15 are fixed |
 | tmux (#126) | `colors.tmux` | `~/.tmux.conf` | `tmux source-file` |
 | Neovim (#127) | `nvim.lua` | `~/.config/nvim/init.lua` | `SIGUSR1` (`Signal` autocmd); accent groups only |
+| Window border (#128) | `hypr.lua` | `hypr/satsuma.lua` | `hyprctl eval`, only the active border, no reload |
 | Zen (#130) | `zen.css` | the profile's `chrome/userChrome.css` | No: on Zen's next restart |
 
 ## 4. Architecture
@@ -466,7 +469,8 @@ satsuma/
 | Token | Hyprland setting |
 |---|---|
 | `strokeFrame` 1 | `general.border_size`, at least 1 after scaling (#100) |
-| `glassBorderBar` | `general["col.active_border"]` and `["col.inactive_border"]` (#100; was `outline`) |
+| `accent` | `general["col.active_border"]`, from the palette's `hypr.lua` (§3.8, #128; was `glassBorderBar`) |
+| `frameInactive` `#909090` | `general["col.inactive_border"]` (#128; was `glassBorderBar`) |
 | `radiusFrame` 10 | `decoration.rounding`, every window incl. floating and dialogs (Alex, #9; 10 since #109) |
 | `radiusFramePower` 4 | `decoration.rounding_power`: boxier squircle corners (Alex, #85) |
 | `gapsOut` 16 | `general.gaps_out` (all sides; the bar reserves its own space) |

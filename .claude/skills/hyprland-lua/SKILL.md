@@ -35,7 +35,8 @@ Hyprland moved its config to Lua in 0.55 and the API is still changing. **Never 
 | Token | Hyprland |
 |---|---|
 | `strokeFrame` 1 | `general.border_size` (`math.max(1, px(…))`) |
-| `glassBorderBar` white `.14` | `general["col.active_border"]`, `general["col.inactive_border"]` (`rgba(ffffff24)`) |
+| `accent` (dynamic) | `general["col.active_border"]`: `~/.cache/satsuma/theme/hypr.lua`, else `rgb(6d9863)` (#128) |
+| `frameInactive` `#909090` | `general["col.inactive_border"]` (`rgb(909090)`) |
 | `radiusFrame` 10 | `decoration.rounding` |
 | `easeEnter` / `easeExit` | curves `satsuma_enter` / `satsuma_exit` via `hl.curve` (beziers in tokens.md) |
 | `durFast` / `durNormal` / `durMax` | animation `speed` 1.5 / 2.5 / 3.5 (deciseconds) |
@@ -56,6 +57,11 @@ Don't take a key combination Alex already uses: check `hyprctl binds` first, and
 new keybind is a question for Alex (design doc §6).
 
 ## 5. Apply safely (it's Alex's live session)
+
+- Hyprland reloads the config by itself when a loaded file under `hypr/` is saved.
+- One option at runtime, no reload: `hyprctl eval 'hl.config({ … })'` (0.57). It changes
+  only the given keys. A bad value is refused, but stays in `hyprctl configerrors` until
+  the next valid call (`hl.config({})` is enough).
 
 1. Read back your Lua for syntax mistakes before applying anything.
 2. `hyprctl reload` applies it. This **asks Alex** (permission rule): say what

@@ -21,11 +21,12 @@ Values were measured from the mockups in this folder.
 
 | Token | Value | Notes |
 |---|---|---|
-| `outline` | `#909090` | Every v1 component outline. The window border uses `glassBorderBar` since #100. |
+| `outline` | `#909090` | Every v1 component outline. The inactive window border is the same grey (`frameInactive`, #128). |
 | `outlineInBar` | `#d9909090` | Same color at 85% opacity, used over the bar's dark scrim (reads ≈ `#7f8081` / `#8a8a8b` in the mockup). |
 
 There is **no accent outline**. The cream frame in `bar-inactive.png` (`#ccc6a5`) is
-retired. Since #100 the window frame is a `glassBorderBar` hairline.
+retired. Since #128 the window frame is a hairline in
+`accent` (active) or `frameInactive`.
 
 ### Surfaces
 
@@ -60,7 +61,8 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `glassFill` | `rgba(30,30,34,.72)` | Cards and the launcher, blurred behind by Hyprland. |
 | `glassFillBar` | `rgba(30,30,34,.45)` | Bar pills. |
 | `glassBorder` | white `.10` | 1 px hairline of cards, the launcher, the search field, the arc icon tag. |
-| `glassBorderBar` | white `.14` | 1 px hairline of bar pills; the window border (#100). |
+| `glassBorderBar` | white `.14` | 1 px hairline of bar pills (the window border too, from #100 to #128). |
+| `frameInactive` | `#909090` | Inactive window border (Alex, theme-sync spec, #128). The active one is `accent`. |
 | `separator` | white `.08` | 1 px rules: card title, sections, launcher footer. |
 | `fillTile` | white `.06` | Notification tiles. |
 | `fillHover` | white `.08` | Row hover, search field, segmented track. |
@@ -84,7 +86,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | Token | Value | Used by |
 |---|---|---|
 | `stroke` | `3` | All v1 component outlines (the arc has `arcStroke` since #97): one line weight everywhere, the regular bar's (Alex, #87; was 5 from the mockups). |
-| `strokeFrame` | `1` | Hyprland window border (`general.border_size`), a hairline in `glassBorderBar` (#100; was 6 in `outline`). Never below 1 after scaling. |
+| `strokeFrame` | `1` | Hyprland window border (`general.border_size`), a hairline in `accent` / `frameInactive` (#128; `glassBorderBar` from #100; 6 in `outline` before). Never below 1 after scaling. |
 | `strokeDivider` | `1` | Card title rule. |
 | `radiusPill` | `height / 2` | Elements **in the bar**: mail, quick-settings group, power, bar-scale slider. Also the launcher search field. Always fully round, never a fixed number. |
 | `radiusCard` | `16` | Cards and popups (v2, #95; was 20). The launcher has its own `radiusLauncher` 20 (#99). Elements inside a card have their own v2 radii (rows `radiusRow`, tiles `radiusTile`…). |

@@ -7,8 +7,9 @@ import qs.theme
 // Inactive state, bottom-left (v2 spec §3, #97): clock `HH:mm` (`fontClockSmall`
 // 15 / 500), the battery glyph (hidden without one; while charging the bolt is drawn
 // in it, #114), Wi-Fi (`iconStatus` 15; hidden without Wi-Fi hardware, crossed out
-// when off or disconnected). Items `statusGap` apart, centred in the `statusHeight`
-// row that lines up with the active pills. Everything casts `shadowText` (no scrim).
+// when off or disconnected). Items `statusGap` apart, centred on one line halfway
+// between the window frame and the screen bottom (BarScene, #123).
+// Everything casts `shadowText` (no scrim).
 //
 // The clock and the battery are slots: the bar (BarScene) draws them, because they
 // move into the active bar (#86). This Row lays them out and draws Wi-Fi, which

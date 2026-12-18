@@ -59,6 +59,11 @@ Singleton {
         return m !== null && root.primary !== null && m.name === root.primary.name;
     }
 
+    // The Hyprland scale of this Quickshell screen's monitor; 1 until it is known.
+    function scaleOf(screen: ShellScreen): real {
+        return Hyprland.monitorFor(screen)?.scale || 1;
+    }
+
     // The workspace id `delta` steps from the monitor's active one among its dots,
     // wrapping around (scroll to cycle, §3.3). -1 when there is nothing to move to.
     function neighbour(list: var, delta: int): int {

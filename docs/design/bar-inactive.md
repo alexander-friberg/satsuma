@@ -54,9 +54,10 @@ Values reference [tokens.md](tokens.md). Canvas 1920 × 1080.
 | Battery | `batteryBar` 22 × 11, stroke 1.5, nub 1.5 × 4 | `BatteryIcon.qml`: **one fill bar** proportional to the charge. Hidden without a battery; `batteryLow` under 15%. While charging, a solid Lucide `zap` (`batteryBarBolt` 10) sits on the body's centre: `onFill` over the fill bar, `textPrimary` beside it (Alex, #114; it was a separate `iconStatus` item). |
 | Wi-Fi | `iconStatus` 15 | Signal level; crossed out when off or disconnected. |
 
-A row `statusHeight` 36 high, its bottom `statusBottom` 28 above the screen edge
-(the same row as the active pills), starting at `statusX` 32; items `statusGap` 14
-apart, vertically centred. No scrim: every item casts `shadowText`
+A row centred vertically between the window frame's bottom edge and the screen edge:
+(`reservedBottom` 64 + `gapsOut` 16 physical px) / 2 above the edge, so 37 at scale 1.6
+(Alex, #123; it was on the active pills' row, 46). It starts at `statusX` 32; items
+`statusGap` 14 apart, vertically centred. No scrim: every item casts `shadowText`
 (`TextShadow.qml`).
 
 ## Pull-up hint (bottom center)

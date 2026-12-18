@@ -35,11 +35,15 @@ Item {
     // Height the inactive bar takes above the screen bottom.
     readonly property real inactiveReach: Math.max(status.reach, root.primary ? arcPeek.reach : 0)
 
-    // The compact status's centre line: the middle of the `statusHeight` row whose
-    // bottom is `statusBottom` above the screen bottom (v2, #97). The active pills
-    // sit on the same line (v2 spec §4).
-    readonly property real compactY: root.height - Theme.statusBottom - Theme.statusHeight / 2
-    readonly property real lineY: root.compactY
+    // The gap between the reserved strip and the window frame, in logical px.
+    required property real frameGap
+
+    // The compact status's centre line: halfway between the window frame's bottom
+    // edge and the screen bottom (Alex, #123).
+    readonly property real compactY: root.height - (Theme.reservedBottom + root.frameGap) / 2
+    // The active pills' centre line: the middle of the `statusHeight` row whose
+    // bottom is `statusBottom` above the screen bottom (v2 spec §4).
+    readonly property real lineY: root.height - Theme.statusBottom - Theme.statusHeight / 2
     readonly property real compactScale: Theme.fontClockSmall / Theme.fontClockLarge
 
     // The arc peek and the bottom edge strip, for the inactive input mask (Bar).
@@ -150,8 +154,8 @@ Item {
     CompactStatus {
         id: status
 
-        // Top of the status row above the screen bottom.
-        readonly property real reach: Theme.statusBottom + Theme.statusHeight
+        // The reserved strip's height; the status row lies inside it.
+        readonly property real reach: Theme.reservedBottom
 
         active: root.active
         x: Theme.statusX

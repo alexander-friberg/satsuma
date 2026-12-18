@@ -8,8 +8,8 @@ import qs.theme
 // Active state, bottom row (bar-active.md → Layout; v2 spec §4, #98): left the
 // battery pill (glyph + percentage; hidden without a battery) and the mail pill
 // (icon + the unread count, no badge), right the quick-settings pill and the power
-// pill. `marginX` from the screen edges, `gapPills` apart, on the status row's line
-// (`statusBottom` + `statusHeight`). The clock and the arc belong to the bar
+// pill. `marginX` from the screen edges, `gapPills` apart, in the `statusHeight` row
+// `statusBottom` above the screen bottom (BarScene's lineY). The clock and the arc belong to the bar
 // (BarScene). Clicks open cards: battery (#30), notifications (#24), power (#29);
 // quick settings is its own module (#22).
 Item {

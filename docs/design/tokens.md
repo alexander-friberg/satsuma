@@ -357,7 +357,7 @@ the mockups 1:1 in physical px (#62); unlike the shell, which follows the scale 
 | `easeExit` | curve `satsuma_exit`, bezier `0.33, 1, 0.68, 1` (cubic ease-out) |
 | `durFast` / `durNormal` / `durMax` | speed `1.5` / `2.5` / `3.5` |
 | `gapsOut` | `general.gaps_out` `16` through `px()` (all sides) |
-| `scaleCardOpen` | window `popin 92%` (windows open/close like cards; agent decision #9, Alex to confirm) |
+| `scaleCardOpen` | window `popin 92%` (windows open/close like cards; agent decision #9, confirmed by Alex in #144) |
 
 ## Theme-sync roles
 

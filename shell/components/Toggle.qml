@@ -3,9 +3,10 @@ import QtQuick.Effects
 import qs.theme
 
 // On/off toggle (v2 spec §6 → Toggle; replaces v1's circular Switch, #95): a
-// `toggleWidth` × `toggleHeight` track, fully round; a white knob `toggleInset`
-// inside it with a small shadow. Off: track `fillSelected`; on: track `accent`.
-// The knob travels with durFast, easeEnter (OutBack); the track crossfades.
+// `toggleWidth` × `toggleHeight` track, fully round; a knob `toggleInset`
+// inside it with a small shadow. Off: track `fillSelected`, knob `toggleKnobColor`;
+// on: track `accent`, knob `textOnAccent` (#125: the palette's accents are light).
+// The knob travels with durFast, easeEnter (OutBack); the colours crossfade.
 //
 // Controlled: the owner sets `checked` from the real state (e.g. Wi-Fi) and flips
 // it on `toggled()`, so the toggle never drifts from the service it shows.
@@ -58,7 +59,11 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: width / 2
-            color: Theme.toggleKnobColor
+            color: root.checked ? Theme.textOnAccent : Theme.toggleKnobColor
+
+            Behavior on color {
+                ColorAnimation { duration: Theme.durFast; easing.type: Theme.easeExit }
+            }
         }
     }
 

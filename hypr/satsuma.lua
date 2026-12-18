@@ -124,6 +124,12 @@ hl.layer_rule({
     ignore_alpha = 0,
 })
 
+-- ── Theme sync ─────────────────────────────────────────────────────────────────
+-- At login, theme everything from the cached palette (design doc §3.8, #125).
+hl.on("hyprland.start", function()
+    hl.exec_cmd("/home/alex/projects/satsuma/scripts/satsuma-theme reapply")
+end)
+
 -- ── Shell keybinds ─────────────────────────────────────────────────────────────
 -- The shell's keys (#31, #32; Alex, #32 Q2). They switch on once Noctalia's binds are
 -- no longer loaded (docs/switch-over.md, step 2), so this file never takes keys away

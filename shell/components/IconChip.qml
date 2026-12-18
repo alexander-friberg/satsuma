@@ -2,7 +2,8 @@ import QtQuick
 import qs.theme
 
 // Round icon chip (v2 spec §6 → Icon chip; #95): `chipSize` circle in
-// `fillControl` (active: `accent`) with a Lucide icon `iconChip` in `textPrimary`.
+// `fillControl` (active: `accent`) with a Lucide icon `iconChip` in `textPrimary`
+// (active: `textOnAccent`, #125).
 // List rows use it for networks and devices; outputs and actions use a plain icon.
 Rectangle {
     id: root
@@ -24,6 +25,11 @@ Rectangle {
         anchors.centerIn: parent
         name: root.icon
         size: Theme.iconChip
-        color: Theme.textPrimary
+        color: root.active ? Theme.textOnAccent : Theme.textPrimary
+
+        // Crossfades with the chip.
+        Behavior on color {
+            ColorAnimation { duration: Theme.durFast; easing.type: Theme.easeExit }
+        }
     }
 }

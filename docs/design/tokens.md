@@ -70,7 +70,8 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `textPrimary` | white `.92` | Titles, labels, values. |
 | `textSecondary` | white `.55` | Status, body, values, the date. |
 | `textTertiary` | white `.45` | Section labels, ages, hints, footer, placeholder. |
-| `accent` | `#6d9863` | Toggle on, active icon chip. The one colour. The default: a wallpaper picked in waypaper replaces it with tone 60 of matugen's primary palette (its hue at this lightness, L* ≈ 59, so white on it keeps its contrast), or `set-wallpaper.sh --accent '#rrggbb'` sets one by hand (#121; `Config.accent`, read live from `~/.cache/satsuma/theme.json`). |
+| `accent` | `#6d9863`, dynamic | Toggle on, active icon chip. The one colour. The value is the default; with a theme-sync palette it is that palette's `primary` (#125; `Config.accent`, read live from `~/.cache/satsuma/theme/palette.json`). |
+| `textOnAccent` | `#0f380d`, dynamic | Marks on `accent`: the toggle's knob when on, the active chip's icon. The palette's `on_primary` (at least 4.5:1); the default is the one matugen makes for `#6d9863` (#125; white is only about 1.7:1 on tonal-spot accents). |
 | `onFill` | `#1c1c20` | Icon on a capsule slider's white fill; the charging bolt over the battery's fill bar (#114). |
 | `shadowCard` | `0 12 32`, black `.40` | Cards (y offset, blur, colour). |
 | `shadowLauncher` | `0 24 60`, black `.45` | Launcher card. |
@@ -252,7 +253,7 @@ Sizes and fills of the v2 card components ([v2/README.md](v2/README.md) §6).
 | `toggleWidth` × `toggleHeight` | `30 × 18` | Toggle track, fully round. |
 | `toggleKnob` | `14` | Toggle knob; travels `toggleWidth − toggleKnob − 2 × toggleInset` = 12 (durFast, easeEnter). |
 | `toggleInset` | `2` | Track edge → knob. |
-| `toggleKnobColor` | `#ffffff` | Knob. |
+| `toggleKnobColor` | `#ffffff` | Knob when off; when on it is `textOnAccent` (#125). |
 | `toggleShadow` | `0 1 3`, black `.35` | Knob shadow (y, blur, colour). |
 | `buttonHeight` | `24` | Text button. |
 | `buttonPadding` | `10` | Text button, left and right. |
@@ -355,3 +356,22 @@ the mockups 1:1 in physical px (#62); unlike the shell, which follows the scale 
 | `durFast` / `durNormal` / `durMax` | speed `1.5` / `2.5` / `3.5` |
 | `gapsOut` | `general.gaps_out` `16` through `px()` (all sides) |
 | `scaleCardOpen` | window `popin 92%` (windows open/close like cards; agent decision #9, Alex to confirm) |
+
+## Theme-sync roles
+
+Every theme-sync target (design doc §3.8) uses these matugen roles (#125):
+
+| App role | Material role |
+|---|---|
+| accent, cursor, active border / focus ring | `primary` |
+| text on accent | `on_primary` |
+| background (terminal, tmux, Neovim floats) | `surface` |
+| raised background (tmux bar, panels) | `surface_container` |
+| foreground | `on_surface` |
+| muted text | `on_surface_variant` |
+| selection background / text | `primary_container` / `on_primary_container` |
+| error | `error` |
+| inactive window border | fixed `#909090` |
+
+Checked on every run: `on_surface` on `surface` ≥ 7:1, `primary` on `surface` ≥ 3:1,
+`on_primary` on `primary` ≥ 4.5:1.

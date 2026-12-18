@@ -111,7 +111,7 @@ No scrim: the status sits on the wallpaper (or windows) with `shadowText`.
 | Clock | `HH:mm`, 15 / 500 |
 | Battery | Glyph 22 × 11, stroke 1.5, nub 1.5 × 4. **One fill bar**, proportional to the charge, instead of v1's six segments. Also used in the battery pill and the battery card. |
 | Wi-Fi | Lucide `wifi` 15 |
-| **Arc peek** | Chord 160, rise 12, stroke 2, white `.55`, round caps, centred. It **floats above the screen edge**: chord ends at y 1064. Hit area 240 × 56. |
+| **Arc peek** | Chord 160, rise 12, stroke 2, white `.55`, round caps, centred. It **floats above the screen edge**: chord ends at y 1064. Hit area 240 × 48 (#148; was 56). |
 | Peek hover | Grows to chord 200, rise 16, white `.80` (`durFast`, OutBack) |
 | **Chevron** | 14 × 6, stroke 1.75, white `.70`, 8 above the arc's apex. On peek hover it lifts 4. |
 | **Workspace dots** | Vertically centred between the screen edge and the window frame (Alex, #146; the image shows top 20), dots 8 × 8, gap 8, centred on the monitor. Active = a **24 × 8 capsule** at white `.92`; others white `.40`. The width animates when the active workspace changes. |

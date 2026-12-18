@@ -180,7 +180,7 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `arcPeekColor` | white `.55` | Resting peek. |
 | `arcPeekHoverChord` / `arcPeekHoverRise` | `200` / `16` | The peek while hovered (durFast, OutBack). |
 | `arcPeekHoverColor` | white `.80` | The peek while hovered. |
-| `arcPeekHitWidth` × `arcPeekHitHeight` | `240 × 56` | The peek's hover and click area, on the screen edge. |
+| `arcPeekHitWidth` × `arcPeekHitHeight` | `240 × 48` | The peek's hover and click area, on the screen edge. As high as `reservedBottom`, so it never covers a window (#148; was 56). |
 | `batteryCard` | `32 × 16` | Battery card glyph body, without the nub (v2 cards.png, #96; was 112 × 52). |
 | `batteryCardGap` | `12` | Battery card: glyph (nub) → time text (v2, #96; was 24). |
 | `batteryCardStroke` | `1` | Card glyph outline, `textPrimary`. |
@@ -196,9 +196,10 @@ Values as `rgba` here; Theme.qml writes them `#AARRGGBB`.
 | `chevronColor` | white `.70` | Chevron (v2). |
 | `chevronHoverLift` | `4` | The chevron lifts this much while the peek is hovered, as far as the peek's apex rises. |
 | `chevronArcGap` | `8` | Chevron bottom → the resting peek's apex (outer edge) (v2, #97; was 10). |
-| `reservedTop`, `reservedBottom` | derived | `marginTop` + `dotSize` (28), `statusBottom` + `statusHeight` (64): the strips the bar surfaces reserve, and the negative margins full-screen shell windows use to cover them (#83). |
+| `reservedTop` | derived | `marginTop` + `dotSize` (28): the strip the dots reserve, and the negative margin full-screen shell windows use to cover it (#83). |
+| `reservedBottom` | `48` | The same for the inactive bar. Just fits the chevron with its hover lift (47) (Alex, #148; was `statusBottom` + `statusHeight`, 64). |
 | `statusX` | `32` | Screen left → the inactive status row (v2, #97). |
-| `statusBottom` | `28` | Screen bottom → bottom of the active pills' row; with `statusHeight` it makes `reservedBottom`. The inactive status is centred between the window frame and the screen edge instead (#123) (v2, #97; was 34). |
+| `statusBottom` | `28` | Screen bottom → bottom of the active pills' row. The inactive status is centred between the window frame and the screen edge instead (#123) (v2, #97; was 34). |
 | `statusHeight` | `36` | The active pills' row (see `statusBottom`); items centred in it. |
 | `statusGap` | `14` | Between status items (clock, battery, Wi-Fi) (v2, #97; was 24; the bolt is inside the battery since #114). |
 | `iconStatus` | `15` | The Wi-Fi glyph in the inactive status (the bolt moved into the battery, #114). |

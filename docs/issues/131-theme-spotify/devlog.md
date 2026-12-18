@@ -4,6 +4,13 @@ Newest entry first.
 
 ---
 
+## 2026-12-18 — pinned
+
+**What happened:** Alex approved live colours through an extension. It was installed and
+tested once in the real Spotify, without a clear result. Alex then pinned the work.
+
+**Follow-up:** [status.md](status.md) has the state, what is installed and the next steps.
+
 ## 2026-12-18 — open: live colours in a running Spotify
 
 `spicetify watch -s` (the spec's way) connects to Spotify's debugging port, so Spotify

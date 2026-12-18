@@ -28,7 +28,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 FALLBACK = "#6d9863"    # the designed accent (tokens.md)
-DULL_CHROMA = 16        # HCT chroma of the source colour; below this: FALLBACK
+DULL_CHROMA = 8         # HCT chroma of the source colour; below this: FALLBACK
 HOOK_TIMEOUT = 5        # seconds per command in a hook
 MATUGEN_TIMEOUT = 30
 CONTRAST = (            # (foreground, background, minimum ratio)
@@ -139,7 +139,8 @@ def hook_hypr():
 
 
 def hook_zen():
-    # File only: userChrome.css is read at startup, and Zen is never restarted (spec).
+    # Files only: userChrome.css and userContent.css are read at startup, and Zen is
+    # never restarted (spec).
     return "applies when Zen restarts"
 
 
@@ -473,7 +474,7 @@ def status():
     try:
         if stale := spicetify()[1]:
             print(f"warning    {stale}: {SPICETIFY_FIX}")
-    except (Skipped, OSError, KeyError):
+    except (Skipped, OSError, KeyError, ValueError, configparser.Error):
         pass
 
 

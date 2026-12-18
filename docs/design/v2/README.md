@@ -107,7 +107,7 @@ No scrim: the status sits on the wallpaper (or windows) with `shadowText`.
 
 | Element | Spec |
 |---|---|
-| **Status row** | x = 32, row 36 tall with its top at y 1016: the **same row as the active pills**. Items `gap` 14, vertically centred. |
+| **Status row** | x = 32, centred vertically between the window frame's bottom edge and the screen edge (Alex, #123; the image shows it on the active pills' row, top y 1016). Items `gap` 14, vertically centred. |
 | Clock | `HH:mm`, 15 / 500 |
 | Battery | Glyph 22 × 11, stroke 1.5, nub 1.5 × 4. **One fill bar**, proportional to the charge, instead of v1's six segments. Also used in the battery pill and the battery card. |
 | Wi-Fi | Lucide `wifi` 15 |

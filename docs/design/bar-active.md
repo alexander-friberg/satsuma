@@ -6,7 +6,7 @@ The shell's open state. The user has pulled the bar up: the desktop behind is
 blurred and dimmed, and the full bar with the arc launcher is shown.
 
 **v2 (#98):** the active bar follows [v2/bar-active.png](v2/bar-active.png) and the
-[v2 spec §4–5](v2/README.md): thin glass pills on the status row, the arc grown from
+[v2 spec §4–5](v2/README.md): thin glass pills along the bottom, the arc grown from
 the peek, the light clock with the date, and the icons' hover circle and name tag.
 Sizes below are the current tokens.
 
@@ -30,7 +30,7 @@ Values reference [tokens.md](tokens.md). Canvas 1920 × 1080.
 
 ## Layout (left → right along the bottom)
 
-The pills sit on the inactive status row: `pillHeight` 36, top y 1016, bottom
+The pills share one row (the inactive status sits lower since #123): `pillHeight` 36, top y 1016, bottom
 `statusBottom` 28 above the edge. `marginX` 32 from the screen edges, `gapPills` 8
 apart. Every pill is thin glass (`Pill.qml`): radius `radiusBarPill` 10, fill
 `glassFillBar` (blurred behind), 1 px `glassBorderBar`, icons `iconPill` 16 at 1.75,

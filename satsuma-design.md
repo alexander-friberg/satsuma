@@ -393,6 +393,8 @@ colour engine (tonal spot, always dark) and no target computes its own colours.
 | Window border (#128) | `hypr.lua` | `hypr/satsuma.lua` | `hyprctl eval`, only the active border, no reload |
 | Zen (#130) | `zen.css` | the profile's `chrome/userChrome.css` | No: on Zen's next restart |
 | Zen's `about:` pages (#138) | `zen-content.css` | the profile's `chrome/userContent.css`, through a link in `chrome/` | No: on Zen's next restart |
+| GTK 3 and 4 (#129) | `gtk.css` | `~/.config/gtk-{3,4}.0/gtk.css`, after glyph's theme | No: newly opened apps |
+| Qt 6 (#129) | `qt6ct.conf` | `~/.config/qt6ct/qt6ct.conf` | No: newly opened apps |
 | Spotify (#131) | `spotify.ini` | the active spicetify theme's `color.ini` (link) | No: on Spotify's next start (`spicetify refresh -n`) |
 
 ## 4. Architecture

@@ -35,3 +35,11 @@ output_path = "/spotify.ini"
 [templates.zen-content]
 input_path = "./templates/zen-content.css"
 output_path = "/zen-content.css"
+
+[templates.gtk]
+input_path = "./templates/gtk.css"
+output_path = "/gtk.css"
+
+[templates.qt6ct]
+input_path = "./templates/qt6ct.conf"
+output_path = "/qt6ct.conf"

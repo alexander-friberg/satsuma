@@ -144,6 +144,11 @@ def hook_zen():
     return "applies when Zen restarts"
 
 
+def hook_gtk():
+    # Files only: GTK and Qt apps read their colours when they start.
+    return "applies to newly opened apps"
+
+
 def spicetify():
     """spicetify's program, its config, and why Spotify needs patching ("" if not)."""
     program = shutil.which("spicetify") or str(Path.home() / ".spicetify/spicetify")
@@ -186,6 +191,7 @@ HOOKS = {
     "nvim": hook_nvim,
     "hypr": hook_hypr,
     "zen": hook_zen,
+    "gtk/qt": hook_gtk,
     "spotify": hook_spotify,
 }
 

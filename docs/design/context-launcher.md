@@ -24,6 +24,10 @@ Spotlight-style.
   kind right-aligned (`fontBody` 12, `textTertiary`: the desktop entry's generic
   name, else its category). Results come from installed `.desktop` files,
   fuzzy-matched on name, then description / category.
+- **Order (#151):** with an empty search, the most used apps first (launches from the
+  shell: launcher, arc, keys 1–5), then by name. While typing, the best match first;
+  launches only break ties. Counts: `~/.local/state/satsuma/launches.json`; without it,
+  they start from Noctalia's launcher history.
 - **Selected row:** the `fillControl` cursor plate (sliding `durFast`, `easeEnter`)
   and a `↵` hint at the right end. The first result is selected.
 - **Footer:** a separator (`launcherFooterGap` 10 above and below), then

@@ -2,10 +2,11 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
 
 // Installed apps for the launcher (context-launcher.md: results from installed
-// .desktop files, fuzzy-matched on name, then description / category). Data only:
-// no visuals.
+// .desktop files, fuzzy-matched on name, then description / category), and how often
+// each was launched from the shell (#151). Data only: no visuals.
 Singleton {
     id: root
 
@@ -102,13 +103,19 @@ Singleton {
         return gaps >= q.length ? 0 : Math.max(1, 100 - gaps * 10 - first);
     }
 
-    // Matching apps, best first; ties by name. Empty query → all, by name.
+    // The apps with their launch count as `uses`: a snapshot for search().
+    function withUses(): var {
+        return root.apps.map(a => Object.assign({ uses: usage.counts[a.id] ?? 0 }, a));
+    }
+
+    // Matching apps, best first; ties by `uses` (when the list has them), then by name.
+    // Empty query → all, so the most used first.
     function search(query: string, list: var): var {
         const src = list ?? root.apps;
         return src
             .map(a => ({ app: a, s: root.score(a, query) }))
             .filter(r => r.s > 0)
-            .sort((a, b) => (b.s - a.s) || a.app.name.localeCompare(b.app.name))
+            .sort((a, b) => (b.s - a.s) || ((b.app.uses ?? 0) - (a.app.uses ?? 0)) || a.app.name.localeCompare(b.app.name))
             .map(r => r.app);
     }
 
@@ -120,12 +127,81 @@ Singleton {
     }
 
     // Start an app, detached from the shell (it keeps running if the shell
-    // restarts).
+    // restarts), and count it.
     function launch(id: string): bool {
         const e = DesktopEntries.byId(id);
         if (!e)
             return false;
         e.execute();
+        usage.count(e.id);
         return true;
+    }
+
+    // Launch counts from launches.json: { "<desktop entry id>": count }. Anything
+    // malformed is skipped. Pure, for tests.
+    function parseCounts(text: string): var {
+        let d = {};
+        try {
+            d = JSON.parse(text) ?? {};
+        } catch (e) {
+            d = {};
+        }
+        const counts = {};
+        for (const [id, n] of Object.entries(d)) {
+            if (Number.isInteger(n) && n > 0)
+                counts[id] = n;
+        }
+        return counts;
+    }
+
+    // Noctalia's launcher history ({ "Applications": { "<path>.desktop": count } }) as
+    // counts by id; an app listed under two paths adds up. Pure, for tests.
+    function parseNoctalia(text: string): var {
+        let d = {};
+        try {
+            d = JSON.parse(text)?.Applications ?? {};
+        } catch (e) {
+            d = {};
+        }
+        const counts = {};
+        for (const [path, n] of Object.entries(d)) {
+            const id = path.split("/").pop().replace(/\.desktop$/, "");
+            if (Number.isInteger(n) && n > 0)
+                counts[id] = (counts[id] ?? 0) + n;
+        }
+        return counts;
+    }
+
+    readonly property string stateDir: Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state"
+
+    // Kept across restarts; written on every launch.
+    FileView {
+        id: usage
+
+        property var counts: ({})
+
+        function count(id: string): void {
+            usage.counts = Object.assign({}, usage.counts, { [id]: (usage.counts[id] ?? 0) + 1 });
+            usage.setText(JSON.stringify(usage.counts, null, 2) + "\n");
+        }
+
+        path: root.stateDir + "/satsuma/launches.json"
+        blockLoading: true
+        printErrors: false // missing until the first launch
+        onLoaded: usage.counts = root.parseCounts(usage.text())
+        // No counts of our own yet: start from Noctalia's, if it was used.
+        onLoadFailed: error => {
+            if (error === FileViewError.FileNotFound)
+                usage.counts = root.parseNoctalia(noctalia.text());
+        }
+    }
+
+    FileView {
+        id: noctalia
+
+        path: root.stateDir + "/noctalia/usage_counts.json"
+        preload: false
+        blockLoading: true
+        printErrors: false
     }
 }

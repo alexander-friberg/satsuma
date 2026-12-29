@@ -341,8 +341,8 @@ is open at a time**.
 
 Replaces Wofi. A separate card with its own keybind (independent of the active
 state). The search field sits in the title slot and has focus immediately; results
-are list rows filtered from installed desktop applications. ↑/↓ select, Enter
-launches, `Esc` closes. 640 wide, centered on the focused monitor. Details:
+are list rows filtered from installed desktop applications, the most used first while
+the search is empty (#151). ↑/↓ select, Enter launches, `Esc` closes. 640 wide, centered on the focused monitor. Details:
 [`context-launcher.md`](docs/design/context-launcher.md).
 
 ### 3.6 Multiple monitors

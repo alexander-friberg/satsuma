@@ -13,7 +13,8 @@ import qs.theme
 // radius `radiusLauncher`, padding `launcherPadding`, `shadowLauncher`, centred,
 // its top at `launcherTop` of the screen height. The search field takes the title
 // slot and has the keyboard; then `APPLICATIONS` and up to `cardRowsVisible` result
-// rows (app chip, name, kind; best first, the first selected, with `↵`); ↑/↓ move,
+// rows (app chip, name, kind; best first, the most used with an empty search (#151),
+// the first selected, with `↵`); ↑/↓ move,
 // Enter launches and closes, Esc or a click outside closes. Footer: the key hints
 // under a separator.
 // Opened by IPC `satsuma toggleLauncher` (SUPER + Space, bound from #32 on).
@@ -30,7 +31,9 @@ Scope {
                 id: surface
 
                 readonly property bool here: ShellState.launcherOpen && ShellState.launcherScreen === monitor.modelData.name
-                readonly property var results: Apps.search(field.text, null).slice(0, Theme.cardRowsVisible)
+                // Taken on opening, so the rows don't reorder while a launch closes the card.
+                property var apps: []
+                readonly property var results: Apps.search(field.text, surface.apps).slice(0, Theme.cardRowsVisible)
 
                 function launch(index: int): void {
                     const app = surface.results[index];
@@ -58,6 +61,7 @@ Scope {
 
                 onHereChanged: {
                     if (surface.here) {
+                        surface.apps = Apps.withUses();
                         field.text = "";
                         list.currentIndex = 0;
                         card.open();
